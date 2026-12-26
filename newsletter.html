@@ -15,6 +15,7 @@ description: A free email every morning with that day's Spelling Bee hints and w
     <li><a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="" width="360" height="360" loading="lazy" />{{ post.title }}</a></li>
     {%- endfor %}
   </ul>
+  {% include signup.html %}
   <h2>Every newsletter</h2>
   {%- assign months = site.posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
   <div class="months">
