@@ -15,7 +15,7 @@ const state = {
   lengths: false,         // Bee Sheet: show each word's length in its box
   sort: "letter",         // Bee Sheet: group by "letter" or "length"
   jumble: false,          // Bee Sheet: show scrambled words instead of first two letters
-  answers: false          // print an extra page with the answers
+  answers: false          // Bee Sheet: print an extra page with the answers
 };
 const toolName = () => state.tool === "grid" ? "Bee Grid" : state.jumble ? "Bee Jumble" : "Bee Sheet";
 let info;                 // newest and first puzzle dates, and dates with no puzzle
@@ -208,8 +208,8 @@ function render() {
       ${tool === "grid" ? "" : `<button type="button" class="button dark" id="reveal">${state.all ? "Hide all" : "Reveal all"}</button>`}
       <button type="button" class="button" id="printButton">Print</button>
       <button type="button" class="button" id="share">Share</button>
-      <label class="check"><input type="checkbox" id="answers"${state.answers ? " checked" : ""}> Print answers too</label>
-      ${tool === "grid" ? "" : `<span class="found" id="found" role="status"></span>`}
+      ${tool === "grid" ? "" : `<label class="check"><input type="checkbox" id="answers"${state.answers ? " checked" : ""}> Print answers too</label>
+      <span class="found" id="found" role="status"></span>`}
       ${tool === "sheet" ? `<div class="options">
         <fieldset><legend>Sort by</legend>
           <label><input type="radio" name="sort" value="letter"${state.sort === "letter" ? " checked" : ""}><span>First letter</span></label>
@@ -339,7 +339,7 @@ function renderPrint() {
     : state.sort === "length" ? printBands(27, 48)
     : printColumns(state.lengths ? "lengths" : "circles");
   $("print").innerHTML = printPage(toolName(), body) +
-    (state.answers ? printPage("Answers", printColumns("answers") + `<p class="note">Pangrams are bold and underlined.</p>`) : "");
+    (state.answers && tool !== "grid" ? printPage("Answers", printColumns("answers") + `<p class="note">Pangrams are bold and underlined.</p>`) : "");
 }
 
 /* ───── Subscribe and share ───── */
