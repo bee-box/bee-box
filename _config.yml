@@ -3,6 +3,7 @@
 title: The Completely Unauthorized Games Toolbox
 description: Free hints and printable worksheets for the New York Times Spelling Bee.
 domain: https://thecompletelyunauthorizedgamestoolbox.com
+news: https://news.thecompletelyunauthorizedgamestoolbox.com   # where Ghost moves when the domain points here
 ghost: https://beebox.ghost.io   # newsletter signup, sign-in and unsubscribe
 timezone: America/Chicago
 plugins: [jekyll-redirect-from, jekyll-sitemap, jekyll-feed]

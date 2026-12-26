@@ -186,7 +186,7 @@ function render() {
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
       <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">SHARE</button></div>
-      <div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${figure(perfect, perfect === 1 ? "perfect pangram" : "perfect pangrams")}${figure(bingo ? 1 : 0, "bingo")}${figure(queenbee, "Queen Bee")}</div>
+      <div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "pangrams" : "pangram"}/perfect`)}${figure(bingo ? 1 : 0, "bingo")}${figure(queenbee, "Queen Bee")}</div>
       <p class="small-ranks" tabindex="0" aria-label="Ranks">${rankList(RANKS.slice(0, -1))}</p>
     </section>
     ${tool === "grid" ? "" : controls()}
