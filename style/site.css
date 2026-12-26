@@ -9,6 +9,7 @@ main a:not([class]) { color: inherit; }
 .tools b { display: block; font-size: 22px; }
 
 .home > h2 { font-size: 28px; }
+.home .signup { margin: 14px 0 40px; }
 .cards { margin: 18px 0 26px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 20px; }
 .cards a { color: inherit; font-weight: 600; text-decoration: none; }
 .cards a:hover { text-decoration: underline; }
