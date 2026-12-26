@@ -99,6 +99,13 @@ function readOptions(params) {
   state.letters = Number(pick("letters", "letters", "1", "2"));
   state.jumble = pick("jumble", "jumble", "1", "0") === "1";
 }
+function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
+  state.all = value === "words";
+  state.jumble = value === "jumble";
+  if (value === "1" || value === "2") state.letters = Number(value);
+  state.flipped.clear();
+  saveOptions();
+}
 function saveOptions() {
   const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters), jumble: state.jumble ? "1" : "0" };
   try { localStorage.setItem("bee-options", JSON.stringify(options)); } catch {}
@@ -111,21 +118,26 @@ function saveOptions() {
 
 /* ───── Moving around ───── */
 
-const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}`;
+// The tabs: Bee Jumble is Bee Sheet with its words jumbled
+const currentTab = () => state.tool === "grid" ? "grid" : state.jumble ? "jumble" : "sheet";
+const linkTo = tab => `${tab === "grid" ? "grid" : "sheet"}.html?date=${state.puzzle.date}${tab === "grid" ? "" : `&jumble=${tab === "jumble" ? 1 : 0}`}`;
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
   history.pushState(null, "", `${state.tool}.html?date=${date}`);
   load();
 }
-function goToTool(tool) {
-  if (tool === state.tool) return;
-  history.pushState(null, "", linkTo(tool));
-  state.tool = tool;
+function goToTab(tab) {
+  if (tab === currentTab()) return;
+  history.pushState(null, "", linkTo(tab));
+  state.tool = tab === "grid" ? "grid" : "sheet";
+  if (tab === "jumble") showWordsAs("jumble");
+  else if (tab === "sheet" && state.jumble) showWordsAs(String(state.letters));
   render();
   window.gtag?.("event", "page_view", { page_title: document.title, page_location: location.href });
 }
 addEventListener("popstate", () => {
   state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || state.tool;
+  readOptions(new URLSearchParams(location.search));
   load();
 });
 
@@ -178,7 +190,7 @@ function render() {
   $("next").disabled = puzzle.date >= info.latest;
   document.querySelectorAll("[data-go]").forEach(a => {
     a.href = linkTo(a.dataset.go);
-    a.dataset.go === tool ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    a.dataset.go === currentTab() ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
 
   const { words, pangrams, perfect, bingo, queenbee } = puzzle;
@@ -344,7 +356,7 @@ document.addEventListener("click", e => {
     refreshWords();
   } else if (tab && state.puzzle && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
     e.preventDefault();
-    goToTool(tab.dataset.go);
+    goToTab(tab.dataset.go);
   } else if (button) {
     if (button.id === "printButton") print();
     if (button.id === "share") share();
@@ -360,12 +372,8 @@ document.addEventListener("change", e => {
     saveOptions(); render(); $("lengths").focus();
   }
   if (e.target.name === "show") {
-    const { value } = e.target;
-    state.all = value === "words";
-    state.jumble = value === "jumble";
-    if (value === "1" || value === "2") state.letters = Number(value);
-    state.flipped.clear();
-    saveOptions(); render(); document.querySelector("[name=show]:checked").focus();
+    showWordsAs(e.target.value);
+    render(); document.querySelector("[name=show]:checked").focus();
   }
   if (e.target.id === "sort") { state.sort = e.target.checked ? "length" : "letter"; saveOptions(); render(); $("sort").focus(); }
 });
