@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 import pytz
 import os
 import json
+import re
 
 # === START: configuration ===
 GHOST_ADMIN_API_URL = 'https://beebox.ghost.io/ghost/api/admin'
@@ -356,11 +357,18 @@ def process_public_newsletter(puzzle, puzzle_date, headers):
 # === END: newsletter processors ===
 
 # === START: main function ===
+def auth_headers():
+    """Headers with a fresh token. Ghost tokens last 5 minutes, so long runs need new ones."""
+    return {
+        'Authorization': f'Ghost {create_token(GHOST_ADMIN_API_KEY)}',
+        'Content-Type': 'application/json'
+    }
+
 def check_key():
     """Read one post from Ghost to prove the key works. Changes nothing."""
     response = requests.get(
         f"{GHOST_ADMIN_API_URL}/posts/",
-        headers={'Authorization': f'Ghost {create_token(GHOST_ADMIN_API_KEY)}'},
+        headers=auth_headers(),
         params={'limit': 1, 'fields': 'id'},
         timeout=30
     )
@@ -368,6 +376,9 @@ def check_key():
         print("\u2713 Ghost accepted the key")
     else:
         print(f"\u2717 Ghost rejected the key — {response.status_code}, {response.text}")
+        if "UNKNOWN_ADMIN_API_KEY" in response.text:
+            print(f"  No integration on {GHOST_ADMIN_API_URL} has this key. Copy the Admin API key "
+                  "again from Settings > Integrations and update the GitHub secret.")
     return response.ok
 
 def prompt_and_generate():
@@ -442,15 +453,14 @@ def generate_newsletters(send_subscriber, send_public, date_filter, process_reve
     if not GHOST_ADMIN_API_KEY:
         print("\u2717 GHOST_ADMIN_API_KEY is not set. Add it as a repository secret on GitHub.")
         return False
+    if not re.fullmatch(r"[0-9a-f]{24}:[0-9a-f]{64}", GHOST_ADMIN_API_KEY):
+        print("\u2717 GHOST_ADMIN_API_KEY doesn't look like a Ghost Admin API key. "
+              "Copy only the Admin API key itself, not the Content API key or any label.")
+        return False
 
     tree = ET.parse(XML_FILE)
     root = tree.getroot()
     print(f"\nFound {len(root.findall('puzzle'))} puzzles in XML")
-    token = create_token(GHOST_ADMIN_API_KEY)
-    headers = {
-        'Authorization': f'Ghost {token}',
-        'Content-Type': 'application/json'
-    }
 
     # Collect matching puzzles first
     matching_puzzles = []
@@ -494,24 +504,29 @@ def generate_newsletters(send_subscriber, send_public, date_filter, process_reve
         print()
         return check_key()
 
-    # Process the sorted puzzles
-    all_ok = True
+    # Test the key before creating anything
+    if not check_key():
+        return False
+
+    # Process the sorted puzzles, stopping at the first failure
     for puzzle, puzzle_date in matching_puzzles:
         puzzle_id = puzzle.attrib.get("id", "unknown")
         date_str = puzzle_date.strftime("%Y-%m-%d")
         print(f"Processing puzzle for {date_str}, ID: {puzzle_id}, Words: {len(puzzle.findall('word'))}")
 
-        if send_subscriber:
-            all_ok = process_subscriber_newsletter(puzzle, puzzle_date, headers) and all_ok
-
-        if send_public:
-            all_ok = process_public_newsletter(puzzle, puzzle_date, headers) and all_ok
+        headers = auth_headers()
+        ok = not send_subscriber or process_subscriber_newsletter(puzzle, puzzle_date, headers)
+        ok = ok and (not send_public or process_public_newsletter(puzzle, puzzle_date, headers))
+        if not ok:
+            print(f"\n\u2717 Stopped at {date_str}. The dates listed above it were created. "
+                  f"Check {date_str} in Ghost before running again, so nothing is created twice.")
+            return False
 
         # Add a blank line between puzzles for readability
         if send_subscriber and send_public:
             print()
 
-    return all_ok
+    return True
 
 def parse_day(value):
     return datetime.strptime(value.strip(), "%Y-%m-%d").date()
