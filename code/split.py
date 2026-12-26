@@ -20,7 +20,7 @@ import segno
 
 PUZZLES_XML = "xml/puzzles.xml"
 DATA_DIR = "data"
-SHEET_URL = "https://bee-box.github.io/bee-box/sheet.html?puzzleid="
+PAGE_URL = "https://bee-box.github.io/bee-box/{}.html?puzzleid={}"
 
 
 def write_json(name, value):
@@ -36,9 +36,9 @@ def write_json(name, value):
     return 1
 
 
-def qr_rows(puzzle_id):
-    """The scan code printed on worksheets, one hex number per row."""
-    matrix = segno.make(SHEET_URL + puzzle_id, error="m", micro=False).matrix
+def qr_rows(page, puzzle_id):
+    """The scan code printed on a worksheet, which opens that page for that day. One hex number per row."""
+    matrix = segno.make(PAGE_URL.format(page, puzzle_id), error="m", micro=False).matrix
     return [f"{int(''.join(str(int(bool(m))) for m in row), 2):x}" for row in matrix]
 
 
@@ -54,7 +54,7 @@ def puzzle_data(puzzle):
         "queenbee": int(puzzle.get("queenbee") or 0),
         "words": [[w.text, w.get("jumbled"), int(w.get("pangram") == "yes")]
                   for w in sorted(puzzle.findall("word"), key=lambda w: w.text)],
-        "qr": qr_rows(puzzle.get("id")),
+        "qr": {page: qr_rows(page, puzzle.get("id")) for page in ("sheet", "jumble", "grid")},
     }
 
 

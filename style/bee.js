@@ -272,15 +272,15 @@ function refreshWords() {
 
 const PAGE = 762; // px left on the page for the worksheet, under the header
 
-function qr() {
-  const rows = state.puzzle.qr, size = rows.length;
+function qr(page) {
+  const rows = state.puzzle.qr[page], size = rows.length;
   let path = "";
   rows.forEach((hex, y) => [...BigInt(`0x${hex}`).toString(2).padStart(size, "0")].forEach((bit, x) => { if (bit === "1") path += `M${x} ${y}h1v1h-1z`; }));
   return `<svg class="qr" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="Code that opens this puzzle online"><path d="${path}"></path></svg>`;
 }
-function printPage(title, body) {
+function printPage(title, body, page) {
   return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p>
-    <p class="small-ranks">${rankList()}</p></div><div class="scan">${qr()}Scan for answers</div></header>
+    <p class="small-ranks">${rankList()}</p></div><div class="scan">${qr(page)}${page === "grid" ? "Scan to open this grid" : "Scan for answers"}</div></header>
     ${body}<p class="end">THE END</p>
     <footer><span>${SITE}</span><span>Made by Kevin Kolb. Not affiliated with The New York Times.</span></footer></section>`;
 }
@@ -339,8 +339,8 @@ function renderPrint() {
     : state.jumble ? `<div class="jumbles">${printBands(34, 58)}</div>`
     : state.sort === "length" ? printBands(27, 48)
     : printColumns(state.lengths ? "lengths" : "circles");
-  $("print").innerHTML = printPage(toolName(), body) +
-    (state.answers && tool !== "grid" ? printPage("Answers", printColumns("answers") + `<p class="note">Pangrams are bold and underlined.</p>`) : "");
+  $("print").innerHTML = printPage(toolName(), body, tool === "sheet" && state.jumble ? "jumble" : tool) +
+    (state.answers && tool !== "grid" ? printPage("Answers", printColumns("answers") + `<p class="note">Pangrams are bold and underlined.</p>`, "sheet") : "");
 }
 
 /* ───── Subscribe and share ───── */
