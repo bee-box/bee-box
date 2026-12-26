@@ -12,7 +12,7 @@ feed:
   posts_limit: 15
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post }
+    values: { layout: post, tab: newsletter }
   - scope: { path: about.html }
     values: { layout: page }
   - scope: { path: other.html }

@@ -97,7 +97,7 @@ function readOptions(params) {
   state.sort = pick("sort", "sort", "length", "letter");
   if (state.sort === "length") state.lengths = true; // older links sort by length without asking for lengths
   state.letters = Number(pick("letters", "letters", "1", "2"));
-  state.jumble = pick("jumble", "jumble", "1", "0") === "1";
+  state.jumble = params.get("jumble") === "1"; // its own tab, so not remembered for the next visit
 }
 function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
   state.all = value === "words";
@@ -107,8 +107,9 @@ function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
   saveOptions();
 }
 function saveOptions() {
-  const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters), jumble: state.jumble ? "1" : "0" };
+  const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters) };
   try { localStorage.setItem("bee-options", JSON.stringify(options)); } catch {}
+  options.jumble = state.jumble ? "1" : "0";
   const url = new URL(location);
   if (Object.keys(options).some(name => url.searchParams.has(name))) {
     Object.entries(options).forEach(([name, value]) => url.searchParams.set(name, value));
@@ -120,10 +121,10 @@ function saveOptions() {
 
 // The tabs: Bee Jumble is Bee Sheet with its words jumbled
 const currentTab = () => state.tool === "grid" ? "grid" : state.jumble ? "jumble" : "sheet";
-const linkTo = tab => `${tab === "grid" ? "grid" : "sheet"}.html?date=${state.puzzle.date}${tab === "grid" ? "" : `&jumble=${tab === "jumble" ? 1 : 0}`}`;
+const linkTo = (tab, date = state.puzzle.date) => `${tab === "grid" ? "grid" : "sheet"}.html?date=${date}${tab === "jumble" ? "&jumble=1" : ""}`;
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
-  history.pushState(null, "", `${state.tool}.html?date=${date}`);
+  history.pushState(null, "", linkTo(currentTab(), date));
   load();
 }
 function goToTab(tab) {
@@ -136,7 +137,7 @@ function goToTab(tab) {
   window.gtag?.("event", "page_view", { page_title: document.title, page_location: location.href });
 }
 addEventListener("popstate", () => {
-  state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || state.tool;
+  state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || "sheet"; // the home page is Bee Sheet
   readOptions(new URLSearchParams(location.search));
   load();
 });
@@ -189,9 +190,10 @@ function render() {
   $("previous").disabled = puzzle.date <= info.first;
   $("next").disabled = puzzle.date >= info.latest;
   document.querySelectorAll("[data-go]").forEach(a => {
-    a.href = linkTo(a.dataset.go);
     a.dataset.go === currentTab() ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
+
+  keepDay(puzzle.date === info.latest ? "" : puzzle.date);
 
   const { words, pangrams, perfect, bingo, queenbee } = puzzle;
   const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
@@ -354,7 +356,7 @@ document.addEventListener("click", e => {
     const w = word.dataset.word;
     state.flipped.has(w) ? state.flipped.delete(w) : state.flipped.add(w);
     refreshWords();
-  } else if (tab && state.puzzle && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+  } else if (tab && tab.dataset.go !== "newsletter" && state.puzzle && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
     e.preventDefault();
     goToTab(tab.dataset.go);
   } else if (button) {

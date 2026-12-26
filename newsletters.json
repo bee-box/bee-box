@@ -1,0 +1,6 @@
+---
+# Which page holds each day's newsletter, for the date selector
+sitemap: false
+---
+{ {%- for post in site.posts reversed %}"{{ post.date | date: '%Y-%m-%d' }}":"{{ post.url }}"{% unless forloop.last %},{% endunless %}
+{% endfor -%} }

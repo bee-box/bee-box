@@ -16,6 +16,6 @@ sitemap: false
   // Links in newsletters that Ghost answers: click tracking, unsubscribe, sign-in, web versions and pictures
   const path = location.pathname.slice("{{ site.baseurl }}".length);
   if (/^\/(r|unsubscribe|members|email|p|content|ghost)(\/|$)/.test(path)) location.replace("{{ site.ghost }}" + path + location.search + location.hash);
-  else if (/^\/(author|page|tag)\//.test(path)) location.replace("{{ '/past-puzzles/' | relative_url }}");
+  else if (/^\/(author|page|tag)\//.test(path)) location.replace("{{ '/newsletter/' | relative_url }}");
   else if (/^\/rss\/?$/.test(path)) location.replace("{{ '/feed.xml' | relative_url }}");
 </script>

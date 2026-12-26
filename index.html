@@ -1,37 +1,9 @@
 ---
 layout: default
+tool: sheet
+title: Bee Sheet
+share: share/toolbox.png
+description: The first two letters of every word in the Spelling Bee. Tap to reveal a word, show lengths, jumble the words, or print a worksheet.
 ---
-<section class="hero">
-  <div class="wrap">
-    <div class="masthead">
-      <div>
-        <h1>The Completely <em>Unauthorized</em> Games Toolbox</h1>
-        <p>Free hints and printable worksheets for the Spelling Bee. Play on screen, or print a sheet and grab a pencil.</p>
-      </div>
-      <svg viewBox="10 14 280 272" aria-hidden="true">
-      <g class="center"><polygon points="196.0,150.0 173.0,189.8 127.0,189.8 104.0,150.0 127.0,110.2 173.0,110.2" /><text x="150.0" y="165.0">B</text></g>
-      <g><polygon points="196.0,64.0 173.0,103.8 127.0,103.8 104.0,64.0 127.0,24.2 173.0,24.2" /><text x="150.0" y="79.0">T</text></g>
-      <g><polygon points="270.5,107.0 247.5,146.8 201.5,146.8 178.5,107.0 201.5,67.2 247.5,67.2" /><text x="224.5" y="122.0">O</text></g>
-      <g><polygon points="270.5,193.0 247.5,232.8 201.5,232.8 178.5,193.0 201.5,153.2 247.5,153.2" /><text x="224.5" y="208.0">O</text></g>
-      <g><polygon points="196.0,236.0 173.0,275.8 127.0,275.8 104.0,236.0 127.0,196.2 173.0,196.2" /><text x="150.0" y="251.0">L</text></g>
-      <g><polygon points="121.5,193.0 98.5,232.8 52.5,232.8 29.5,193.0 52.5,153.2 98.5,153.2" /><text x="75.5" y="208.0">O</text></g>
-      <g><polygon points="121.5,107.0 98.5,146.8 52.5,146.8 29.5,107.0 52.5,67.2 98.5,67.2" /><text x="75.5" y="122.0">X</text></g>
-      </svg>
-    </div>
-    <nav class="tools" aria-label="Tools">
-      <a href="sheet.html"><b>Bee Sheet</b>The first two letters of every word</a>
-      <a href="jumble.html"><b>Bee Jumble</b>Every word, scrambled</a>
-      <a href="grid.html"><b>Bee Grid</b>Word counts by letter and length</a>
-    </nav>
-  </div>
-</section>
-
-<main class="wrap home">
-  <h2>Latest puzzles</h2>
-  <ul class="cards">
-    {%- for post in site.posts limit: 8 %}
-    <li><a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="" width="360" height="360"{% if forloop.index > 4 %} loading="lazy"{% endif %} />{{ post.title }}</a></li>
-    {%- endfor %}
-  </ul>
-  <a class="button" href="past-puzzles/">All past puzzles</a>
-</main>
+{% include day.html title=page.title label="Puzzle date" %}
+<main id="puzzle" class="wrap"><p class="loading">Loading…</p></main>

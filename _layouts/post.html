@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
+{% assign day = page.date | date: "%Y-%m-%d" %}
+{% include day.html title="Newsletter" label="Newsletter date" date=day %}
 <main class="wrap">
   <article class="post">
-    <h1>{{ page.title }}</h1>
     {%- if page.puzzle %}
     <nav class="tools" aria-label="Tools for this day">
       <a href="{{ '/sheet.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Sheet</b>The first two letters of every word</a>
@@ -12,14 +13,12 @@ layout: default
     </nav>
     <img src="{{ page.image | relative_url }}" alt="" />
     {%- else %}
+    <h2>{{ page.title }}</h2>
     <img src="{{ page.image | relative_url }}" alt="" />
     <div class="old">
 {{ content }}
     </div>
     {%- endif %}
-    <nav class="nearby" aria-label="Nearby days">
-      {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">Previous: {{ page.previous.title }}</a>{% endif %}
-      {%- if page.next %}<a href="{{ page.next.url | relative_url }}">Next: {{ page.next.title }}</a>{% endif %}
-    </nav>
+    <p><a href="{{ '/newsletter/' | relative_url }}">All past newsletters</a></p>
   </article>
 </main>

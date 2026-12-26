@@ -1,0 +1,31 @@
+---
+layout: default
+tab: newsletter
+title: Newsletter
+permalink: /newsletter/
+redirect_from: /past-puzzles/
+description: A free email every morning with that day's Spelling Bee hints and worksheets, and every newsletter since April 2025.
+---
+{% include day.html title="Newsletter" label="Newsletter date" %}
+<main class="wrap home">
+  <p id="missing" class="message" hidden></p>
+  <h2>Past newsletters</h2>
+  <ul class="cards">
+    {%- for post in site.posts limit: 8 %}
+    <li><a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="" width="360" height="360" loading="lazy" />{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+  {% include signup.html %}
+  <h2>Every newsletter</h2>
+  {%- assign months = site.posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
+  <div class="months">
+    {%- for month in months %}
+    <details{% if forloop.first %} open{% endif %}><summary>{{ month.name }}</summary>
+    <ul>
+      {%- for post in month.items %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {%- endfor %}
+    </ul></details>
+    {%- endfor %}
+  </div>
+</main>
