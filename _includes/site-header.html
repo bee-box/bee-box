@@ -1,14 +1,13 @@
 <header class="top site">
   <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {% unless page.url == '/' %}<a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}
     <nav aria-label="Site">
       <a href="{{ '/sheet.html' | relative_url }}">Bee Sheet</a>
       <a href="{{ '/jumble.html' | relative_url }}">Bee Jumble</a>
       <a href="{{ '/grid.html' | relative_url }}">Bee Grid</a>
-      <a href="{{ '/past-puzzles/' | relative_url }}"{% if page.url == '/past-puzzles/' %} aria-current="page"{% endif %}>Past puzzles</a>
       <a href="{{ '/other/' | relative_url }}"{% if page.url == '/other/' %} aria-current="page"{% endif %}>Other tools</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="https://www.nytimes.com/puzzles/spelling-bee">Play the Bee</a>
+      <a class="play" href="https://www.nytimes.com/puzzles/spelling-bee">Play the Bee</a>
     </nav>
   </div>
 </header>
