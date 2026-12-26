@@ -59,13 +59,16 @@ jobs:
         run: python code/waxer.py
         continue-on-error: false
 
+      - name: 📄 Write one small file per puzzle
+        run: python code/split.py
+
       - name: 🚀 Commit and push updated files
         run: |
           RUN_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
           
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add xml/words.xml xml/puzzles.xml log/log.txt
+          git add xml/words.xml xml/puzzles.xml log/log.txt data
           
           # Check if there are changes to commit
           if git diff --cached --quiet; then
