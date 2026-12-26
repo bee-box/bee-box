@@ -8,7 +8,7 @@ Newsletters use `images/MM-DD.png`, so a holiday that changes date each year nee
 | 02-18.png | Bee on concrete (was 02-15) | Traded with 02-15 |
 | 03-28.png | Bee with decorated egg (was 04-05) | Easter |
 | 04-05.png | Bee among pink flowers (copy of 11-13) | Easter 2026 has passed |
-| 07-10.png | Running of the Bulls (was 07-11) | Second Saturday in July |
+| 07-10.png | New Running of the Bulls art (the earlier version is 07-11.png here) | Second Saturday in July |
 | 07-11.png | National 7-Eleven Day (from `backup_images`) | Running of the Bulls moved |
 | 10-03.png | Bee on pumpkin (was 10-06) | Traded with 10-06 |
 | 10-06.png | National Coffee with a Cop Day (was 10-03) | First Wednesday in October |
