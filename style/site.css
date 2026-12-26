@@ -1,18 +1,27 @@
 /* Pages other than the tools, plus the signup form. bee.css loads first. */
 .site .wrap { padding-block: 20px; align-items: center; }
 .brand { color: inherit; font-size: 22px; font-weight: 700; line-height: 1.15; text-decoration: none; }
-.site nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: -2px; }
+.site nav { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-left: -2px; }
 .site nav a { padding: 10px 2px; color: inherit; font-weight: 500; text-decoration: none; }
 .site nav a:hover, .site nav [aria-current] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.site .play { margin-left: auto; padding: 10px 18px; border-radius: 8px; background: var(--ink); color: var(--yellow); font-weight: 700; }
 main { padding-block: 32px 56px; min-height: 60vh; }
 main > h1, .post h1 { margin-bottom: 12px; font-size: clamp(32px, 5vw, 48px); }
 main a:not([class]) { color: inherit; }
 
 .hero { background: var(--yellow); }
 .hero .wrap { padding-block: 12px 40px; }
-.hero h1 { font-size: clamp(34px, 6vw, 60px); letter-spacing: -.02em; max-width: 15em; }
-.hero p { margin: 14px 0 26px; font-size: 19px; max-width: 34em; }
-.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-bottom: 34px; }
+.masthead h1 { font-size: clamp(38px, 7.4vw, 84px); font-weight: 800; line-height: .98; letter-spacing: -.03em; }
+.masthead em { width: fit-content; margin: .1em 0 .14em -.06em; padding: .04em .16em .06em; display: block; border-radius: .1em; background: var(--ink); color: var(--yellow); font-style: normal; transform: rotate(-2deg); }
+.masthead p { margin-top: 22px; font-size: 20px; max-width: 30em; }
+.masthead svg { flex: none; width: clamp(200px, 27vw, 310px); }
+.masthead polygon { fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.masthead text { font-size: 44px; font-weight: 700; text-anchor: middle; }
+.masthead .center polygon { fill: var(--ink); }
+.masthead .center text { fill: var(--yellow); }
+@media (max-width: 759px) { .masthead svg { display: none; } .site nav { column-gap: 16px; } .site .play { padding-inline: 14px; } }
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 .tools a { padding: 18px 20px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; text-decoration: none; }
 .tools a:hover { background: var(--pale); }
 .tools b { display: block; font-size: 22px; }
