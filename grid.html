@@ -157,7 +157,14 @@ async function loadPuzzleData() {
       selected = mostRecent;
     }
 
-    if (!selected) throw new Error("No puzzle selected.");
+    if (!selected) {
+      const blank = [...xml.querySelectorAll("puzzle")].find(p => puzzleId
+        ? p.getAttribute("id") === puzzleId
+        : p.getAttribute("date") === date);
+      populateDateSelector(sorted, null);
+      showMissingPuzzle(blank);
+      return;
+    }
     populateDateSelector(sorted, selected?.getAttribute('date'));
     displayPuzzle(selected);
   } catch (err) {
@@ -180,6 +187,19 @@ function populateDateSelector(puzzles, selectedDate) {
     if (d === selectedDate) opt.selected = true;
     sel.appendChild(opt);
   });
+}
+
+// Explain a link we can't fill instead of quietly showing a different puzzle
+function showMissingPuzzle(blank) {
+  const date = blank && blank.getAttribute("date");
+  const message = date
+    ? `The ${toolName} for ${formatDateString(date)} isn't ready yet. It appears early that morning, so please check back then.`
+    : "We couldn't find that puzzle. The link may be incomplete.";
+  document.getElementById("navtitleContent").textContent = date ? formatDateString(date) : "";
+  const header = document.getElementById("headerContent");
+  header.className = "";
+  header.innerHTML = `<p>${message}</p><p><a href="${window.location.pathname}">See a recent puzzle</a></p>`;
+  document.querySelectorAll("#tool, #twoletter").forEach(el => { el.style.display = "none"; });
 }
 
 function formatDateString(dateStr) {

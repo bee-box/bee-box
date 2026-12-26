@@ -183,9 +183,12 @@ async function loadPuzzleData() {
     }
 
     if (!selected) {
-      // If no puzzle is found with the specified id or date, show the second most recent one
-      selected = puzzles.at(-2);
-      console.warn(`No puzzle found with id=${puzzleId} or date=${date}. Showing second most recent puzzle instead.`);
+      const blank = [...xml.querySelectorAll("puzzle")].find(p => puzzleId
+        ? p.getAttribute("id") === puzzleId
+        : p.getAttribute("date") === date);
+      populateDateSelector(puzzles, null);
+      showMissingPuzzle(blank);
+      return;
     }
     
     // Keep track of currently displayed date for dropdown reset if needed
@@ -207,6 +210,19 @@ function populateDateSelector(puzzles, selectedDate) {
     const d = p.getAttribute("date");
     s.add(new Option(d, d, d === selectedDate, d === selectedDate));
   });
+}
+
+// Explain a link we can't fill instead of quietly showing a different puzzle
+function showMissingPuzzle(blank) {
+  const date = blank && blank.getAttribute("date");
+  const message = date
+    ? `The ${toolName} for ${formatDateString(date)} isn't ready yet. It appears early that morning, so please check back then.`
+    : "We couldn't find that puzzle. The link may be incomplete.";
+  document.getElementById("navtitleContent").textContent = date ? formatDateString(date) : "";
+  const header = document.getElementById("headerContent");
+  header.className = "";
+  header.innerHTML = `<p>${message}</p><p><a href="${window.location.pathname}">See a recent puzzle</a></p>`;
+  document.querySelectorAll("#combinedSection").forEach(el => { el.style.display = "none"; });
 }
 
 function formatDateString(str) {
