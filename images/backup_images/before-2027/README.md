@@ -4,14 +4,18 @@ Newsletters use `images/MM-DD.png`, so a holiday that changes date each year nee
 
 | File | 2027 picture | Reason |
 | --- | --- | --- |
+| 02-11.png | Same picture, with the plaque corrected | It read February 10th |
 | 02-15.png | Bee with American flag (was 02-18) | Presidents' Day |
 | 02-18.png | Bee on concrete (was 02-15) | Traded with 02-15 |
 | 03-28.png | Bee with decorated egg (was 04-05) | Easter |
-| 04-05.png | Bee among pink flowers (copy of 11-13) | Easter 2026 has passed |
+| 04-05.png | MONDAY.png | Easter 2026 has passed; April 5, 2027 is a Monday |
 | 07-10.png | New Running of the Bulls art (the earlier version is 07-11.png here) | Second Saturday in July |
 | 07-11.png | National 7-Eleven Day (from `backup_images`) | Running of the Bulls moved |
+| 07-25.png | Same picture, without the year | It read July 25, 2025 |
+| 09-18.png | Oktoberfest (was 10-20) | Oktoberfest 2027 is Sep 18 to Oct 3 |
 | 10-03.png | Bee on pumpkin (was 10-06) | Traded with 10-06 |
 | 10-06.png | National Coffee with a Cop Day (was 10-03) | First Wednesday in October |
+| 10-20.png | Bee on green circle (was 09-18) | Traded with 09-18 |
 | 11-25.png | Happy Thanksgiving (was 11-26) | Thanksgiving |
 | 11-26.png | Bee on mushroom (was 11-25) | Traded with 11-25 |
 
