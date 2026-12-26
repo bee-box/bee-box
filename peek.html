@@ -1,400 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-D39VM8GND8');
-</script>
   <meta charset="UTF-8" />
-  <title id="pageTitle">Bee Peek</title>
+  <title>Bee Peek is now part of Bee Sheet</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="style/peek.css">
+  <meta name="description" content="Bee Sheet can now show each word's length and sort by length, just like Bee Peek did." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Completely Unauthorized Games Toolbox" />
+  <meta property="og:title" content="Bee Peek is now part of Bee Sheet" />
+  <meta property="og:description" content="Bee Sheet can now show each word's length and sort by length, just like Bee Peek did." />
+  <meta property="og:image" content="https://bee-box.github.io/bee-box/share/sheet.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A Bee Sheet: letters, word counts and boxes to fill in" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="style/bee.ico" type="image/x-icon" />
+  <link rel="preload" href="style/rubik.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style/bee.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-D39VM8GND8');
+  </script>
 </head>
-<body>
-<nav id="navtitle" class="section-box">
-  <div class="nav-container">
-    <div class="nav-left">
-      <h1 id="toolNameHeading">Bee Peek</h1>
-      <div id="navtitleContent" class="date-display"></div>
-    </div>
-    <div class="nav-right" id="navControls">
-      <select id="dateSelector"><option value="">Choose a Day</option></select>
-      <button id="printButton">Print</button>
-      <button id="revealButton">Reveal</button>
-      <a href="https://beebox.ghost.io" target="_blank">Home</a>
-      <a href="#" id="subscribePopupBtn" onclick="openSubscribeModal(); return false;">Subscribe</a>
-    </div>
+<body data-tool="sheet">
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="https://thecompletelyunauthorizedgamestoolbox.com">The Completely Unauthorized Games Toolbox</a>
+    <h1 style="padding-bottom: 18px">Bee Peek is now part of Bee Sheet</h1>
   </div>
-</nav>
+</header>
 
-<section id="header" class="section-box">
-  <div id="headerContent" class="loading">Loading...</div>
-</section>
+<main id="puzzle" class="wrap">
+  <div class="message">
+    <p>Everything Bee Peek did, Bee Sheet now does too. Choose <b>Sort by length</b> to see the words the way Bee Peek showed them, or show each word's length next to its first two letters. Your choice prints that way too.</p>
+    <a class="button dark" id="open" href="sheet.html?sort=length">Open Bee Sheet, sorted by length</a>
+  </div>
+</main>
 
-<!-- 🔧 CHANGED: Added 'combined-container' class -->
-<section id="combinedSection" class="section-box combined-container">
-  <div id="combinedContent" class="loading">Loading...</div>
-</section>
-
-<footer class="section-box">
-  <p>Made by Kevin Kolb · <a href="https://thecompletelyunauthorizedgamestoolbox.com" target="_blank">https://thecompletelyunauthorizedgamestoolbox.com</a></p>
+<footer class="bottom">
+  <div class="wrap">
+    <p>Get today's tools by email every morning, free.</p>
+    <a class="button yellow" href="https://thecompletelyunauthorizedgamestoolbox.com/subscribe-popup/" data-subscribe>Subscribe</a>
+    <p>Made by Kevin Kolb. <a href="https://thecompletelyunauthorizedgamestoolbox.com">The Completely Unauthorized Games Toolbox</a> is not affiliated with The New York Times.</p>
+  </div>
 </footer>
 
-<div class="modal-overlay" id="subscribeOverlay">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeSubscribeModal()">&times;</button>
-    <iframe src="https://beebox.ghost.io/subscribe/" title="Subscribe Form"></iframe>
-  </div>
-</div>
-
 <script>
-// This is the modified JavaScript code to replace the script section in peek.html
-
-const toolName = "Bee Peek";
-let globalWords = [];
-let revealMode = false;
-let mostRecentPuzzleDate = null; // Store the most recent puzzle date
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("pageTitle").textContent = toolName;
-  document.getElementById("toolNameHeading").textContent = toolName;
-  setupEventListeners();
-  loadPuzzleData();
-});
-
-function setupEventListeners() {
-  document.getElementById("dateSelector").addEventListener("change", (e) => {
-    const d = e.target.value;
-    if (d) {
-      // Check if selected date is the most recent puzzle date
-      if (d === mostRecentPuzzleDate) {
-        // Open subscribe modal when trying to access most recent puzzle
-        openSubscribeModal();
-        // Reset the select to previous value
-        setTimeout(() => populateDateSelector(window.cachedPuzzles, window.currentDisplayedDate), 100);
-      } else {
-        const u = new URL(window.location);
-        u.searchParams.set("date", d);
-        u.searchParams.delete("puzzleid");
-        window.location.href = u.toString();
-      }
-    }
-  });
-
-  document.getElementById("printButton").addEventListener("click", () => {
-    const wordBoxes = document.querySelectorAll(".word-box");
-    
-    // Store current state of each word box before printing
-    wordBoxes.forEach((b) => {
-      // Save current display text and background color
-      b.setAttribute("data-print-value", b.textContent);
-      b.setAttribute("data-print-bg", b.style.backgroundColor || "");
-    });
-
-    window.addEventListener("beforeprint", () => {
-      // Set to print value (current state) before printing
-      wordBoxes.forEach(
-        (b) => (b.textContent = b.getAttribute("data-print-value"))
-      );
-    }, { once: true });
-
-    window.addEventListener("afterprint", () => {
-      // Restore to same state after printing (don't reset)
-      wordBoxes.forEach(b => {
-        // Keep the same text that was there before printing
-        b.textContent = b.getAttribute("data-print-value");
-        
-        // If it was revealed (had background color), keep it revealed
-        if (b.getAttribute("data-print-bg")) {
-          b.style.backgroundColor = b.getAttribute("data-print-bg");
-        }
-      });
-    }, { once: true });
-
-    window.print();
-  });
-
-  document.getElementById("revealButton").addEventListener("click", () => {
-    revealMode = !revealMode;
-    toggleRevealAll(revealMode);
-    document.getElementById("revealButton").textContent = revealMode ? "Hide" : "Reveal";
-  });
-}
-
-function openSubscribeModal() {
-  document.getElementById("subscribeOverlay").style.display = "flex";
-}
-function closeSubscribeModal() {
-  document.getElementById("subscribeOverlay").style.display = "none";
-}
-
-async function loadPuzzleData() {
-  const header = document.getElementById("headerContent");
-  const content = document.getElementById("combinedContent");
-  header.className = content.className = "loading";
-  header.textContent = content.textContent = "Loading...";
-
-  try {
-    const xml = new DOMParser().parseFromString(await (await fetch("xml/puzzles.xml")).text(), "application/xml");
-    const puzzles = [...xml.querySelectorAll("puzzle")]
-      .filter(p => p.getElementsByTagName("word").length)
-      .sort((a, b) => new Date(a.getAttribute("date")) - new Date(b.getAttribute("date")));
-
-    // Cache puzzles for later use
-    window.cachedPuzzles = puzzles;
-
-    // Get the most recent puzzle date (used to check access restrictions)
-    const mostRecentPuzzle = puzzles.at(-1);
-    mostRecentPuzzleDate = mostRecentPuzzle.getAttribute("date");
-
-    const params = new URLSearchParams(window.location.search);
-    const puzzleId = params.get("puzzleid");
-    const date = params.get("date");
-
-    let selected;
-    if (puzzleId) {
-      // Look for puzzle with matching id attribute - always allow access via puzzleid
-      selected = puzzles.find(p => p.getAttribute("id") === puzzleId);
-      
-      // If not found by id attribute, try finding by the element's id property
-      if (!selected) {
-        selected = puzzles.find(p => p.id === puzzleId);
-      }
-    } else if (date) {
-      // If date parameter is provided, check if it's not the most recent puzzle
-      if (date === mostRecentPuzzleDate) {
-        // If trying to access most recent puzzle by date, show subscribe modal
-        // and use second most recent puzzle instead
-        openSubscribeModal();
-        selected = puzzles.at(-2);
-      } else {
-        // For any other date, show that puzzle
-        selected = puzzles.find(p => p.getAttribute("date") === date);
-      }
-    } else {
-      // By default, show the second most recent puzzle with words
-      selected = puzzles.at(-2);
-    }
-
-    if (!selected) {
-      const blank = [...xml.querySelectorAll("puzzle")].find(p => puzzleId
-        ? p.getAttribute("id") === puzzleId
-        : p.getAttribute("date") === date);
-      populateDateSelector(puzzles, null);
-      showMissingPuzzle(blank);
-      return;
-    }
-    
-    // Keep track of currently displayed date for dropdown reset if needed
-    window.currentDisplayedDate = selected.getAttribute("date");
-    
-    populateDateSelector(puzzles, selected.getAttribute("date"));
-    displayPuzzle(selected);
-  } catch (err) {
-    header.innerHTML = `<p>⚠️ Error loading puzzle data.</p>`;
-    content.innerHTML = "";
-    console.error("Puzzle load error:", err);
-  }
-}
-
-function populateDateSelector(puzzles, selectedDate) {
-  const s = document.getElementById("dateSelector");
-  while (s.options.length > 1) s.remove(1);
-  [...puzzles].reverse().forEach(p => {
-    const d = p.getAttribute("date");
-    s.add(new Option(d, d, d === selectedDate, d === selectedDate));
-  });
-}
-
-// Explain a link we can't fill instead of quietly showing a different puzzle
-function showMissingPuzzle(blank) {
-  const date = blank && blank.getAttribute("date");
-  const message = date
-    ? `The ${toolName} for ${formatDateString(date)} isn't ready yet. It appears early that morning, so please check back then.`
-    : "We couldn't find that puzzle. The link may be incomplete.";
-  document.getElementById("navtitleContent").textContent = date ? formatDateString(date) : "";
-  const header = document.getElementById("headerContent");
-  header.className = "";
-  header.innerHTML = `<p>${message}</p><p><a href="${window.location.pathname}">See a recent puzzle</a></p>`;
-  document.querySelectorAll("#combinedSection").forEach(el => { el.style.display = "none"; });
-}
-
-function formatDateString(str) {
-  const [y, m, d] = str.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
-    weekday: "long", year: "numeric", month: "long", day: "numeric"
-  });
-}
-
-function displayPuzzle(p) {
-  const combinedContent = document.getElementById("combinedContent");
-  const headerContent = document.getElementById("headerContent");
-  combinedContent.innerHTML = headerContent.innerHTML = "";
-
-  const rawDate = p.getAttribute("date");
-  document.getElementById("navtitleContent").textContent = formatDateString(rawDate);
-
-  const counts = [...Array(7)].map((_, i) => ({
-    letter: (p.getAttribute(`letter${i + 1}`) || "").toUpperCase(),
-    count: +p.getAttribute(`letter${i + 1}count`) || 0
-  }));
-  const countMap = Object.fromEntries(counts.map(c => [c.letter, c.count]));
-  
-  // Center letter should be the first letter attribute
-  const center = p.getAttribute("letter1").toUpperCase();
-  
-  // Get all unique letters from attributes
-  const allLetters = counts.map(c => c.letter).filter(Boolean);
-  
-  // Create an array of letters excluding the center letter, and sort alphabetically
-  const otherLetters = allLetters.filter(letter => letter !== center).sort();
-
-  globalWords = [...p.getElementsByTagName("word")].map(w => ({
-    text: w.textContent,
-    length: +w.getAttribute("length"),
-    first: w.getAttribute("first").toUpperCase(),
-    jumbled: w.getAttribute("jumbled"),
-    firsttwo: w.getAttribute("firsttwo"),
-    revealed: false
-  }));
-
-  const q = +p.getAttribute("queenbee") || 0;
-  const thresh = q ? [
-    `Good Start: ${Math.round(q * 0.02)}`, `Moving Up: ${Math.round(q * 0.05)}`,
-    `Good: ${Math.round(q * 0.08)}`, `Solid: ${Math.round(q * 0.15)}`,
-    `Nice: ${Math.round(q * 0.25)}`, `Great: ${Math.round(q * 0.40)}`,
-    `Amazing: ${Math.round(q * 0.50)}`, `Genius: ${Math.round(q * 0.70)}`,
-    `Queen Bee: ${q}`
-  ] : [];
-
-  const headerFlex = document.createElement("div");
-  headerFlex.className = "header-flex";
-
-  const titleDiv = document.createElement("div");
-  titleDiv.className = "header-text";
-  titleDiv.innerHTML = [
-    `The Completely Unauthorized Games Toolbox presents the Bee Peek for ${formatDateString(rawDate)}`,
-    `Words: ${globalWords.length}, Pangrams: ${p.getAttribute("pangrams")} (${p.getAttribute("perfectpangrams")} Perfect), ${p.getAttribute("bingo") === "BINGO" ? "BINGO" : "NO BINGO"}`,
-    thresh.join(", ")
-  ].map(t => `<p>${t}</p>`).join("");
-
-  const hiveContainer = document.createElement("div");
-  hiveContainer.className = "hive-container";
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("width", "240");
-  svg.setAttribute("height", "220");
-  svg.setAttribute("viewBox", "-120 -110 240 220");
-
-  const hexSize = 40;
-  // Position the hexagons with center in the middle and other letters alphabetically arranged
-  const hexPositions = [
-    { x: 0, y: 0, letter: center, fill: "#FFDC00" },          // Center
-    { x: 0, y: -70, letter: otherLetters[0], fill: "#E6E6E6" },    // Top
-    { x: 60, y: -35, letter: otherLetters[1], fill: "#E6E6E6" },   // Top right
-    { x: 60, y: 35, letter: otherLetters[2], fill: "#E6E6E6" },    // Bottom right
-    { x: 0, y: 70, letter: otherLetters[3], fill: "#E6E6E6" },     // Bottom
-    { x: -60, y: 35, letter: otherLetters[4], fill: "#E6E6E6" },   // Bottom left
-    { x: -60, y: -35, letter: otherLetters[5], fill: "#E6E6E6" }   // Top left
-  ];
-
-  hexPositions.forEach(pos => {
-    const hex = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-    const points = [];
-    for (let i = 0; i < 6; i++) {
-      const angle = (Math.PI / 3) * i;
-      const x = pos.x + hexSize * Math.cos(angle);
-      const y = pos.y + hexSize * Math.sin(angle);
-      points.push(`${x},${y}`);
-    }
-    hex.setAttribute("points", points.join(" "));
-    hex.setAttribute("fill", pos.fill);
-    hex.setAttribute("stroke", "#FFFFFF");
-    hex.setAttribute("stroke-width", "2");
-    svg.appendChild(hex);
-
-    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    text.setAttribute("x", pos.x);
-    text.setAttribute("y", pos.y + 2);
-    text.setAttribute("text-anchor", "middle");
-    text.setAttribute("dominant-baseline", "middle");
-    text.setAttribute("font-size", "24");
-    text.setAttribute("font-weight", "bold");
-    text.setAttribute("font-family", "'Helvetica Neue', Arial, sans-serif");
-    text.textContent = pos.letter;
-    svg.appendChild(text);
-  });
-
-  hiveContainer.appendChild(svg);
-  headerFlex.appendChild(titleDiv);
-  headerFlex.appendChild(hiveContainer);
-  headerContent.appendChild(headerFlex);
-
-  const wordsContainer = document.createElement("div");
-  wordsContainer.className = "words-container";
-  const wordsByLength = {};
-  globalWords.forEach(word => {
-    if (!wordsByLength[word.length]) {
-      wordsByLength[word.length] = [];
-    }
-    wordsByLength[word.length].push(word);
-  });
-
-  const lengths = Object.keys(wordsByLength).map(Number).sort((a, b) => a - b);
-  lengths.forEach(length => {
-    const lengthGroup = document.createElement("div");
-    lengthGroup.className = "length-group";
-
-    const lengthHeader = document.createElement("div");
-    lengthHeader.className = "length-group-header";
-    lengthHeader.textContent = `${length}-letter words (${wordsByLength[length].length})`;
-    lengthGroup.appendChild(lengthHeader);
-
-    const wordsGrid = document.createElement("div");
-    wordsGrid.className = "words-grid";
-
-    const sortedWords = [...wordsByLength[length]].sort((a, b) =>
-      a.text.localeCompare(b.text)
-    );
-
-    sortedWords.forEach(word => {
-      const box = document.createElement("div");
-      box.className = "word-box";
-      box.dataset.word = word.text;
-      box.dataset.jumbled = word.firsttwo;
-      box.textContent = revealMode ? word.text : word.firsttwo;
-
-      box.addEventListener("click", () => {
-        const isRevealed = box.textContent === box.dataset.jumbled;
-        box.textContent = isRevealed ? box.dataset.word : box.dataset.jumbled;
-        box.style.backgroundColor = isRevealed ? "var(--jumble-highlight)" : "";
-      });
-
-      if (revealMode) {
-        box.style.backgroundColor = "var(--jumble-highlight)";
-      }
-
-      wordsGrid.appendChild(box);
-    });
-
-    lengthGroup.appendChild(wordsGrid);
-    wordsContainer.appendChild(lengthGroup);
-  });
-
-  combinedContent.appendChild(wordsContainer);
-}
-
-function toggleRevealAll(on) {
-  document.querySelectorAll(".word-box").forEach(b => {
-    b.textContent = on ? b.dataset.word : b.dataset.jumbled;
-    b.style.backgroundColor = on ? "var(--jumble-highlight)" : "";
-  });
-}
+  // Newsletters link here with a puzzle, so open the same one in Bee Sheet
+  const from = new URLSearchParams(location.search), to = new URLSearchParams();
+  for (const key of ["puzzleid", "date"]) if (from.has(key)) to.set(key, from.get(key));
+  to.set("sort", "length");
+  document.getElementById("open").href = "sheet.html?" + to;
 </script>
 </body>
 </html>
