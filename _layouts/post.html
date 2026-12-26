@@ -8,7 +8,6 @@ layout: default
     {%- if page.puzzle %}
     <nav class="tools" aria-label="Tools for this day">
       <a href="{{ '/sheet.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Sheet</b>The first two letters of every word</a>
-      <a href="{{ '/jumble.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Jumble</b>Every word, scrambled</a>
       <a href="{{ '/grid.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Grid</b>Word counts by letter and length</a>
     </nav>
     <img src="{{ page.image | relative_url }}" alt="" />

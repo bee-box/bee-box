@@ -97,7 +97,7 @@ function readOptions(params) {
   state.sort = pick("sort", "sort", "length", "letter");
   if (state.sort === "length") state.lengths = true; // older links sort by length without asking for lengths
   state.letters = Number(pick("letters", "letters", "1", "2"));
-  state.jumble = params.get("jumble") === "1"; // its own tab, so not remembered for the next visit
+  state.jumble = params.get("jumble") === "1"; // not remembered, so the next visit starts with first letters
 }
 function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
   state.all = value === "words";
@@ -119,20 +119,16 @@ function saveOptions() {
 
 /* ───── Moving around ───── */
 
-// The tabs: Bee Jumble is Bee Sheet with its words jumbled
-const currentTab = () => state.tool === "grid" ? "grid" : state.jumble ? "jumble" : "sheet";
-const linkTo = (tab, date = state.puzzle.date) => `${tab === "grid" ? "grid" : "sheet"}.html?date=${date}${tab === "jumble" ? "&jumble=1" : ""}`;
+const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}${tool === "sheet" && state.jumble ? "&jumble=1" : ""}`;
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
-  history.pushState(null, "", linkTo(currentTab(), date));
+  history.pushState(null, "", linkTo(state.tool, date));
   load();
 }
-function goToTab(tab) {
-  if (tab === currentTab()) return;
-  history.pushState(null, "", linkTo(tab));
-  state.tool = tab === "grid" ? "grid" : "sheet";
-  if (tab === "jumble") showWordsAs("jumble");
-  else if (tab === "sheet" && state.jumble) showWordsAs(String(state.letters));
+function goToTool(tool) {
+  if (tool === state.tool) return;
+  history.pushState(null, "", linkTo(tool));
+  state.tool = tool;
   render();
   window.gtag?.("event", "page_view", { page_title: document.title, page_location: location.href });
 }
@@ -190,7 +186,7 @@ function render() {
   $("previous").disabled = puzzle.date <= info.first;
   $("next").disabled = puzzle.date >= info.latest;
   document.querySelectorAll("[data-go]").forEach(a => {
-    a.dataset.go === currentTab() ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    a.dataset.go === tool ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
 
   keepDay(puzzle.date === info.latest ? "" : puzzle.date);
@@ -358,7 +354,7 @@ document.addEventListener("click", e => {
     refreshWords();
   } else if (tab && tab.dataset.go !== "newsletter" && state.puzzle && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
     e.preventDefault();
-    goToTab(tab.dataset.go);
+    goToTool(tab.dataset.go);
   } else if (button) {
     if (button.id === "printButton") print();
     if (button.id === "share") share();
