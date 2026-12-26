@@ -1,0 +1,18 @@
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="{{ '/' | relative_url }}">The Completely Unauthorized Games Toolbox</a>
+    <div>
+      <h1 id="title">{{ page.title }}</h1>
+      <p id="when"></p>
+    </div>
+    <div class="dates">
+      <button type="button" id="previous" aria-label="Previous day" disabled><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3L6 9l6 6" /></svg></button>
+      <label><span class="hidden">Puzzle date</span><input type="date" id="date" /></label>
+      <button type="button" id="next" aria-label="Next day" disabled><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3l6 6-6 6" /></svg></button>
+    </div>
+    <nav class="tabs" aria-label="Tools">
+      <a href="sheet.html" data-go="sheet"{% if page.tool == 'sheet' %} aria-current="page"{% endif %}>Sheet</a>
+      <a href="grid.html" data-go="grid"{% if page.tool == 'grid' %} aria-current="page"{% endif %}>Grid</a>
+    </nav>
+  </div>
+</header>

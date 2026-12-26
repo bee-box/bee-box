@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<main class="wrap">
+  <article class="post">
+    <h1>{{ page.title }}</h1>
+    {%- if page.puzzle %}
+    <nav class="tools" aria-label="Tools for this day">
+      <a href="{{ '/sheet.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Sheet</b>The first two letters of every word</a>
+      <a href="{{ '/jumble.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Jumble</b>Every word, scrambled</a>
+      <a href="{{ '/grid.html' | relative_url }}?puzzleid={{ page.puzzle }}"><b>Bee Grid</b>Word counts by letter and length</a>
+    </nav>
+    <img src="{{ page.image | relative_url }}" alt="" />
+    {%- else %}
+    <img src="{{ page.image | relative_url }}" alt="" />
+    <div class="old">
+{{ content }}
+    </div>
+    {%- endif %}
+    <nav class="nearby" aria-label="Nearby days">
+      {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">Previous: {{ page.previous.title }}</a>{% endif %}
+      {%- if page.next %}<a href="{{ page.next.url | relative_url }}">Next: {{ page.next.title }}</a>{% endif %}
+    </nav>
+  </article>
+</main>

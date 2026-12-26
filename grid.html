@@ -1,68 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Bee Grid</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="How many Spelling Bee words start with each letter, by length, with a two letter list. Print it as a worksheet." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The Completely Unauthorized Games Toolbox" />
-  <meta property="og:title" content="Bee Grid" />
-  <meta property="og:description" content="How many Spelling Bee words start with each letter, by length, with a two letter list. Print it as a worksheet." />
-  <meta property="og:image" content="https://bee-box.github.io/bee-box/share/grid.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A Bee Grid: a table of word counts by letter and length" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="style/bee.ico" type="image/x-icon" />
-  <link rel="preload" href="style/rubik.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style/bee.css" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-D39VM8GND8');
-  </script>
-</head>
-<body data-tool="grid">
-
-<header class="top">
-  <div class="wrap">
-    <a class="home" href="https://thecompletelyunauthorizedgamestoolbox.com">The Completely Unauthorized Games Toolbox</a>
-    <div>
-      <h1 id="title">Bee Grid</h1>
-      <p id="when"></p>
-    </div>
-    <div class="dates">
-      <button type="button" id="previous" aria-label="Previous day" disabled><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3L6 9l6 6" /></svg></button>
-      <label><span class="hidden">Puzzle date</span><input type="date" id="date" /></label>
-      <button type="button" id="next" aria-label="Next day" disabled><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3l6 6-6 6" /></svg></button>
-    </div>
-    <nav class="tabs" aria-label="Tools">
-      <a href="sheet.html" data-go="sheet">Sheet</a>
-      <a href="grid.html" data-go="grid" aria-current="page">Grid</a>
-    </nav>
-  </div>
-</header>
-
+---
+layout: default
+tool: grid
+title: Bee Grid
+share: share/grid.png
+description: How many Spelling Bee words start with each letter, by length, with a two letter list. Print it as a worksheet.
+---
 <main id="puzzle" class="wrap"><p class="loading">Loading…</p></main>
-
-<footer class="bottom">
-  <div class="wrap">
-    <p>Get today's tools by email every morning, free.</p>
-    <a class="button yellow" href="https://thecompletelyunauthorizedgamestoolbox.com/subscribe-popup/" data-subscribe>Subscribe</a>
-    <p>Made by Kevin Kolb. <a href="https://thecompletelyunauthorizedgamestoolbox.com">The Completely Unauthorized Games Toolbox</a> is not affiliated with The New York Times.</p>
-  </div>
-</footer>
-
-<div id="print"></div>
-
-<dialog id="subscribe" aria-label="Subscribe">
-  <iframe data-src="https://thecompletelyunauthorizedgamestoolbox.com/subscribe-popup/" title="Subscribe form"></iframe>
-  <form method="dialog"><button aria-label="Close">&times;</button></form>
-</dialog>
-
-<script src="style/bee.js"></script>
-</body>
-</html>

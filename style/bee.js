@@ -1,4 +1,4 @@
-/* Shared by sheet.html and grid.html. Each page sets <body data-tool="…">. */
+/* The tools: sheet.html and grid.html. Each page sets <body data-tool="…">. Loads after site.js. */
 
 const RANKS = [["Good Start", .02], ["Moving Up", .05], ["Good", .08], ["Solid", .15], ["Nice", .25],
   ["Great", .4], ["Amazing", .5], ["Genius", .7], ["Queen Bee", 1]];
@@ -312,13 +312,8 @@ function renderPrint() {
   $("print").innerHTML = printPage(toolName(), body, tool === "sheet" && state.jumble ? "jumble" : tool);
 }
 
-/* ───── Subscribe and share ───── */
+/* ───── Share ───── */
 
-function openSubscribe() {
-  const frame = $("subscribe").querySelector("iframe");
-  if (!frame.src) frame.src = frame.dataset.src; // load the form only when it is needed
-  $("subscribe").showModal();
-}
 async function share() {
   const { puzzle, tool } = state;
   const link = new URL(`${tool}.html`, location.href);
@@ -350,11 +345,6 @@ document.addEventListener("click", e => {
   } else if (tab && state.puzzle && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
     e.preventDefault();
     goToTool(tab.dataset.go);
-  } else if (e.target.closest("[data-subscribe]")) {
-    e.preventDefault();
-    openSubscribe();
-  } else if (e.target.id === "subscribe") {
-    $("subscribe").close(); // clicked outside the form
   } else if (button) {
     if (button.id === "printButton") print();
     if (button.id === "share") share();

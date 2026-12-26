@@ -1,0 +1,64 @@
+{%- assign title = page.title | default: site.title -%}
+{%- assign description = page.description | default: site.description -%}
+{%- assign image = page.share | default: 'share/toolbox.png' -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ title }}{% unless page.tool or page.url == '/' %} | {{ site.title }}{% endunless %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="{{ description }}" />
+  <link rel="canonical" href="{{ site.domain }}{{ page.url }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:image" content="{{ image | absolute_url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@BeeToolbox" />
+  <link rel="icon" href="{{ '/style/bee.ico' | relative_url }}" type="image/x-icon" />
+  <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}" />
+  <link rel="preload" href="{{ '/style/rubik.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="{{ '/style/bee.css' | relative_url }}" />
+  <link rel="stylesheet" href="{{ '/style/site.css' | relative_url }}" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-D39VM8GND8');
+  </script>
+</head>
+<body{% if page.tool %} data-tool="{{ page.tool }}"{% endif %}>
+
+{% if page.tool %}{% include tool-header.html %}{% else %}{% include site-header.html %}{% endif %}
+
+{{ content }}
+
+<footer class="bottom">
+  <div class="wrap">
+    <p>Get today's tools by email every morning, free.</p>
+    <a class="button yellow" href="{{ '/subscribe/' | relative_url }}" data-subscribe>Subscribe</a>
+    <nav aria-label="More">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/past-puzzles/' | relative_url }}">Past puzzles</a>
+      <a href="https://www.facebook.com/people/The-Completely-Unauthorized-NY-Times-Spelling-Bee-Toolbox/61575103060385/">Facebook</a>
+      <a href="https://x.com/BeeToolbox">X</a>
+      <a href="mailto:gamestoolbox@thegamebureau.com">Email</a>
+      <a href="{{ site.ghost }}/#/portal/account">Manage subscription</a>
+    </nav>
+    <p>Made by Kevin Kolb. Unofficial, and not affiliated with The New York Times.</p>
+  </div>
+</footer>
+{% if page.tool %}
+<div id="print"></div>
+{% endif %}
+<dialog id="subscribe" aria-labelledby="subscribe-title">
+  <form method="dialog"><button aria-label="Close">&times;</button></form>
+  {% include signup.html heading="subscribe-title" %}
+</dialog>
+
+<script src="{{ '/style/site.js' | relative_url }}"></script>
+{% if page.tool %}<script src="{{ '/style/bee.js' | relative_url }}"></script>
+{% endif %}</body>
+</html>

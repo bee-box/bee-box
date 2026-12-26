@@ -1,53 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Bee Peek is now part of Bee Sheet</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Bee Sheet can now show each word's length and sort by length, just like Bee Peek did." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The Completely Unauthorized Games Toolbox" />
-  <meta property="og:title" content="Bee Peek is now part of Bee Sheet" />
-  <meta property="og:description" content="Bee Sheet can now show each word's length and sort by length, just like Bee Peek did." />
-  <meta property="og:image" content="https://bee-box.github.io/bee-box/share/sheet.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A Bee Sheet: letters, word counts and boxes to fill in" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="style/bee.ico" type="image/x-icon" />
-  <link rel="preload" href="style/rubik.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style/bee.css" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-D39VM8GND8');
-  </script>
-</head>
-<body data-tool="sheet">
-
-<header class="top">
-  <div class="wrap">
-    <a class="home" href="https://thecompletelyunauthorizedgamestoolbox.com">The Completely Unauthorized Games Toolbox</a>
-    <h1 style="padding-bottom: 18px">Bee Peek is now part of Bee Sheet</h1>
-  </div>
-</header>
-
-<main id="puzzle" class="wrap">
+---
+layout: default
+title: Bee Peek is now part of Bee Sheet
+share: share/sheet.png
+description: Bee Sheet can now show each word's length and sort by length, just like Bee Peek did.
+---
+<main class="wrap">
+  <h1>Bee Peek is now part of Bee Sheet</h1>
   <div class="message">
-    <p>Everything Bee Peek did, Bee Sheet now does too. Choose <b>Sort by length</b> to see the words the way Bee Peek showed them, or show each word's length next to its first two letters. Your choice prints that way too.</p>
+    <p>Everything Bee Peek did, Bee Sheet now does too. Choose <b>Sort by length</b> to see the words the way Bee Peek showed them, or turn on <b>Word lengths</b> to see how long each word is. Your choice prints that way too.</p>
     <a class="button dark" id="open" href="sheet.html?sort=length">Open Bee Sheet, sorted by length</a>
   </div>
 </main>
-
-<footer class="bottom">
-  <div class="wrap">
-    <p>Get today's tools by email every morning, free.</p>
-    <a class="button yellow" href="https://thecompletelyunauthorizedgamestoolbox.com/subscribe-popup/" data-subscribe>Subscribe</a>
-    <p>Made by Kevin Kolb. <a href="https://thecompletelyunauthorizedgamestoolbox.com">The Completely Unauthorized Games Toolbox</a> is not affiliated with The New York Times.</p>
-  </div>
-</footer>
 
 <script>
   // Newsletters link here with a puzzle, so open the same one in Bee Sheet
@@ -56,5 +19,3 @@
   to.set("sort", "length");
   document.getElementById("open").href = "sheet.html?" + to;
 </script>
-</body>
-</html>

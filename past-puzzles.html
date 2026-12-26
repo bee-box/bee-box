@@ -1,0 +1,21 @@
+---
+layout: default
+title: Past puzzles
+permalink: /past-puzzles/
+description: Every Games Toolbox post since April 2025, by month.
+---
+<main class="wrap">
+  <h1>Past puzzles</h1>
+  <p>Looking for an earlier day? <a href="{{ '/sheet.html' | relative_url }}">Bee Sheet</a> has a date picker that goes back to May 2018.</p>
+  {%- assign months = site.posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
+  <div class="months">
+    {%- for month in months %}
+    <h2>{{ month.name }}</h2>
+    <ul>
+      {%- for post in month.items %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</main>
