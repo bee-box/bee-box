@@ -4,7 +4,7 @@
 .site nav { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-left: -2px; }
 .site nav a { padding: 10px 2px; color: inherit; font-weight: 500; text-decoration: none; }
 .site nav a:hover, .site nav [aria-current] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.site .play { margin-left: auto; padding: 10px 18px; border-radius: 8px; background: var(--ink); color: var(--yellow); font-weight: 700; }
+.site .play { margin-left: auto; padding: 10px 18px; color: var(--yellow); font-weight: 700; }
 main { padding-block: 32px 56px; min-height: 60vh; }
 main > h1, .post h1 { margin-bottom: 12px; font-size: clamp(32px, 5vw, 48px); }
 main a:not([class]) { color: inherit; }
@@ -53,18 +53,29 @@ main a:not([class]) { color: inherit; }
 .nearby a { color: inherit; }
 .nearby :last-child { margin-left: auto; text-align: right; }
 
-.signup h2 { font-size: 26px; line-height: 1.2; }
-.signup p { margin-top: 10px; }
-.signup div { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-.signup input { flex: 1 1 200px; height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 8px; }
-.signup .signup-note { font-size: 14px; color: var(--soft); }
+/* The form looks like the home page masthead, on the subscribe page and in the popup */
+.signup { position: relative; padding: 34px 32px 26px; overflow: hidden; border: 3px solid var(--ink); border-radius: 16px; background: var(--yellow); }
+.signup h2 { position: relative; font-size: clamp(32px, 9vw, 44px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.signup em { width: fit-content; margin: .12em 0 0 -.06em; padding: .04em .18em .08em; display: block; border-radius: .12em; background: var(--ink); color: var(--yellow); font-style: normal; transform: rotate(-2deg); }
+.signup p { position: relative; margin-top: 18px; font-size: 18px; }
+.signup div { position: relative; margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.signup input { flex: 1 1 200px; height: 52px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font-size: 17px; }
+.signup .button { min-height: 52px; padding: 0 24px; border-radius: 10px; color: var(--yellow); font-size: 17px; font-weight: 700; }
+.signup .button:hover { background: #000; }
+.signup .signup-note { margin-top: 14px; font-size: 14px; }
+.signup svg { position: absolute; top: -34px; right: -44px; width: 190px; fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.signup svg .center { fill: var(--ink); }
+@media (max-width: 479px) { .signup { padding-inline: 22px; } .signup svg { width: 120px; top: -48px; right: -30px; } .signup .button { flex: 1; justify-content: center; } }
 main .signup { max-width: 520px; }
 
-dialog { width: min(480px, 94vw); padding: 32px 28px; border: 0; border-radius: 12px; color: var(--ink); }
-dialog::backdrop { background: rgb(0 0 0 / .6); }
-dialog h2 { padding-right: 30px; }
-dialog [method=dialog] { position: absolute; top: 6px; right: 6px; }
-dialog [method=dialog] button { width: 44px; height: 44px; border: 0; background: none; color: #333; font-size: 26px; cursor: pointer; }
+dialog { width: min(500px, 94vw); padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+dialog [method=dialog] { position: absolute; z-index: 1; top: 12px; right: 12px; }
+dialog [method=dialog] button { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: pop .22s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+}
 
 .bottom { background: var(--ink); color: #fff; }
 .bottom .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
