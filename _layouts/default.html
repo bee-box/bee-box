@@ -5,10 +5,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>{{ title }}{% unless page.tool or page.url == '/' %} | {{ site.title }}{% endunless %}</title>
+  <title>{{ title }}{% unless page.url == '/404.html' %} | {{ site.title }}{% endunless %}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="{{ description }}" />
-  <link rel="canonical" href="{{ site.domain }}{{ page.url }}" />
+  <link rel="canonical" href="{{ site.domain }}{% if page.tool == 'sheet' %}/{% else %}{{ page.url }}{% endif %}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ site.title }}" />
   <meta property="og:title" content="{{ title }}" />
@@ -31,7 +31,7 @@
 </head>
 <body{% if page.tool %} data-tool="{{ page.tool }}"{% endif %}>
 
-{% if page.tool %}{% include tool-header.html %}{% else %}{% include site-header.html %}{% endif %}
+{% include header.html %}
 
 {{ content }}
 
@@ -40,8 +40,7 @@
     <p>Get today's tools by email every morning, free.</p>
     <a class="button yellow" href="{{ '/subscribe/' | relative_url }}" data-subscribe>Subscribe</a>
     <nav aria-label="More">
-      <a href="{{ '/' | relative_url }}">Home</a>
-      <a href="{{ '/past-puzzles/' | relative_url }}">Past puzzles</a>
+      <a href="{{ '/newsletter/' | relative_url }}">Past newsletters</a>
       <a href="https://www.facebook.com/people/The-Completely-Unauthorized-NY-Times-Spelling-Bee-Toolbox/61575103060385/">Facebook</a>
       <a href="https://x.com/BeeToolbox">X</a>
       <a href="mailto:gamestoolbox@thegamebureau.com">Email</a>
@@ -60,5 +59,6 @@
 
 <script src="{{ '/style/site.js' | relative_url }}"></script>
 {% if page.tool %}<script src="{{ '/style/bee.js' | relative_url }}"></script>
+{% elsif tab == 'newsletter' %}<script src="{{ '/style/newsletter.js' | relative_url }}"></script>
 {% endif %}</body>
 </html>
