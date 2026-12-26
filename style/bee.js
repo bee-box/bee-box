@@ -10,7 +10,7 @@ const state = {
   puzzle: null,
   fromId: false,          // opened from a newsletter link, which may show today's puzzle on any tool
   flipped: new Set(),     // words the reader tapped
-  all: false,             // "Reveal all" is on
+  all: false,             // "Show words" is on
   ranks: false,
   lengths: false,         // Bee Sheet: show each word's length in its box
   sort: "letter",         // Bee Sheet: group by "letter" or "length"
@@ -216,12 +216,9 @@ function controls() {
         ${choice("radio", 'name="sort" value="letter"', state.sort === "letter", "First letter")}
         ${choice("radio", 'name="sort" value="length"', state.sort === "length", "Length")}
       </fieldset>
-      <fieldset><legend>Words</legend>
-        ${choice("checkbox", 'id="jumble"', state.jumble, "Jumble")}
-        ${choice("checkbox", 'id="lengths"', state.lengths, "Show lengths")}
-      </fieldset>
-      <fieldset class="answers"><legend>Answers</legend>
-        ${choice("checkbox", 'id="reveal"', state.all, "Reveal all")}
+      <fieldset class="show"><legend>Show</legend>
+        ${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}
+        <div class="either">${choice("checkbox", 'id="jumble"', state.jumble, "Words jumbled")}${choice("checkbox", 'id="reveal"', state.all, "Words")}</div>
       </fieldset>
       <span class="found" id="found" role="status"></span>
     </div>`;
@@ -389,9 +386,10 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
-  if (e.target.id === "reveal") { state.all = e.target.checked; state.flipped.clear(); refreshWords(); }
+  // Jumbled words and whole words are one or the other. With both off, boxes show the first two letters.
+  if (e.target.id === "reveal") { state.all = e.target.checked; state.flipped.clear(); if (state.all) state.jumble = false; saveOptions(); render(); $("reveal").focus(); }
   if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
-  if (e.target.id === "jumble") { state.jumble = e.target.checked; saveOptions(); render(); $("jumble").focus(); }
+  if (e.target.id === "jumble") { state.jumble = e.target.checked; if (state.jumble) { state.all = false; state.flipped.clear(); } saveOptions(); render(); $("jumble").focus(); }
   if (e.target.name === "sort") { state.sort = e.target.value; saveOptions(); render(); document.querySelector("[name=sort]:checked").focus(); }
 });
 
