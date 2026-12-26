@@ -1,7 +1,7 @@
 /* On every page: the signup form, which sends to Ghost, and links meant for Ghost. */
 
 const signupDialog = document.getElementById("subscribe");
-const { ghost, domain } = document.querySelector(".signup").dataset;
+const { ghost, news, domain } = document.querySelector(".signup").dataset;
 
 function openSubscribe() {
   signupDialog.showModal();
@@ -17,7 +17,7 @@ document.addEventListener("click", e => {
   }
 });
 
-// Until the domain points here, Ghost answers on the domain. After that, on its own address.
+// Ghost answers on one of these: its own subdomain once the domain points here, or the domain until then.
 async function fetchToken(host) {
   const res = await fetch(`${host}/members/api/integrity-token/`);
   if (!res.ok || res.redirected) throw new Error(`No signup token from ${host}`);
@@ -30,7 +30,7 @@ document.querySelectorAll(".signup").forEach(form => form.addEventListener("subm
   button.disabled = true;
   note.textContent = "Sending…";
   try {
-    const site = await fetchToken(ghost).catch(() => fetchToken(domain));
+    const site = await Promise.any([ghost, news, domain].map(fetchToken));
     const res = await fetch(`${site.host}/members/api/send-magic-link/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
