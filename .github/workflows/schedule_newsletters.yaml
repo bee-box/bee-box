@@ -14,11 +14,11 @@ on:
         options: [both, subscriber, public]
         default: both
       start:
-        description: 'First date (YYYY-MM-DD)'
+        description: 'First date (2027-01-31 or 1/31/2027)'
         type: string
         required: true
       end:
-        description: 'Last date (YYYY-MM-DD, blank for just one day)'
+        description: 'Last date (same format, blank for just one day)'
         type: string
 
 permissions:

@@ -529,15 +529,22 @@ def generate_newsletters(send_subscriber, send_public, date_filter, process_reve
     return True
 
 def parse_day(value):
-    return datetime.strptime(value.strip(), "%Y-%m-%d").date()
+    """Read 2027-01-31, 2027/01/31 or US-style 1/31/2027."""
+    text = value.strip().replace('/', '-')
+    for fmt in ("%Y-%m-%d", "%m-%d-%Y"):
+        try:
+            return datetime.strptime(text, fmt).date()
+        except ValueError:
+            pass
+    raise argparse.ArgumentTypeError(f"can't read the date '{value}'. Use 2027-01-31 or 1/31/2027 (month first).")
 
 def main():
     parser = argparse.ArgumentParser(description="Schedule Games Toolbox newsletters in Ghost. "
                                                  "With no options, asks what to send.")
     parser.add_argument("--type", choices=["subscriber", "public", "both"])
-    parser.add_argument("--start", type=parse_day, help="first date, YYYY-MM-DD")
+    parser.add_argument("--start", type=parse_day, help="first date, YYYY-MM-DD or M/D/YYYY")
     parser.add_argument("--end", type=lambda v: parse_day(v) if v.strip() else None,
-                        help="last date, YYYY-MM-DD (default: same as --start)")
+                        help="last date, YYYY-MM-DD or M/D/YYYY (default: same as --start)")
     parser.add_argument("--preview", action="store_true", help="show the plan and test the key; create nothing")
     args = parser.parse_args()
 
