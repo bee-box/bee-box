@@ -1,0 +1,42 @@
+name: Remove Bee Peek from scheduled newsletters 🧹
+
+# Runs only when someone presses "Run workflow" on the Actions tab. Never sends or reschedules anything.
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Preview only (untick to save the change)'
+        type: boolean
+        default: true
+      start:
+        description: 'First puzzle date'
+        type: string
+        default: '2027-01-01'
+      end:
+        description: 'Last puzzle date'
+        type: string
+        default: '2027-12-31'
+
+permissions:
+  contents: read
+
+concurrency: schedule-newsletters
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: pip install -r requirements.txt
+      - name: Change the scheduled items in Ghost
+        env:
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          PREVIEW: ${{ inputs.preview }}
+        run: python -u admin/remove_peek.py
