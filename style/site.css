@@ -13,7 +13,6 @@ main a:not([class]) { color: inherit; }
 .cards a { color: inherit; font-weight: 600; text-decoration: none; }
 .cards a:hover { text-decoration: underline; }
 .cards img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; margin-bottom: 10px; border-radius: 10px; background: var(--pale); }
-.home .signup { margin: 14px 0 40px; }
 .months details { border-top: 1px solid var(--line); }
 .months summary { padding: 14px 0; font-size: 20px; font-weight: 700; cursor: pointer; }
 .months ul { padding: 0 0 18px; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 20px; }
@@ -58,11 +57,23 @@ dialog [method=dialog] button { width: 44px; height: 44px; border: 2px solid var
   @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.96); } }
 }
 
+
+/* The footer, the same on every page. bee.css keeps it off paper. */
 .bottom { background: var(--ink); color: #fff; }
-.bottom .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.bottom p:first-child { font-size: 18px; font-weight: 600; }
-.bottom p:last-child { flex: 1 0 100%; font-size: 14px; color: #d6d4cb; }
-.bottom nav { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 22px; }
-.bottom nav a { padding: 8px 0; color: #fff; }
+.bottom .wrap { padding-block: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; }
+.bottom a { color: inherit; text-decoration: none; }
+.bottom a:hover { color: var(--yellow); }
+.bottom .name { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.bottom nav { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 26px; }
+.bottom nav a { min-height: 44px; display: flex; align-items: center; font-weight: 500; }
+.bottom .social { flex: none; gap: 10px; }
+.bottom .social a { width: 44px; justify-content: center; border: 1px solid #5a5953; border-radius: 50%; }
+.bottom .social a:hover { border-color: var(--yellow); }
+.bottom svg { width: 20px; height: 20px; fill: currentColor; }
+.bottom p { flex: 1 0 100%; margin-top: 4px; padding-top: 20px; border-top: 1px solid #3b3a36; color: #b9b7ae; font-size: 14px; }
+@media (max-width: 759px) {
+  .bottom .social { order: 1; }
+  .bottom p { order: 2; }
+}
 
 @media print { .post, .prose { max-width: none; } body > main:not(#puzzle) { display: block; } }

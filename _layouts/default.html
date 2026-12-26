@@ -35,20 +35,7 @@
 
 {{ content }}
 
-<footer class="bottom">
-  <div class="wrap">
-    <p>Get today's tools by email every morning, free.</p>
-    <a class="button yellow" href="{{ '/subscribe/' | relative_url }}" data-subscribe>Subscribe</a>
-    <nav aria-label="More">
-      <a href="{{ '/newsletter/' | relative_url }}">Past newsletters</a>
-      <a href="https://www.facebook.com/people/The-Completely-Unauthorized-NY-Times-Spelling-Bee-Toolbox/61575103060385/">Facebook</a>
-      <a href="https://x.com/BeeToolbox">X</a>
-      <a href="mailto:gamestoolbox@thegamebureau.com">Email</a>
-      <a href="{{ site.ghost }}/#/portal/account">Manage subscription</a>
-    </nav>
-    <p>Made by Kevin Kolb. Unofficial, and not affiliated with The New York Times.</p>
-  </div>
-</footer>
+{% include footer.html %}
 {% if page.tool %}
 <div id="print"></div>
 {% endif %}
