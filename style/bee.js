@@ -212,7 +212,6 @@ function controls() {
         <div class="either">${[["2", "2 letters"], ["1", "1 letter"], ["jumble", "Words jumbled"], ["words", "Words"]].map(([value, label]) => choice("radio", `name="show" value="${value}"`, value === shown, label)).join("")}</div>
         <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "Sort by length") : ""}</div>
       </fieldset>
-      <span class="found" id="found" role="status"></span>
     </div>`;
 }
 
@@ -250,8 +249,6 @@ function refreshWords() {
     b.classList.toggle("longest", b.firstElementChild.textContent.length > 10);
     b.setAttribute("aria-pressed", open);
   });
-  const found = state.puzzle.words.filter(w => isOpen(w[0]));
-  if ($("found")) $("found").textContent = `${found.length} of ${state.puzzle.words.length} revealed`;
   renderPrint();
 }
 
