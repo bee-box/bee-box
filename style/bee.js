@@ -14,7 +14,8 @@ const state = {
   ranks: false,
   lengths: false,         // Bee Sheet: show each word's length in its box
   sort: "letter",         // Bee Sheet: group by "letter" or "length"
-  jumble: false           // Bee Sheet: show scrambled words instead of first two letters
+  letters: 2,             // Bee Sheet: how many first letters each box shows, 2 or 1
+  jumble: false           // Bee Sheet: show scrambled words instead of first letters
 };
 const toolName = () => state.tool === "grid" ? "Bee Grid" : state.jumble ? "Bee Jumble" : "Bee Sheet";
 let info;                 // newest and first puzzle dates, and dates with no puzzle
@@ -102,10 +103,11 @@ function readOptions(params) {
   const pick = (key, name, on, off) => params.has(name) ? (params.get(name) === on ? on : off) : (saved[key] ?? off);
   state.lengths = pick("lengths", "lengths", "1", "0") === "1";
   state.sort = pick("sort", "sort", "length", "letter");
+  state.letters = Number(pick("letters", "letters", "1", "2"));
   state.jumble = pick("jumble", "jumble", "1", "0") === "1";
 }
 function saveOptions() {
-  const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, jumble: state.jumble ? "1" : "0" };
+  const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters), jumble: state.jumble ? "1" : "0" };
   try { localStorage.setItem("bee-options", JSON.stringify(options)); } catch {}
   const url = new URL(location);
   if (Object.keys(options).some(name => url.searchParams.has(name))) {
@@ -146,6 +148,7 @@ addEventListener("popstate", () => {
 
 /* ───── Puzzle helpers ───── */
 
+const clueFor = ([word, jumble]) => state.jumble ? jumble : word.slice(0, state.letters);
 const isOpen = word => state.all !== state.flipped.has(word);
 const count = n => `${n} ${n === 1 ? "word" : "words"}`;
 const points = share => Math.round(state.puzzle.queenbee * share);
@@ -211,6 +214,7 @@ function render() {
 
 function controls() {
   const choice = (type, attrs, on, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span>${label}</span></label>`;
+  const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   return `<div class="bar">
       <fieldset class="either"><legend>Sort by</legend>
         ${choice("radio", 'name="sort" value="letter"', state.sort === "letter", "First letter")}
@@ -218,14 +222,14 @@ function controls() {
       </fieldset>
       <fieldset class="show"><legend>Show</legend>
         ${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}
-        <div class="either">${choice("checkbox", 'id="jumble"', state.jumble, "Words jumbled")}${choice("checkbox", 'id="reveal"', state.all, "Words")}</div>
+        <div class="either">${[["2", "2 letters"], ["1", "1 letter"], ["jumble", "Words jumbled"], ["words", "Words"]].map(([value, label]) => choice("radio", `name="show" value="${value}"`, value === shown, label)).join("")}</div>
       </fieldset>
       <span class="found" id="found" role="status"></span>
     </div>`;
 }
 
 const wordButton = ([word, jumble]) =>
-  `<button type="button" class="word" data-word="${word}" data-clue="${state.jumble ? jumble : word.slice(0, 2)}"><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}</button>`;
+  `<button type="button" class="word" data-word="${word}" data-clue="${clueFor([word, jumble])}"><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}</button>`;
 
 function lengthGroups() {
   return `<div class="groups">${byLength().map(([n, words]) => `<section><div class="group-head"><h2>${n} letters</h2><span>${count(words.length)}</span></div>
@@ -294,7 +298,7 @@ function printColumns() {
     span[filled.reduce((a, b) => b[1].length / span[b[0]] > a[1].length / span[a[0]] ? b : a)[0]]++;
   }
   rowHeight = Math.min(50, Math.floor(rowHeight));
-  const cell = ([word]) => `<div class="box${isOpen(word) ? " open" : ""}${isOpen(word) && word.length > 9 ? " long" : ""}"><span>${isOpen(word) ? word : word.slice(0, 2)}</span>${state.lengths ? `<small>${word.length}</small>` : ""}</div>`;
+  const cell = ([word]) => `<div class="box${isOpen(word) ? " open" : ""}${isOpen(word) && word.length > 9 ? " long" : ""}"><span>${isOpen(word) ? word : clueFor([word])}</span>${state.lengths ? `<small>${word.length}</small>` : ""}</div>`;
   return `<div class="columns" style="--row:${rowHeight}px">${groups.map(([letter, words]) => {
     const n = span[letter] || 0;
     return `<div style="width:${((n ? unit * n : EMPTY) / WIDTH * 100).toFixed(3)}%"><div class="head${letter === state.puzzle.center ? " center" : ""}"><b>${letter}</b> ${words.length}</div>
@@ -306,7 +310,6 @@ function printColumns() {
 function printBands(smallest, tallest) {
   const groups = state.sort === "length" ? byLength() : byLetter().filter(([, words]) => words.length);
   const heading = (key, n) => state.sort === "length" ? `${key}-letter words (${n})` : `${key} (${count(n)})`;
-  const clue = ([word, jumble]) => isOpen(word) ? word : state.jumble ? jumble : word.slice(0, 2);
   let across, height;
   for (across of [4, 5]) {
     height = (PAGE - groups.length * 34) / groups.reduce((sum, [, words]) => sum + Math.ceil(words.length / across), 0);
@@ -315,7 +318,7 @@ function printBands(smallest, tallest) {
   height = Math.max(smallest, Math.min(tallest, Math.floor(height)));
   return groups.map(([key, words]) => `<div class="band"><h2>${heading(key, words.length)}</h2>
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
-      `<div class="box${isOpen(w[0]) ? " open" : ""}"><span>${clue(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}</div>`).join("")}</div></div>`).join("");
+      `<div class="box${isOpen(w[0]) ? " open" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}</div>`).join("")}</div></div>`).join("");
 }
 function printGrid() {
   const starts = twoLetterStarts();
@@ -345,6 +348,7 @@ async function share() {
   const today = puzzle.date === info.latest && tool !== "grid";
   const link = new URL(`${tool}.html`, location.href);
   if (!today) link.searchParams.set("date", puzzle.date);
+  if (tool === "sheet" && state.letters === 1) link.searchParams.set("letters", "1");
   if (tool === "sheet" && state.jumble) link.searchParams.set("jumble", "1");
   const url = link.href;
   const data = { title: toolName(), text: today ? `${toolName()}: free hints and printable worksheets for the Spelling Bee` : `${toolName()} for ${niceDate(puzzle.date)}`, url };
@@ -386,10 +390,15 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
-  // Jumbled words and whole words are one or the other. With both off, boxes show the first two letters.
-  if (e.target.id === "reveal") { state.all = e.target.checked; state.flipped.clear(); if (state.all) state.jumble = false; saveOptions(); render(); $("reveal").focus(); }
   if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
-  if (e.target.id === "jumble") { state.jumble = e.target.checked; if (state.jumble) { state.all = false; state.flipped.clear(); } saveOptions(); render(); $("jumble").focus(); }
+  if (e.target.name === "show") {
+    const { value } = e.target;
+    state.all = value === "words";
+    state.jumble = value === "jumble";
+    if (value === "1" || value === "2") state.letters = Number(value);
+    state.flipped.clear();
+    saveOptions(); render(); document.querySelector("[name=show]:checked").focus();
+  }
   if (e.target.name === "sort") { state.sort = e.target.value; saveOptions(); render(); document.querySelector("[name=sort]:checked").focus(); }
 });
 
