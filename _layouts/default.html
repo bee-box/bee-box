@@ -5,10 +5,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>{{ title }}{% unless page.url == '/404.html' %} | {{ site.title }}{% endunless %}</title>
+  <title>{{ title }}{% unless page.url == '/' %} | {{ site.title }}{% endunless %}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="{{ description }}" />
-  <link rel="canonical" href="{{ site.domain }}{% if page.tool == 'sheet' %}/{% else %}{{ page.url }}{% endif %}" />
+  <link rel="canonical" href="{{ site.domain }}{{ page.url }}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ site.title }}" />
   <meta property="og:title" content="{{ title }}" />

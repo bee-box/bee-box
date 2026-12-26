@@ -133,7 +133,7 @@ function goToTool(tool) {
   window.gtag?.("event", "page_view", { page_title: document.title, page_location: location.href });
 }
 addEventListener("popstate", () => {
-  state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || "sheet"; // the home page is Bee Sheet
+  state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || state.tool;
   readOptions(new URLSearchParams(location.search));
   load();
 });
