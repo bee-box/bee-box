@@ -1,0 +1,18 @@
+# GitHub Pages builds the site from this folder with Jekyll and sets the address itself,
+# so links work both at bee-box.github.io/bee-box and at the site's own domain.
+title: The Completely Unauthorized Games Toolbox
+description: Free hints and printable worksheets for the New York Times Spelling Bee.
+domain: https://thecompletelyunauthorizedgamestoolbox.com
+ghost: https://beebox.ghost.io   # newsletter signup, sign-in and unsubscribe
+timezone: America/Chicago
+plugins: [jekyll-redirect-from, jekyll-sitemap, jekyll-feed]
+exclude: [README.md, requirements.txt, code, log]
+feed:
+  posts_limit: 15
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: about.html }
+    values: { layout: page }
+  - scope: { path: other.html }
+    values: { layout: page }

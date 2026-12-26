@@ -1,0 +1,9 @@
+<form class="signup" data-ghost="{{ site.ghost }}" data-domain="{{ site.domain }}">
+  <h2{% if include.heading %} id="{{ include.heading }}"{% endif %}>Get today's tools by email</h2>
+  <p>A free email every morning with links to that day's hints and worksheets.</p>
+  <div>
+    <input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email" />
+    <button class="button dark">Subscribe</button>
+  </div>
+  <p class="signup-note" role="status">No spam. Unsubscribe any time.</p>
+</form>

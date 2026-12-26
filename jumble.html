@@ -1,33 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Bee Jumble</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Every word in the Spelling Bee, scrambled. Tap to unscramble a word, or print a worksheet." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The Completely Unauthorized Games Toolbox" />
-  <meta property="og:title" content="Bee Jumble" />
-  <meta property="og:description" content="Every word in the Spelling Bee, scrambled. Tap to unscramble a word, or print a worksheet." />
-  <meta property="og:image" content="https://bee-box.github.io/bee-box/share/jumble.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A Bee Jumble: scrambled words in boxes" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="style/bee.ico" type="image/x-icon" />
-  <link rel="preload" href="style/rubik.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style/bee.css" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-D39VM8GND8');
-  </script>
-</head>
-<body data-tool="sheet">
-
-<main id="puzzle" class="wrap">
+---
+layout: default
+title: Bee Jumble
+share: share/jumble.png
+description: Every word in the Spelling Bee, scrambled. Tap to unscramble a word, or print a worksheet.
+---
+<main class="wrap">
   <div class="message">
     <p>Bee Jumble is now an option on Bee Sheet.</p>
     <a class="button dark" id="open" href="sheet.html?jumble=1&amp;sort=length">Open Bee Jumble</a>
@@ -43,5 +20,3 @@
   document.getElementById("open").href = "sheet.html?" + to;
   location.replace("sheet.html?" + to);
 </script>
-</body>
-</html>

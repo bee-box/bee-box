@@ -1,0 +1,21 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+<main class="wrap">
+  <h1>We couldn't find that page</h1>
+  <div class="message">
+    <p>The link may be old or incomplete.</p>
+    <a class="button dark" href="{{ '/' | relative_url }}">Go to the home page</a>
+  </div>
+</main>
+
+<script>
+  // Links in newsletters that Ghost answers: click tracking, unsubscribe, sign-in, web versions and pictures
+  const path = location.pathname.slice("{{ site.baseurl }}".length);
+  if (/^\/(r|unsubscribe|members|email|p|content|ghost)(\/|$)/.test(path)) location.replace("{{ site.ghost }}" + path + location.search + location.hash);
+  else if (/^\/(author|page|tag)\//.test(path)) location.replace("{{ '/past-puzzles/' | relative_url }}");
+  else if (/^\/rss\/?$/.test(path)) location.replace("{{ '/feed.xml' | relative_url }}");
+</script>

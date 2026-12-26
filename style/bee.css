@@ -1,4 +1,4 @@
-/* Shared by sheet.html, grid.html, jumble.html and peek.html. */
+/* Look of the whole site, the two tools and the printed worksheets. Pages other than the tools add site.css. */
 @font-face { font-family: Rubik; src: url(rubik.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
 
 :root { --ink: #1a1a1a; --soft: #55544e; --line: #dddbd2; --pale: #f4f3ee; --yellow: #ffdc00; --tool: var(--yellow); --on-tool: var(--ink); }
@@ -93,17 +93,6 @@ h2 { font-size: 20px; }
 .message { padding: 24px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font-size: 20px; max-width: 34em; }
 .message .button { font-size: 16px; }
 .loading { color: var(--soft); }
-.bottom { background: var(--ink); color: #fff; }
-.bottom .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.bottom p:first-child { font-size: 18px; font-weight: 600; }
-.bottom p:last-child { flex: 1 0 100%; font-size: 14px; color: #d6d4cb; }
-.bottom a:not(.button) { color: var(--yellow); }
-
-dialog { width: min(540px, 95vw); height: min(620px, 92vh); padding: 0; border: 0; border-radius: 10px; overflow: hidden; }
-dialog::backdrop { background: rgb(0 0 0 / .6); }
-dialog iframe { width: 100%; height: 100%; border: 0; display: block; }
-dialog form { position: absolute; top: 6px; right: 6px; }
-dialog form button { width: 44px; height: 44px; border: 0; background: none; color: #333; font-size: 26px; cursor: pointer; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #print { display: none; }
 

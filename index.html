@@ -1,54 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Completely Unauthorized NYT Spelling Bee Toolbox</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background-color: #fffbee;
-      color: #333;
-      text-align: center;
-      padding: 3em;
-    }
-    h1 {
-      color: #f7b733;
-      margin-bottom: 0.5em;
-    }
-    a {
-      color: #0366d6;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .container {
-      max-width: 600px;
-      margin: auto;
-    }
-    .blurb {
-      font-size: 1.1em;
-      margin-top: 2em;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>🐝 Welcome to the Completely Unauthorized<br>Games Toolbox</h1>
-    <p>This is the GitHub home of all things <strong>Bee</strong> — scripts, hints, helpers, and a few buzzing surprises.</p>
-    
-    <div class="blurb">
-      <p>You're probably looking for <a href="https://beebox.ghost.io" target="_blank">https://beebox.ghost.io</a> — this is just the boring code warehouse for the Bee Box.</p>
-    </div>
-    
-    <p>
-      If you're into code and chaos, feel free to explore the repository on
-      <a href="https://github.com/bee-box/bee-box" target="_blank">GitHub</a>.
-    </p>
-    
-    <p>-not affiliated with the New York Times. Just a bunch of busy bees helping you play smarter.</p>
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <h1>Free hints and printable worksheets for the Spelling Bee</h1>
+    <p>Get unstuck without spoiling the puzzle. Play on screen, or print a sheet and grab a pencil.</p>
+    <nav class="tools" aria-label="Tools">
+      <a href="sheet.html"><b>Bee Sheet</b>The first two letters of every word</a>
+      <a href="jumble.html"><b>Bee Jumble</b>Every word, scrambled</a>
+      <a href="grid.html"><b>Bee Grid</b>Word counts by letter and length</a>
+    </nav>
   </div>
-</body>
-</html>
+</section>
+
+<main class="wrap home">
+  <h2>Latest puzzles</h2>
+  <ul class="cards">
+    {%- for post in site.posts limit: 8 %}
+    <li><a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="" width="360" height="360"{% if forloop.index > 4 %} loading="lazy"{% endif %} />{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+  <a class="button" href="past-puzzles/">All past puzzles</a>
+</main>
