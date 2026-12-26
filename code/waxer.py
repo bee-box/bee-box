@@ -173,7 +173,9 @@ def add_word_attributes(word_el, letterset=None):
     word_el.set("length", str(len(text)))
     word_el.set("first", text[0])  # First letter
     word_el.set("firsttwo", text[:2])  # First two letters
-    word_el.set("jumbled", generate_jumble(text))  # Jumbled version
+    # Keep a jumble once it is made, so printed worksheets match the site and daily changes stay small
+    if sorted(word_el.get("jumbled", "")) != sorted(text):
+        word_el.set("jumbled", generate_jumble(text))
     
     # Check if word is a pangram (contains all required letters)
     pangram = False
