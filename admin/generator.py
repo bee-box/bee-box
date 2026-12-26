@@ -4,6 +4,8 @@ Combined Newsletter Generator for Games Toolbox
 Generates and schedules both subscriber and public newsletters for spelling bee puzzles.
 """
 
+import argparse
+import sys
 import xml.etree.ElementTree as ET
 import requests
 import jwt
@@ -15,7 +17,8 @@ import json
 
 # === START: configuration ===
 GHOST_ADMIN_API_URL = 'https://beebox.ghost.io/ghost/api/admin'
-GHOST_ADMIN_API_KEY = '68890d47ec9644000185b866:36724bdf69b417f92fec3ef552fdf14f297935007748e877145f05feaa966499'
+# The key lives in the GitHub Actions secret of the same name. Never put it in this file.
+GHOST_ADMIN_API_KEY = os.environ.get('GHOST_ADMIN_API_KEY', '').strip()
 XML_FILE = os.path.join(os.path.dirname(__file__), '..', 'xml', 'puzzles.xml')
 local_tz = pytz.timezone('America/Chicago')
 # === END: configuration ===
@@ -239,7 +242,7 @@ def process_subscriber_newsletter(puzzle, puzzle_date, headers):
 
     if not response.ok:
         print(f"\u2717 Failed to create draft: {title} — {response.status_code}, {response.text}")
-        return
+        return False
 
     draft_data = response.json()
     post_id = draft_data['posts'][0]['id']
@@ -248,7 +251,7 @@ def process_subscriber_newsletter(puzzle, puzzle_date, headers):
     # If past date, leave as draft for manual sending
     if is_past:
         print(f"📝 Created as draft (past date - must be sent manually): {title}")
-        return
+        return True
 
     # If future date, schedule it as email-only
     schedule_payload = {
@@ -276,6 +279,8 @@ def process_subscriber_newsletter(puzzle, puzzle_date, headers):
         print(f"\u2713 Scheduled (email only): {title} ({utc_dt.strftime('%Y-%m-%d %H:%M')} UTC)")
     else:
         print(f"\u2717 Failed to schedule: {title} — {schedule_response.status_code}, {schedule_response.text}")
+
+    return schedule_response.ok
 
 def process_public_newsletter(puzzle, puzzle_date, headers):
     """Process and schedule a public archive newsletter (post-only, no email)."""
@@ -346,11 +351,27 @@ def process_public_newsletter(puzzle, puzzle_date, headers):
             print(f"\u2713 Scheduled (post only): {title} ({utc_dt.strftime('%Y-%m-%d %H:%M')} UTC)")
         else:
             print(f"\u2717 Failed: {title} — {response.status_code}, {response.text}")
+
+    return response.ok
 # === END: newsletter processors ===
 
 # === START: main function ===
-def generate_newsletters():
-    """Main function to generate and schedule newsletters."""
+def check_key():
+    """Read one post from Ghost to prove the key works. Changes nothing."""
+    response = requests.get(
+        f"{GHOST_ADMIN_API_URL}/posts/",
+        headers={'Authorization': f'Ghost {create_token(GHOST_ADMIN_API_KEY)}'},
+        params={'limit': 1, 'fields': 'id'},
+        timeout=30
+    )
+    if response.ok:
+        print("\u2713 Ghost accepted the key")
+    else:
+        print(f"\u2717 Ghost rejected the key — {response.status_code}, {response.text}")
+    return response.ok
+
+def prompt_and_generate():
+    """Ask what to send, then generate and schedule newsletters."""
     # Step 1: Select newsletter type
     print("What type of newsletter do you want to send?")
     print("1. Subscriber newsletter (email-only)")
@@ -360,7 +381,7 @@ def generate_newsletters():
 
     if newsletter_choice not in ["1", "2", "3"]:
         print("Invalid choice.")
-        return
+        return False
 
     send_subscriber = newsletter_choice in ["1", "3"]
     send_public = newsletter_choice in ["2", "3"]
@@ -387,7 +408,7 @@ def generate_newsletters():
             date_filter = lambda d: d.date() == day
         except ValueError:
             print("Invalid date format.")
-            return
+            return False
     elif choice == "3":
         start_date = input("Enter start date (YYYY-MM-DD): ").strip()
         try:
@@ -396,7 +417,7 @@ def generate_newsletters():
             date_filter = lambda d: start_day <= d.date() <= end_day
         except ValueError:
             print("Invalid date format.")
-            return
+            return False
     elif choice == "4":
         start_date = input("Enter start date (YYYY/MM/DD or YYYY-MM-DD): ").strip().replace('/', '-')
         end_date = input("Enter end date (YYYY/MM/DD or YYYY-MM-DD): ").strip().replace('/', '-')
@@ -405,14 +426,22 @@ def generate_newsletters():
             end_day = datetime.strptime(end_date, "%Y-%m-%d").date()
             if start_day > end_day:
                 print("Start date must be before end date.")
-                return
+                return False
             date_filter = lambda d: start_day <= d.date() <= end_day
         except ValueError:
             print("Invalid date format. Please use YYYY-MM-DD or YYYY/MM/DD.")
-            return
+            return False
     else:
         print("Invalid choice.")
-        return
+        return False
+
+    return generate_newsletters(send_subscriber, send_public, date_filter, process_reverse)
+
+def generate_newsletters(send_subscriber, send_public, date_filter, process_reverse=False, preview=False):
+    """Generate and schedule newsletters. Returns True if everything worked."""
+    if not GHOST_ADMIN_API_KEY:
+        print("\u2717 GHOST_ADMIN_API_KEY is not set. Add it as a repository secret on GitHub.")
+        return False
 
     tree = ET.parse(XML_FILE)
     root = tree.getroot()
@@ -442,7 +471,7 @@ def generate_newsletters():
 
     if not matching_puzzles:
         print("No matching puzzles found.")
-        return
+        return False
 
     # Sort puzzles by date
     if process_reverse:
@@ -452,25 +481,69 @@ def generate_newsletters():
         matching_puzzles.sort(key=lambda x: x[1])
         print(f"Processing {len(matching_puzzles)} puzzles\n")
 
+    if preview:
+        print("PREVIEW: nothing will be created in Ghost\n")
+        for _, puzzle_date in matching_puzzles:
+            for wanted, label, days in ((send_subscriber, "Email to subscribers", 0),
+                                        (send_public, "Public archive post", 1)):
+                if wanted:
+                    send_at = local_tz.localize(puzzle_date.replace(hour=3) + timedelta(days=days))
+                    action = "draft only (date has passed)" if send_at < datetime.now(pytz.utc) \
+                        else f"scheduled for {send_at.strftime('%a %Y-%m-%d %H:%M %Z')}"
+                    print(f"{puzzle_date.strftime('%Y-%m-%d')}  {label}: {action}")
+        print()
+        return check_key()
+
     # Process the sorted puzzles
+    all_ok = True
     for puzzle, puzzle_date in matching_puzzles:
         puzzle_id = puzzle.attrib.get("id", "unknown")
         date_str = puzzle_date.strftime("%Y-%m-%d")
         print(f"Processing puzzle for {date_str}, ID: {puzzle_id}, Words: {len(puzzle.findall('word'))}")
 
         if send_subscriber:
-            process_subscriber_newsletter(puzzle, puzzle_date, headers)
+            all_ok = process_subscriber_newsletter(puzzle, puzzle_date, headers) and all_ok
 
         if send_public:
-            process_public_newsletter(puzzle, puzzle_date, headers)
+            all_ok = process_public_newsletter(puzzle, puzzle_date, headers) and all_ok
 
         # Add a blank line between puzzles for readability
         if send_subscriber and send_public:
             print()
 
+    return all_ok
+
+def parse_day(value):
+    return datetime.strptime(value.strip(), "%Y-%m-%d").date()
+
+def main():
+    parser = argparse.ArgumentParser(description="Schedule Games Toolbox newsletters in Ghost. "
+                                                 "With no options, asks what to send.")
+    parser.add_argument("--type", choices=["subscriber", "public", "both"])
+    parser.add_argument("--start", type=parse_day, help="first date, YYYY-MM-DD")
+    parser.add_argument("--end", type=lambda v: parse_day(v) if v.strip() else None,
+                        help="last date, YYYY-MM-DD (default: same as --start)")
+    parser.add_argument("--preview", action="store_true", help="show the plan and test the key; create nothing")
+    args = parser.parse_args()
+
+    if len(sys.argv) == 1:
+        return prompt_and_generate()
+    if not args.type or not args.start:
+        parser.error("--type and --start are both required")
+    end = args.end or args.start
+    if end < args.start:
+        parser.error("--end must not be before --start")
+
+    return generate_newsletters(
+        args.type in ("subscriber", "both"),
+        args.type in ("public", "both"),
+        lambda d: args.start <= d.date() <= end,
+        preview=args.preview
+    )
+
 # === END: main function ===
 
 # === START: script entry point ===
 if __name__ == "__main__":
-    generate_newsletters()
+    sys.exit(0 if main() else 1)
 # === END: script entry point ===

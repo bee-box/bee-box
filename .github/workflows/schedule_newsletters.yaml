@@ -1,0 +1,53 @@
+name: Schedule newsletters 📬
+
+# Runs only when someone presses "Run workflow" on the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Preview only (untick to really schedule in Ghost; running twice makes duplicates)'
+        type: boolean
+        default: true
+      type:
+        description: 'What to schedule'
+        type: choice
+        options: [both, subscriber, public]
+        default: both
+      start:
+        description: 'First date (YYYY-MM-DD)'
+        type: string
+        required: true
+      end:
+        description: 'Last date (YYYY-MM-DD, blank for just one day)'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency: schedule-newsletters
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - run: pip install -r requirements.txt
+
+      - name: Schedule in Ghost
+        env:
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          TYPE: ${{ inputs.type }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          args=(--type "$TYPE" --start "$START" --end "$END")
+          if [ "$PREVIEW" = "true" ]; then args+=(--preview); fi
+          python -u admin/generator.py "${args[@]}"
