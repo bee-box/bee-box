@@ -33,4 +33,15 @@ These pictures were saved before new holiday art replaces them in `images/`:
 | 10-11.png | Columbus Day / Indigenous Peoples' Day |
 | 12-24.png | First evening of Hanukkah |
 
+These pictures were replaced with seasonal art that names no day, so it works every year:
+
+| File | Reason |
+| --- | --- |
+| 02-23.png | It read "Febtuary" |
+| 02-25.png | Pistachios, but National Pistachio Day is February 26 |
+| 02-26.png | Peanut Butter Lover's Day, which is March 1 |
+| 04-30.png | National Honey Bee Day, which is the third Saturday in August |
+| 11-08.png | It read "S.T.E.A.M.D" |
+| 12-04.png | It read "Decembar" |
+
 To undo a change, copy the file from this folder back into `images/`.
