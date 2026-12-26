@@ -1,0 +1,45 @@
+name: Edit a site page ✏️
+
+# Runs only when someone presses "Run workflow" on the Actions tab. Changes pages, never newsletters.
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Preview only (untick to save the change)'
+        type: boolean
+        default: true
+      page:
+        description: 'Last part of the page address, such as about'
+        type: string
+        required: true
+      find:
+        description: 'Text to replace, exactly as it appears'
+        type: string
+        required: true
+      replace:
+        description: 'New text'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: pip install -r requirements.txt
+      - name: Edit the page in Ghost
+        env:
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          PAGE: ${{ inputs.page }}
+          FIND: ${{ inputs.find }}
+          REPLACE: ${{ inputs.replace }}
+          PREVIEW: ${{ inputs.preview }}
+        run: python admin/edit_page.py
