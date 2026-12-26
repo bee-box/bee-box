@@ -8,12 +8,10 @@ const $ = id => document.getElementById(id);
 const state = {
   tool: document.body.dataset.tool,
   puzzle: null,
-  fromId: false,          // opened from a newsletter link, which may show today's puzzle on any tool
   flipped: new Set(),     // words the reader tapped
   all: false,             // "Show words" is on
-  ranks: false,
   lengths: false,         // Bee Sheet: show each word's length in its box
-  sort: "letter",         // Bee Sheet: group by "letter" or "length"
+  sort: "letter",         // Bee Sheet: group by "letter", or by "length" while lengths show
   letters: 2,             // Bee Sheet: how many first letters each box shows, 2 or 1
   jumble: false           // Bee Sheet: show scrambled words instead of first letters
 };
@@ -54,25 +52,19 @@ async function load() {
       puzzle = await getPuzzle(date);
       if (puzzle && puzzle.id !== id) puzzle = date = null;
     } else {
-      // Today's puzzle is for subscribers, except on Bee Grid
-      if (!date) date = state.tool === "grid" ? info.latest : step(info.latest, -1);
-      else if (date === info.latest && state.tool !== "grid") {
-        openSubscribe();
-        date = step(date, -1);
-      }
+      date ||= info.latest;
       puzzle = await getPuzzle(date);
     }
     if (!puzzle) return showMissing(date);
-    show(puzzle, Boolean(id));
+    show(puzzle);
   } catch (err) {
     console.error("Puzzle load error:", err);
     showMessage("The puzzle didn't load. Check your connection and try again.");
   }
 }
 
-function show(puzzle, fromId) {
+function show(puzzle) {
   state.puzzle = puzzle;
-  state.fromId = fromId;
   state.flipped.clear();
   state.all = false;
   render();
@@ -103,6 +95,7 @@ function readOptions(params) {
   const pick = (key, name, on, off) => params.has(name) ? (params.get(name) === on ? on : off) : (saved[key] ?? off);
   state.lengths = pick("lengths", "lengths", "1", "0") === "1";
   state.sort = pick("sort", "sort", "length", "letter");
+  if (state.sort === "length") state.lengths = true; // older links sort by length without asking for lengths
   state.letters = Number(pick("letters", "letters", "1", "2"));
   state.jumble = pick("jumble", "jumble", "1", "0") === "1";
 }
@@ -118,24 +111,14 @@ function saveOptions() {
 
 /* ───── Moving around ───── */
 
-function linkTo(tool, date = state.puzzle.date) {
-  const { puzzle, fromId } = state;
-  const query = fromId && date === puzzle.date ? `puzzleid=${puzzle.id}` : `date=${date}`;
-  return `${tool}.html?${query}`;
-}
+const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}`;
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
-  if (date === info.latest && state.tool !== "grid") {
-    openSubscribe();
-    $("date").value = state.puzzle?.date || "";
-    return;
-  }
   history.pushState(null, "", `${state.tool}.html?date=${date}`);
   load();
 }
 function goToTool(tool) {
   if (tool === state.tool) return;
-  if (tool !== "grid" && !state.fromId && state.puzzle.date === info.latest) return openSubscribe();
   history.pushState(null, "", linkTo(tool));
   state.tool = tool;
   render();
@@ -202,11 +185,10 @@ function render() {
   const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
-      <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">Share</button></div>
-      <div class="facts"><div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${tool === "grid" ? figure(perfect, perfect === 1 ? "perfect pangram" : "perfect pangrams") + figure(bingo ? 1 : 0, "bingo") : figure(points(.7), "Genius")}${figure(queenbee, "Queen Bee")}</div>
-      ${tool === "grid" ? `<p class="small-ranks">${rankList(RANKS.slice(0, -1))}</p>` : `<p class="more"><span>${perfect} perfect, ${bingo ? "bingo" : "no bingo"}</span> <button type="button" class="link" id="ranks" aria-expanded="${state.ranks}">${state.ranks ? "Hide ranks" : "All ranks"}</button></p>`}</div>
+      <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">SHARE</button></div>
+      <div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${figure(perfect, perfect === 1 ? "perfect pangram" : "perfect pangrams")}${figure(bingo ? 1 : 0, "bingo")}${figure(queenbee, "Queen Bee")}</div>
+      <p class="small-ranks" tabindex="0" aria-label="Ranks">${rankList(RANKS.slice(0, -1))}</p>
     </section>
-    ${state.ranks && tool !== "grid" ? `<ul class="ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span><b>${points(share)}</b></li>`).join("")}</ul>` : ""}
     ${tool === "grid" ? "" : controls()}
     ${tool === "grid" ? gridView() : sheetView()}`;
   refreshWords();
@@ -216,13 +198,9 @@ function controls() {
   const choice = (type, attrs, on, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span>${label}</span></label>`;
   const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   return `<div class="bar">
-      <fieldset class="either"><legend>Sort by</legend>
-        ${choice("radio", 'name="sort" value="letter"', state.sort === "letter", "First letter")}
-        ${choice("radio", 'name="sort" value="length"', state.sort === "length", "Length")}
-      </fieldset>
       <fieldset class="show"><legend>Show</legend>
-        ${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}
         <div class="either">${[["2", "2 letters"], ["1", "1 letter"], ["jumble", "Words jumbled"], ["words", "Words"]].map(([value, label]) => choice("radio", `name="show" value="${value}"`, value === shown, label)).join("")}</div>
+        <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "Sort by length") : ""}</div>
       </fieldset>
       <span class="found" id="found" role="status"></span>
     </div>`;
@@ -269,7 +247,7 @@ function refreshWords() {
 
 /* ───── Print: one letter-size page per worksheet, sized to fit ───── */
 
-const PAGE = 762; // px left on the page for the worksheet, under the header
+const PAGE = 740; // px left on the page for the worksheet, under the header
 
 function qr(page) {
   const rows = state.puzzle.qr[page], size = rows.length;
@@ -278,8 +256,7 @@ function qr(page) {
   return `<svg class="qr" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="Code that opens this puzzle online"><path d="${path}"></path></svg>`;
 }
 function printPage(title, body, page) {
-  return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p>
-    <p class="small-ranks">${rankList()}</p></div><div class="scan">${qr(page)}${page === "grid" ? "Scan to open this grid" : "Scan for answers"}</div></header>
+  return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p></div><div class="scan">${qr(page)}${page === "grid" ? "Scan to open this grid" : "Scan for answers"}</div><p class="small-ranks">${rankList()}</p></header>
     ${body}<p class="end">THE END</p>
     <footer><span>${SITE}</span><span>Made by Kevin Kolb. Not affiliated with The New York Times.</span></footer></section>`;
 }
@@ -343,25 +320,23 @@ function openSubscribe() {
   $("subscribe").showModal();
 }
 async function share() {
-  // Share by date, so today's subscriber link isn't passed around
   const { puzzle, tool } = state;
-  const today = puzzle.date === info.latest && tool !== "grid";
   const link = new URL(`${tool}.html`, location.href);
-  if (!today) link.searchParams.set("date", puzzle.date);
+  link.searchParams.set("date", puzzle.date);
   if (tool === "sheet" && state.letters === 1) link.searchParams.set("letters", "1");
   if (tool === "sheet" && state.jumble) link.searchParams.set("jumble", "1");
   const url = link.href;
-  const data = { title: toolName(), text: today ? `${toolName()}: free hints and printable worksheets for the Spelling Bee` : `${toolName()} for ${niceDate(puzzle.date)}`, url };
+  const data = { title: toolName(), text: `${toolName()} for ${niceDate(puzzle.date)}`, url };
   if (navigator.share) {
     try { await navigator.share(data); return; } catch (err) { if (err.name === "AbortError") return; }
   }
   try {
     await navigator.clipboard.writeText(url);
-    $("share").textContent = "Link copied";
+    $("share").textContent = "LINK COPIED";
   } catch {
     prompt("Copy this link:", url);
   }
-  setTimeout(() => { if ($("share")) $("share").textContent = "Share"; }, 2000);
+  setTimeout(() => { if ($("share")) $("share").textContent = "SHARE"; }, 2000);
 }
 
 /* ───── Events ───── */
@@ -381,7 +356,6 @@ document.addEventListener("click", e => {
   } else if (e.target.id === "subscribe") {
     $("subscribe").close(); // clicked outside the form
   } else if (button) {
-    if (button.id === "ranks") { state.ranks = !state.ranks; render(); $("ranks").focus(); }
     if (button.id === "printButton") print();
     if (button.id === "share") share();
     if (button.id === "previous") goToDate(step(state.puzzle.date, -1));
@@ -390,7 +364,11 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
-  if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
+  if (e.target.id === "lengths") {
+    state.lengths = e.target.checked;
+    if (!state.lengths) state.sort = "letter"; // sorting by length is only offered while lengths show
+    saveOptions(); render(); $("lengths").focus();
+  }
   if (e.target.name === "show") {
     const { value } = e.target;
     state.all = value === "words";
@@ -399,7 +377,7 @@ document.addEventListener("change", e => {
     state.flipped.clear();
     saveOptions(); render(); document.querySelector("[name=show]:checked").focus();
   }
-  if (e.target.name === "sort") { state.sort = e.target.value; saveOptions(); render(); document.querySelector("[name=sort]:checked").focus(); }
+  if (e.target.id === "sort") { state.sort = e.target.checked ? "length" : "letter"; saveOptions(); render(); $("sort").focus(); }
 });
 
 readOptions(new URLSearchParams(location.search));
