@@ -150,6 +150,7 @@ addEventListener("popstate", () => {
 const isOpen = word => state.all !== state.flipped.has(word);
 const count = n => `${n} ${n === 1 ? "word" : "words"}`;
 const points = share => Math.round(state.puzzle.queenbee * share);
+const rankList = () => RANKS.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ");
 const byLetter = () => [...state.puzzle.letters].map(letter => [letter, state.puzzle.words.filter(w => w[0][0] === letter)]);
 const lengthsUsed = () => [...new Set(state.puzzle.words.map(w => w[0].length))].sort((a, b) => a - b);
 const byLength = () => lengthsUsed().map(n => [n, state.puzzle.words.filter(w => w[0].length === n)]);
@@ -200,10 +201,10 @@ function render() {
   const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
-      <div><div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${figure(points(.7), "Genius")}${figure(queenbee, "Queen Bee")}</div>
-      <p class="more"><span>${perfect} perfect, ${bingo ? "bingo" : "no bingo"}</span> <button type="button" class="link" id="ranks" aria-expanded="${state.ranks}">${state.ranks ? "Hide ranks" : "All ranks"}</button></p></div>
+      <div><div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${tool === "grid" ? figure(perfect, perfect === 1 ? "perfect pangram" : "perfect pangrams") : figure(points(.7), "Genius")}${figure(queenbee, "Queen Bee")}</div>
+      ${tool === "grid" ? `<p class="more"><span>${bingo ? "Bingo" : "No bingo"}</span></p><p class="small-ranks">${rankList()}</p>` : `<p class="more"><span>${perfect} perfect, ${bingo ? "bingo" : "no bingo"}</span> <button type="button" class="link" id="ranks" aria-expanded="${state.ranks}">${state.ranks ? "Hide ranks" : "All ranks"}</button></p>`}</div>
     </section>
-    ${state.ranks ? `<ul class="ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span><b>${points(share)}</b></li>`).join("")}</ul>` : ""}
+    ${state.ranks && tool !== "grid" ? `<ul class="ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span><b>${points(share)}</b></li>`).join("")}</ul>` : ""}
     <div class="bar">
       ${tool === "grid" ? "" : `<button type="button" class="button dark" id="reveal">${state.all ? "Hide all" : "Reveal all"}</button>`}
       <button type="button" class="button" id="printButton">Print</button>
@@ -279,7 +280,7 @@ function qr() {
 }
 function printPage(title, body) {
   return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p>
-    <p class="small-ranks">${RANKS.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ")}</p></div><div class="scan">${qr()}Scan for answers</div></header>
+    <p class="small-ranks">${rankList()}</p></div><div class="scan">${qr()}Scan for answers</div></header>
     ${body}<p class="end">THE END</p>
     <footer><span>${SITE}</span><span>Made by Kevin Kolb. Not affiliated with The New York Times.</span></footer></section>`;
 }

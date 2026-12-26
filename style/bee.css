@@ -40,6 +40,8 @@ h1 { font-size: clamp(34px, 5vw, 44px); line-height: 1.05; }
 .figures span, .more { font-size: 14px; color: var(--soft); }
 .more { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
 .link { padding: 8px 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.small-ranks { margin-top: 6px; font-size: 14px; color: var(--soft); }
+.small-ranks span { white-space: nowrap; }
 .ranks { padding: 16px; list-style: none; background: var(--pale); border-radius: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 28px; }
 .ranks li { display: flex; justify-content: space-between; }
 
@@ -138,7 +140,6 @@ dialog form button { width: 44px; height: 44px; border: 0; background: none; col
   .page h1 { font-size: 38px; }
   .day { margin: 4px 0; font-size: 17px; font-weight: 600; }
   .small-ranks { margin-top: 5px; font-size: 12px; color: #555; }
-  .small-ranks span { white-space: nowrap; }
   .scan { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-align: center; }
   .qr { width: 78px; height: 78px; }
   .page h2 { font-size: 16px; }
