@@ -15,7 +15,7 @@ const state = {
   letters: 2,             // Bee Sheet: how many first letters each box shows, 2 or 1
   jumble: false           // Bee Sheet: show scrambled words instead of first letters
 };
-const toolName = () => state.tool === "grid" ? "Bee Grid" : state.jumble ? "Bee Jumble" : "Bee Sheet";
+const toolName = () => state.tool === "grid" ? "Bee Grid" : "Bee Sheet";
 let info;                 // newest and first puzzle dates, and dates with no puzzle
 
 /* ───── Data ───── */
