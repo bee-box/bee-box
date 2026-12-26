@@ -201,27 +201,33 @@ function render() {
   const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
-      <div><div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${tool === "grid" ? figure(perfect, perfect === 1 ? "perfect pangram" : "perfect pangrams") : figure(points(.7), "Genius")}${figure(queenbee, "Queen Bee")}</div>
+      <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">Share</button></div>
+      <div class="facts"><div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(pangrams, pangrams === 1 ? "pangram" : "pangrams")}${tool === "grid" ? figure(perfect, perfect === 1 ? "perfect pangram" : "perfect pangrams") : figure(points(.7), "Genius")}${figure(queenbee, "Queen Bee")}</div>
       ${tool === "grid" ? `<p class="more"><span>${bingo ? "Bingo" : "No bingo"}</span></p><p class="small-ranks">${rankList()}</p>` : `<p class="more"><span>${perfect} perfect, ${bingo ? "bingo" : "no bingo"}</span> <button type="button" class="link" id="ranks" aria-expanded="${state.ranks}">${state.ranks ? "Hide ranks" : "All ranks"}</button></p>`}</div>
     </section>
     ${state.ranks && tool !== "grid" ? `<ul class="ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span><b>${points(share)}</b></li>`).join("")}</ul>` : ""}
-    <div class="bar">
-      ${tool === "grid" ? "" : `<button type="button" class="button dark" id="reveal">${state.all ? "Hide all" : "Reveal all"}</button>`}
-      <button type="button" class="button" id="printButton">Print</button>
-      <button type="button" class="button" id="share">Share</button>
-      ${tool === "grid" ? "" : `<label class="check"><input type="checkbox" id="answers"${state.answers ? " checked" : ""}> Print answers too</label>
-      <span class="found" id="found" role="status"></span>`}
-      ${tool === "sheet" ? `<div class="options">
-        <fieldset><legend>Sort by</legend>
-          <label><input type="radio" name="sort" value="letter"${state.sort === "letter" ? " checked" : ""}><span>First letter</span></label>
-          <label><input type="radio" name="sort" value="length"${state.sort === "length" ? " checked" : ""}><span>Length</span></label>
-        </fieldset>
-        <label class="check"><input type="checkbox" id="jumble"${state.jumble ? " checked" : ""}> Jumble the words</label>
-        ${state.sort === "letter" ? `<label class="check"><input type="checkbox" id="lengths"${state.lengths ? " checked" : ""}> Show each word's length</label>` : ""}
-      </div>` : ""}
-    </div>
+    ${tool === "grid" ? "" : controls()}
     ${tool === "grid" ? gridView() : sheetView()}`;
   refreshWords();
+}
+
+function controls() {
+  const choice = (type, attrs, on, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span>${label}</span></label>`;
+  return `<div class="bar">
+      <fieldset class="either"><legend>Sort by</legend>
+        ${choice("radio", 'name="sort" value="letter"', state.sort === "letter", "First letter")}
+        ${choice("radio", 'name="sort" value="length"', state.sort === "length", "Length")}
+      </fieldset>
+      <fieldset><legend>Words</legend>
+        ${choice("checkbox", 'id="jumble"', state.jumble, "Jumble")}
+        ${choice("checkbox", `id="lengths"${state.sort === "length" ? " disabled" : ""}`, state.lengths, "Show lengths")}
+      </fieldset>
+      <fieldset class="answers"><legend>Answers</legend>
+        ${choice("checkbox", 'id="reveal"', state.all, "Reveal all")}
+        ${choice("checkbox", 'id="answers"', state.answers, "Print answers")}
+      </fieldset>
+      <span class="found" id="found" role="status"></span>
+    </div>`;
 }
 
 const wordButton = corner => ([word, jumble]) =>
@@ -264,7 +270,6 @@ function refreshWords() {
   document.querySelectorAll(".lengths span").forEach(s => s.classList.remove("open"));
   found.forEach(([w]) => document.querySelector(`.lengths span[data-letter="${w[0]}"][data-length="${w.length}"]:not(.open)`)?.classList.add("open"));
   if ($("found")) $("found").textContent = `${found.length} of ${state.puzzle.words.length} revealed`;
-  if ($("reveal")) $("reveal").textContent = state.all ? "Hide all" : "Reveal all";
   renderPrint();
 }
 
@@ -388,7 +393,6 @@ document.addEventListener("click", e => {
   } else if (e.target.id === "subscribe") {
     $("subscribe").close(); // clicked outside the form
   } else if (button) {
-    if (button.id === "reveal") { state.all = !state.all; state.flipped.clear(); refreshWords(); }
     if (button.id === "ranks") { state.ranks = !state.ranks; render(); $("ranks").focus(); }
     if (button.id === "printButton") print();
     if (button.id === "share") share();
@@ -398,6 +402,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
+  if (e.target.id === "reveal") { state.all = e.target.checked; state.flipped.clear(); refreshWords(); }
   if (e.target.id === "answers") { state.answers = e.target.checked; renderPrint(); }
   if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
   if (e.target.id === "jumble") { state.jumble = e.target.checked; saveOptions(); render(); $("jumble").focus(); }
