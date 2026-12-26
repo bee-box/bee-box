@@ -209,7 +209,8 @@ function controls() {
   const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   return `<div class="bar">
       <fieldset class="show"><legend>Show</legend>
-        <div class="either">${[["2", "2 letters"], ["1", "1 letter"], ["jumble", "Words jumbled"], ["words", "Words"]].map(([value, label]) => choice("radio", `name="show" value="${value}"`, value === shown, label)).join("")}</div>
+        ${[[["1", "FIRST LETTER"], ["2", "FIRST TWO"]], [["jumble", "Words jumbled"], ["words", "Words"]]].map(group =>
+          `<div class="either">${group.map(([value, label]) => choice("radio", `name="show" value="${value}"`, value === shown, label)).join("")}</div>`).join("")}
         <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "Sort by length") : ""}</div>
       </fieldset>
     </div>`;

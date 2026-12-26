@@ -25,7 +25,7 @@ button, a, label { touch-action: manipulation; }
 .big p { max-width: 34em; }
 .big p:first-of-type { margin-top: 26px; font-size: 22px; }
 .big .tabs { margin-top: 40px; }
-.big svg { position: absolute; top: 44px; right: 32px; width: clamp(200px, 26vw, 300px); }
+.big svg { position: absolute; top: 44px; right: 32px; width: clamp(130px, 14vw, 170px); }
 .big polygon { fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 .big text { font-size: 44px; font-weight: 700; text-anchor: middle; }
 .big .center polygon { fill: var(--ink); }
@@ -49,7 +49,7 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .summary { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 20px; }
 .actions { grid-area: 1 / 1 / 2 / -1; display: flex; justify-content: flex-end; gap: 8px; }
 .actions .button { white-space: nowrap; min-width: 84px; justify-content: center; }
-.hive { width: 122px; }
+.hive { width: 108px; }
 .hive polygon { fill: #e9e8e2; }
 .hive .center { fill: var(--yellow); }
 .hive text { font-size: 28px; font-weight: 700; text-anchor: middle; }
@@ -114,7 +114,7 @@ h2 { font-size: 20px; }
 
 @media (min-width: 760px) {
   .wrap { padding-inline: 32px; }
-  .hive { width: 190px; }
+  .hive { width: 150px; }
   .figures { grid-template-columns: repeat(4, auto); gap: 10px 24px; }
   .figures b { font-size: 30px; }
   .letters { grid-template-columns: repeat(2, 1fr); }
@@ -133,13 +133,7 @@ h2 { font-size: 20px; }
   .bar { padding: 12px; gap: 10px; }
   fieldset { flex: 1 0 100%; }
   legend { width: 36px; font-size: 14px; }
-  .lengths { margin-left: 46px; }
-  .show .either { display: grid; grid-template-columns: auto auto; }
-  .show .either label span { justify-content: center; }
-  .show .either label:nth-of-type(1) span { border-radius: 8px 0 0; }
-  .show .either label:nth-of-type(2) span { border-radius: 0 8px 0 0; }
-  .show .either label:nth-of-type(3) span { border-top: 0; border-left: 2px solid var(--ink); border-radius: 0 0 0 8px; }
-  .show .either label:nth-of-type(4) span { border-top: 0; border-radius: 0 0 8px; }
+  .either + .either, .lengths { margin-left: 46px; }
   fieldset label span { padding: 0 9px; font-size: 15px; }
 }
 
