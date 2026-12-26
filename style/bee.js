@@ -208,11 +208,11 @@ function controls() {
   const choice = (type, attrs, on, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span>${label}</span></label>`;
   const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   return `<div class="bar">
-      <fieldset class="show"><legend>Show</legend>
+      <div class="show" role="group" aria-labelledby="showLabel"><span class="legend" id="showLabel">Show</span>
         ${[[["1", "FIRST LETTER"], ["2", "FIRST TWO"]], [["jumble", "Words jumbled"], ["words", "Words"]]].map(group =>
           `<div class="either">${group.map(([value, label]) => choice("radio", `name="show" value="${value}"`, value === shown, label)).join("")}</div>`).join("")}
         <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "Word lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "Sort by length") : ""}</div>
-      </fieldset>
+      </div>
     </div>`;
 }
 
@@ -248,6 +248,7 @@ function refreshWords() {
     b.classList.toggle("open", open);
     b.classList.toggle("long", b.firstElementChild.textContent.length > 8);
     b.classList.toggle("longest", b.firstElementChild.textContent.length > 10);
+    b.classList.toggle("giant", b.firstElementChild.textContent.length > 12);
     b.setAttribute("aria-pressed", open);
   });
   renderPrint();
