@@ -55,7 +55,7 @@ if (location.hash.startsWith("#/portal")) {
 /* The chosen day follows the reader from tab to tab. With none chosen, every page opens on the newest day. */
 function keepDay(day) {
   try { day ? sessionStorage.setItem("bee-day", day) : sessionStorage.removeItem("bee-day"); } catch {}
-  document.querySelectorAll(".tabs [data-go]").forEach(a => {
+  document.querySelectorAll("[data-go]").forEach(a => {
     const url = new URL(a.href);
     day ? url.searchParams.set("date", day) : url.searchParams.delete("date");
     a.href = url;

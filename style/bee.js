@@ -121,15 +121,7 @@ function goToDate(date) {
   history.pushState(null, "", linkTo(state.tool, date));
   load();
 }
-function goToTool(tool) {
-  if (tool === state.tool) return;
-  history.pushState(null, "", linkTo(tool));
-  state.tool = tool;
-  render();
-  window.gtag?.("event", "page_view", { page_title: document.title, page_location: location.href });
-}
 addEventListener("popstate", () => {
-  state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || state.tool;
   saveOptions(); // choices stay as they are when going back a day
   load();
 });
@@ -183,10 +175,6 @@ function render() {
   $("date").max = info.latest;
   $("previous").disabled = puzzle.date <= info.first;
   $("next").disabled = puzzle.date >= info.latest;
-  document.querySelectorAll("[data-go]").forEach(a => {
-    a.dataset.go === tool ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  });
-
   keepDay(puzzle.date === info.latest ? "" : puzzle.date);
 
   const { words, pangrams, perfect, bingo } = puzzle;
@@ -350,14 +338,11 @@ async function share() {
 /* ───── Events ───── */
 
 document.addEventListener("click", e => {
-  const word = e.target.closest(".word"), tab = e.target.closest("[data-go]"), button = e.target.closest("button");
+  const word = e.target.closest(".word"), button = e.target.closest("button");
   if (word) {
     const w = word.dataset.word;
     state.flipped.has(w) ? state.flipped.delete(w) : state.flipped.add(w);
     refreshWords();
-  } else if (tab && tab.dataset.go !== "newsletter" && state.puzzle && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-    e.preventDefault();
-    goToTool(tab.dataset.go);
   } else if (button) {
     if (button.id === "printButton") print();
     if (button.id === "share") share();

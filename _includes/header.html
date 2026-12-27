@@ -7,8 +7,7 @@
     <nav class="tabs" aria-label="Site">
       <a href="{{ '/' | relative_url }}"{% if tab == 'home' %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/sheet.html' | relative_url }}" data-go="sheet"{% if tab == 'sheet' %} aria-current="page"{% endif %}>Bee Sheet</a>
-      <a href="{{ '/grid.html' | relative_url }}" data-go="grid"{% if tab == 'grid' %} aria-current="page"{% endif %}>Bee Grid</a>
-      <a href="{{ '/other/' | relative_url }}"{% if tab == 'other' %} aria-current="page"{% endif %}>Other Tools</a>
+      <a href="{{ '/other/' | relative_url }}"{% if tab == 'other' or tab == 'grid' %} aria-current="page"{% endif %}>Other Tools</a>
       <a href="{{ '/about/' | relative_url }}"{% if tab == 'about' %} aria-current="page"{% endif %}>About</a>
       <a class="play" href="https://www.nytimes.com/puzzles/spelling-bee">Play The Bee</a>
     </nav>

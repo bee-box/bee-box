@@ -1,6 +1,10 @@
-# The Other tools page. Each icon is drawn on a 24 by 24 grid in other.html's line style.
+# The Other tools page. Each icon is drawn on a 24 by 24 grid in other.html's line style. Our own tools have page instead of url.
 - game: Spelling Bee
   tools:
+    - name: Bee Grid
+      page: /grid.html
+      about: 'Ours. How many words start with each letter, by length, with a two letter list. Any day''s puzzle, no spoilers, and it prints as a worksheet.'
+      icon: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>'
     - name: Bee Buddy
       url: https://www.nytimes.com/interactive/2023/upshot/spelling-bee-buddy.html
       about: 'The Times'' own helper. Its grid and two-letter list update as you find words, with clues for the ones you''re missing. Needs a Times Games subscription.'

@@ -1,19 +1,19 @@
 ---
 title: Other Tools
-description: Helpers made by other people for Spelling Bee, Wordle, Connections, Strands, crosswords, sudoku and more.
+description: Bee Grid, plus helpers made by other people for Spelling Bee, Wordle, Connections, Strands, crosswords, sudoku and more.
 layout: default
 permalink: /other/
 tab: other
 ---
 <main class="wrap others">
   <h1>{{ page.title }}</h1>
-  <p>Helpers from around the web, grouped by game. We don't run these, so watch for spoilers, ads and sign-ups.</p>
+  <p>Helpers grouped by game. Bee Grid is ours. The rest are from around the web and we don't run them, so watch for spoilers, ads and sign-ups.</p>
   {%- for group in site.data.other_tools %}
   <section>
     <h2>{{ group.game }}</h2>
     <ul>
       {%- for tool in group.tools %}
-      <li><a href="{{ tool.url }}">
+      <li><a{% if tool.page %} href="{{ tool.page | relative_url }}" data-go{% else %} href="{{ tool.url }}"{% endif %}>
         <svg viewBox="0 0 24 24" aria-hidden="true">{{ tool.icon }}</svg>
         <span><b>{{ tool.name }}</b> {{ tool.about }}</span>
       </a></li>
