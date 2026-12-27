@@ -1,11 +1,8 @@
 <div class="wrap day-row">
-  <div>
-    <h1 id="title">{{ include.title }}</h1>
-    <p id="when"></p>
-  </div>
+  <h1 id="title">{{ include.title }}</h1>
   <div class="dates">
     <button type="button" id="previous" aria-label="Previous day" disabled><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3L6 9l6 6" /></svg></button>
-    <label><span class="hidden">{{ include.label }}</span><input type="date" id="date"{% if include.date %} value="{{ include.date }}"{% endif %} /></label>
+    <label><span class="hidden">{{ include.label }}</span><input type="date" id="date"{% if include.date %} value="{{ include.date }}"{% endif %} /><b id="when" aria-hidden="true"></b></label>
     <button type="button" id="next" aria-label="Next day" disabled><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3l6 6-6 6" /></svg></button>
   </div>
 </div>
