@@ -34,7 +34,7 @@ main a:not([class]) { color: inherit; }
 .months ul { padding: 0 0 18px; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 20px; }
 .months a { display: block; padding: 8px 0; color: inherit; }
 
-.prose { max-width: 42em; margin-inline: auto; font-size: 18px; line-height: 1.6; }
+.prose { max-width: 42em; margin-inline: auto; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
 .prose > * + * { margin-top: 18px; }
 .prose h2, .prose h3 { margin-top: 34px; font-size: 24px; line-height: 1.25; }
 .prose ul { padding-left: 22px; }
