@@ -6,7 +6,7 @@ main a:not([class]) { color: inherit; }
 
 
 .home > h2 { font-size: 28px; }
-.home .signup { margin: 14px 0 40px; }
+.home .signup { margin-block: 14px 40px; }
 .cards { margin: 18px 0 26px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 20px; }
 .cards a { color: inherit; font-weight: 600; text-decoration: none; }
 .cards a:hover { text-decoration: underline; }
@@ -43,7 +43,7 @@ main a:not([class]) { color: inherit; }
 .signup svg { position: absolute; top: -34px; right: -44px; width: 190px; fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 .signup svg .center { fill: var(--ink); }
 @media (max-width: 479px) { .signup { padding-inline: 22px; } .signup svg { width: 120px; top: -48px; right: -30px; } .signup .button { flex: 1 0 auto; justify-content: center; } }
-main .signup { max-width: 520px; }
+main .signup { max-width: 520px; margin-inline: auto; }
 
 dialog { width: min(500px, 94vw); padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / .65); }
