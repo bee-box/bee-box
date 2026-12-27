@@ -3,8 +3,8 @@
 Spelling Bee Harvester – harvest.py
 
 This script:
-- Scrapes today's New York Times Spelling Bee word list
-- Saves it to xml/words.xml if the date isn't already present
+- Scrapes today's New York Times Spelling Bee word list, and the earlier days still on the page
+- Saves each day to xml/words.xml if the date isn't already present, so a late or skipped run leaves no gap
 - Backs up words.xml to xml/backups/words.xml.bak ONLY if the backup is smaller 
 - Uses lxml for fast and clean XML handling
 - Logs minimal information: start time, success/failure, end time
@@ -290,12 +290,29 @@ def append_puzzle(date_str, words):
 # ─── NYT SCRAPING FUNCTIONS ───────────────────────────────────────────────────
 # ───────────────────────────────────────────────────────────────────────────────
 
+def earlier_puzzles(data):
+    """
+    Collects the earlier days that the NYT page still carries.
+    
+    Args:
+        data (dict): The page's game data
+        
+    Returns:
+        dict: Word lists by date, leaving out any day without a date or words
+    """
+    past = data.get("pastPuzzles") or {}
+    entries = [data.get("yesterday"), past.get("yesterday")]
+    entries += (past.get("thisWeek") or []) + (past.get("lastWeek") or [])
+    return {e["printDate"].replace("/", "-"): [w.upper() for w in e["answers"]]
+            for e in entries if e and e.get("printDate") and e.get("answers")}
+
 def fetch_puzzle():
     """
     Scrapes the NYT Spelling Bee puzzle and returns the date and words.
     
     Returns:
-        tuple: (date_str, words_list) containing the puzzle date and words
+        tuple: (date_str, words_list, earlier) containing the puzzle date and words,
+               and the word lists of earlier days by date
     """
     for attempt in range(1, MAX_RETRIES + 1):
         try:
@@ -359,7 +376,15 @@ def fetch_puzzle():
             answers = today_data.get("answers", [])
 
             log_simple(f"Successfully fetched puzzle for {date_str} with {len(answers)} words", "INFO")
-            return date_str, [w.upper() for w in answers]
+            try:
+                earlier = earlier_puzzles(data)
+            except (AttributeError, KeyError, TypeError) as e:
+                # Today's puzzle still counts if NYT changes how it lists earlier days
+                log_simple(f"Could not read earlier days: {e!r}", "WARNING")
+                earlier = {}
+            earlier.pop(date_str, None)
+            log_simple(f"Earlier days on the page: {', '.join(sorted(earlier)) or 'none'}", "INFO")
+            return date_str, [w.upper() for w in answers], earlier
 
         except json.JSONDecodeError:
             log_simple("Error parsing JSON from NYT response", "FAILURE")
@@ -381,7 +406,7 @@ def fetch_puzzle():
             except Exception:
                 pass
             
-            return None, []
+            return None, [], {}
 
 # ───────────────────────────────────────────────────────────────────────────────
 # ─── MAIN PROGRAM ─────────────────────────────────────────────────────────────
@@ -406,18 +431,26 @@ def main():
     # Check if today's puzzle is already in the XML
     existing_dates = load_existing_dates()
     today_str = date.today().isoformat()
+    yesterday_str = (date.today() - timedelta(days=1)).isoformat()
 
-    if today_str in existing_dates:
+    if today_str in existing_dates and yesterday_str in existing_dates:
         log_simple("Harvest process completed - puzzle already exists", "SUCCESS")
         return True
 
     # Fetch the puzzle from NYT
-    date_str, words = fetch_puzzle()
+    date_str, words, earlier = fetch_puzzle()
     
     # Check if fetch failed
     if date_str is None:
         log_simple("Harvest process failed - could not fetch puzzle", "FAILURE")
         return False
+
+    # Fill in recent days that an earlier run missed
+    for day in sorted(set(earlier) - existing_dates):
+        if not append_puzzle(day, earlier[day]):
+            log_simple(f"Harvest process failed - could not save missed puzzle for {day}", "FAILURE")
+            return False
+        log_simple(f"Filled in missed puzzle for {day} with {len(earlier[day])} words", "INFO")
 
     # Double-check if the fetched date is already in our XML
     if date_str in existing_dates:
