@@ -240,7 +240,7 @@ function refreshWords() {
     b.firstElementChild.innerHTML = open ? b.dataset.word : b.dataset.clue;
     b.lastElementChild.textContent = pangramLabel(b.dataset.word);
     b.classList.toggle("open", open);
-    const size = b.firstElementChild.textContent.length + (b.querySelector(".first") ? 2 : 0); // the hexagon takes about two letters' room
+    const size = b.firstElementChild.textContent.length + (b.querySelector(".first") ? 1 : 0); // the gap takes some room
     b.classList.toggle("long", size > 8);
     b.classList.toggle("longest", size > 10);
     b.classList.toggle("giant", size > 12);
