@@ -9,7 +9,7 @@ const state = {
   tool: document.body.dataset.tool,
   puzzle: null,
   flipped: new Set(),     // words the reader tapped
-  all: false,             // Reveal All is on. Never together with jumble
+  all: false,             // Reveal All is on, whatever else is chosen
   lengths: false,         // Bee Sheet: show each word's length in its box
   sort: "letter",         // Bee Sheet: group by "letter", or by "length"
   letters: 2,             // Bee Sheet, the hint mode: how many first letters each box shows, 2 or 1
@@ -192,20 +192,17 @@ function render() {
 }
 
 function controls() { // each choice carries a sample of what the boxes will show
-  const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i>${label}</span></label>`;
-  const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"]];
-  const sort = [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]];
+  const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
+  // One or the other: two buttons joined into a switch. Buttons with a checkbox go on and off by themselves.
+  const either = (name, chosen, label, list) => `<div class="switch" role="radiogroup" ${label}>${list.map(([value, sample, text]) => choice("radio", `name="${name}" value="${value}"`, value === chosen, sample, text)).join("")}</div>`;
   return `<section class="build" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build Your Sheet</h2>
-      <div class="hints" role="radiogroup" aria-labelledby="hintMode">
-        <div>${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === String(state.letters), sample, label)).join("")}</div>
+      <div class="hints" role="group" aria-labelledby="hintMode">
+        <div>${either("show", String(state.letters), 'aria-label="First letters"', [["1", "H", "First Letter"], ["2", "HO", "First Two"]])}${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}</div>
         <p id="hintMode">Pick Your Hint Mode</p></div>
-      <div class="modes" role="group" aria-labelledby="wordMode">
-        <div>${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
-        <p id="wordMode">Pick Your Word Mode</p></div>
-      <div class="sorts" role="radiogroup" aria-labelledby="sortMode">
-        <div>${sort.map(([value, sample, label]) => choice("radio", `name="sort" value="${value}"`, value === state.sort, sample, label)).join("")}</div>
+      <div class="sorts">${either("sort", state.sort, 'aria-labelledby="sortMode"', [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]])}
         <p id="sortMode">Pick Your Sort Mode</p></div>
+      <div class="reveal">${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
       ${LENGTHS_BUTTON ? choice("checkbox", 'id="lengths"', state.lengths, "HO<sup>5</sup>", "Word Lengths") : ""}
     </section>`;
 }
@@ -285,7 +282,7 @@ function printGrid() {
 function renderPrint() {
   const { tool } = state;
   const body = tool === "grid" ? printGrid()
-    : state.jumble ? `<div class="jumbles">${printBands(34, 58)}</div>`
+    : state.jumble && !state.all ? `<div class="jumbles">${printBands(34, 58)}</div>`
     : printBands(state.sort === "letter" ? 23 : 27, 48);
   $("print").innerHTML = printPage(toolName(), body, tool === "sheet" && state.jumble ? "jumble" : tool);
 }
@@ -330,11 +327,10 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
-  if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
-  if (e.target.id === "jumble" || e.target.id === "all") { // one or the other, and pressing the one that's on turns it off
-    state.jumble = state.all = false;
+  if (["jumble", "all", "lengths"].includes(e.target.id)) {
     state[e.target.id] = e.target.checked;
-    state.flipped.clear(); saveOptions(); render(); $(e.target.id).focus();
+    if (e.target.id !== "lengths") state.flipped.clear();
+    saveOptions(); render(); $(e.target.id).focus();
   }
   if (e.target.name === "show") { state.letters = Number(e.target.value); state.flipped.clear(); saveOptions(); render(); document.querySelector("[name=show]:checked").focus(); }
   if (e.target.name === "sort") { state.sort = e.target.value; saveOptions(); render(); document.querySelector("[name=sort]:checked").focus(); }
