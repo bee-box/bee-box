@@ -66,13 +66,13 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .hive polygon { fill: #e9e8e2; }
 .hive .center { fill: var(--yellow); }
 .hive text { font-size: 28px; font-weight: 700; text-anchor: middle; }
-.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
 .figures div { padding: 8px 2px 7px; border: 2px solid var(--ink); border-radius: 10px; }
 .figures b { display: block; font-size: 30px; line-height: 1.1; }
 .figures span { font-size: 14px; color: var(--soft); white-space: nowrap; }
-/* The ranks are points along a line, always in one row, with Genius in yellow at the end */
-.ranks { position: relative; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); list-style: none; text-align: center; font-size: 13px; line-height: 1.15; color: var(--soft); }
-.ranks::before { content: ""; position: absolute; top: 5px; left: 6.25%; right: 6.25%; height: 3px; background: var(--ink); }
+/* The ranks are points along a line, always in one row, with Queen Bee in yellow at the end */
+.ranks { position: relative; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); list-style: none; text-align: center; font-size: 13px; line-height: 1.15; color: var(--soft); }
+.ranks::before { content: ""; position: absolute; top: 5px; left: 5.56%; right: 5.56%; height: 3px; background: var(--ink); }
 .ranks li::before { content: ""; position: relative; display: block; width: 15px; height: 13px; margin: 0 auto 5px; background: var(--ink); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .ranks li:last-child::before { background: var(--yellow); }
 .ranks span { display: block; }
@@ -140,6 +140,7 @@ h2 { font-size: 20px; }
 }
 
 @media (min-width: 760px) and (max-width: 999px) { .ranks { font-size: 12px; } .figures span { font-size: 13px; } }
+@media (max-width: 999px) { .ranks span { height: 2.3em; display: grid; place-items: center; } }
 /* Title, date picker, Print and Share on one row where they fit */
 @media (min-width: 1000px) {
   .day-row { display: grid; grid-template-columns: 1fr auto 1fr; }
@@ -165,12 +166,11 @@ h2 { font-size: 20px; }
   #puzzle { padding-top: 12px; gap: 14px; }
   .summary { grid-template-columns: 108px 1fr; gap: 14px; }
   .summary .hive { grid-row: 1; }
-  .figures { grid-template-columns: 4fr 7fr; gap: 6px; }
-  .figures div { padding: 4px 1px; }
+  .figures { grid-template-columns: 3fr 7fr 3fr; gap: 6px; }
+  .figures div { padding: 10px 1px; }
   .figures b { font-size: 23px; }
-  .figures span { font-size: min(13px, 3.3vw); }
-  .ranks { grid-column: 1 / -1; font-size: min(12px, 2.7vw); }
-  .ranks span { height: 2.3em; display: grid; place-items: center; }
+  .figures span { font-size: min(13px, 2.9vw); }
+  .ranks { grid-column: 1 / -1; font-size: min(12px, 2.4vw); }
   .ranks b { font-size: 14px; }
   .bar { padding: 10px; }
   .actions { top: -114px; gap: 6px; }

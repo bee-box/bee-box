@@ -144,7 +144,7 @@ const clueFor = ([word, jumble]) => state.jumble ? jumble : word.slice(0, state.
 const isOpen = word => state.all !== state.flipped.has(word);
 const count = n => `${n} ${n === 1 ? "word" : "words"}`;
 const points = share => Math.round(state.puzzle.queenbee * share);
-const rankList = (ranks = RANKS) => ranks.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ");
+const rankList = () => RANKS.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ");
 const byLetter = () => [...state.puzzle.letters].map(letter => [letter, state.puzzle.words.filter(w => w[0][0] === letter)]);
 const lengthsUsed = () => [...new Set(state.puzzle.words.map(w => w[0].length))].sort((a, b) => a - b);
 const byLength = () => lengthsUsed().map(n => [n, state.puzzle.words.filter(w => w[0].length === n)]);
@@ -191,13 +191,13 @@ function render() {
 
   keepDay(puzzle.date === info.latest ? "" : puzzle.date);
 
-  const { words, pangrams, perfect, bingo, queenbee } = puzzle;
+  const { words, pangrams, perfect, bingo } = puzzle;
   const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
       <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">SHARE</button></div>
-      <div class="figures">${figure(words.length, words.length === 1 ? "Word" : "Words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "Pangrams" : "Pangram"}/Perfect`)}${figure(bingo ? 1 : 0, "Bingo")}${figure(queenbee, "Queen Bee")}</div>
-      <ol class="ranks" aria-label="Ranks">${RANKS.slice(0, -1).map(([name, share]) => `<li><span>${name}</span> <b>${points(share)}</b></li>`).join("")}</ol>
+      <div class="figures">${figure(words.length, words.length === 1 ? "Word" : "Words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "Pangrams" : "Pangram"}/Perfect`)}${figure(bingo ? 1 : 0, "Bingo")}</div>
+      <ol class="ranks" aria-label="Ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span> <b>${points(share)}</b></li>`).join("")}</ol>
     </section>
     ${tool === "grid" ? "" : controls()}
     ${tool === "grid" ? gridView() : sheetView()}`;
