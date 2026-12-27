@@ -1,4 +1,4 @@
-name: Remove "Subscribers Only" from scheduled emails 🧹
+name: Remove old buttons from scheduled emails 🧹
 
 # Runs only when someone presses "Run workflow" on the Actions tab. Never sends or reschedules anything.
 on:
@@ -12,6 +12,10 @@ on:
         description: 'Stop after this many emails (0 for all)'
         type: string
         default: '0'
+      start:
+        description: 'First sending date, such as 2027-01-01 (empty for all)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -34,4 +38,5 @@ jobs:
           GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
           PREVIEW: ${{ inputs.preview }}
           LIMIT: ${{ inputs.limit }}
-        run: python -u admin/remove_heading.py
+          START: ${{ inputs.start }}
+        run: python -u admin/remove_buttons.py
