@@ -4,9 +4,6 @@
     <a class="masthead" href="{{ '/' | relative_url }}">The Completely <em>Unauthorized</em> Games Toolbox</a>
     <p><b>Free hints and printable worksheets for the Spelling Bee and More</b></p>
     <p>Get unstuck without spoiling the puzzle. Play on screen, or print a sheet and grab a pencil.</p>
-    {%- if tab == 'home' %}
-    {% include honeycomb.html %}
-    {%- endif %}
     <nav class="tabs" aria-label="Site">
       <a href="{{ '/' | relative_url }}"{% if tab == 'home' %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/sheet.html' | relative_url }}" data-go="sheet"{% if tab == 'sheet' %} aria-current="page"{% endif %}>Bee Sheet</a>

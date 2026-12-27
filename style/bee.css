@@ -19,18 +19,12 @@ button, a, label { touch-action: manipulation; }
 .top p { margin-top: 4px; }
 .top p:first-of-type { margin-top: 12px; font-size: 19px; line-height: 1.25; }
 /* The home page has the same header, larger, with a honeycomb of the seven letters in SPELLING */
-.big .wrap { position: relative; padding-top: 40px; }
+.big .wrap { padding-top: 40px; text-align: center; }
 .big .masthead { display: block; font-size: clamp(38px, 7.4vw, 84px); line-height: .98; }
-.big .masthead em { width: fit-content; margin: .1em 0 .14em -.06em; padding: .04em .16em .06em; display: block; }
-.big p { max-width: 34em; }
-.big p:first-of-type { margin-top: 26px; font-size: 22px; }
-.big .tabs { margin-top: 40px; }
-.big svg { position: absolute; top: 44px; right: 32px; width: clamp(130px, 14vw, 170px); }
-.big polygon { fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
-.big text { font-size: 44px; font-weight: 700; text-anchor: middle; }
-.big .center polygon { fill: var(--ink); }
-.big .center text { fill: var(--yellow); }
-@media screen and (max-width: 759px) { .big svg { display: none; } }
+.big .masthead em { width: fit-content; margin: .1em auto .14em; padding: .04em .16em .06em; display: block; }
+.big p:first-of-type { margin-top: 26px; font-size: 22px; text-wrap: balance; }
+.big .tabs { margin-top: 36px; justify-content: center; }
+.big .tabs .play { margin-left: 8px; }
 .day-row { padding-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .dates { width: 430px; max-width: 100%; display: flex; gap: 8px; }
@@ -153,7 +147,7 @@ h2 { font-size: 20px; }
   .top:not(.big) .tabs { margin-top: 10px; }
   .tabs { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; padding-bottom: 8px; }
   .tabs a { padding: 0 4px; border-radius: 8px; font-size: 14px; }
-  .tabs .play, .top:not(.big) .tabs .play { grid-column: span 2; margin-left: 0; }
+  .top .tabs .play { grid-column: span 2; margin-left: 0; }
   .top:not(.big) .tabs .play { background: var(--yellow); color: var(--ink); }
   .day-row { padding-top: 14px; gap: 10px; }
   body[data-tool] .day-row h1 { align-self: flex-start; }
