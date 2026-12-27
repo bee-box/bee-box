@@ -89,13 +89,13 @@ function showMessage(text) {
   $("print").innerHTML = "";
 }
 
-const LENGTHS_BUTTON = false; // hidden for now: true brings back Word Lengths, on the page and in links
+const SORT_BUTTONS = false; // hidden for now: true brings back Sort By Letter and Sort By Lengths, on the page and in links
 
-/* ───── Choices: carried into print and between days, never remembered. Every visit starts with First Two, sorted by letter, unless the link asks for something else. ───── */
+/* ───── Choices: carried into print and between days, never remembered. Every visit starts with First Two and nothing added, unless the link asks for something else. ───── */
 
 function readOptions(params) {
-  state.sort = params.get("sort") === "length" ? "length" : "letter";
-  state.lengths = LENGTHS_BUTTON && params.get("lengths") === "1";
+  state.sort = SORT_BUTTONS && params.get("sort") === "length" ? "length" : "letter";
+  state.lengths = params.get("lengths") === "1";
   state.letters = params.get("letters") === "1" ? 1 : 2;
   state.jumble = params.get("jumble") === "1";
 }
@@ -110,7 +110,7 @@ function saveOptions() { // keeps a link that carries choices in step with the p
 
 /* ───── Moving around ───── */
 
-const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}${tool === "sheet" && state.jumble ? `&jumble=1${state.letters === 1 ? "&letters=1" : ""}` : ""}`;
+const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}${tool === "sheet" && state.jumble ? `&jumble=1${state.letters === 1 ? "&letters=1" : ""}` : ""}${tool === "sheet" && state.lengths ? "&lengths=1" : ""}`;
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
   history.pushState(null, "", linkTo(state.tool, date));
@@ -131,6 +131,7 @@ function jumbleFor(word, jumble) {
   return `<b class="first">${word.slice(0, kept)}</b>${rest(kept)}`;
 }
 const clueFor = ([word, jumble]) => state.jumble ? jumbleFor(word, jumble) : word.slice(0, state.letters);
+const showLengths = () => state.lengths && !state.all;
 const isOpen = word => state.all !== state.flipped.has(word);
 const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
 const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
@@ -195,23 +196,22 @@ function render() {
 
 function controls() { // each choice carries a sample of what the boxes will show
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}${state.all && hints.test(attrs) ? " disabled" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
-  const hints = /"(show|jumble)"/; // off limits while Reveal All is on, still showing what comes back
+  const hints = /"(show|jumble|lengths)"/; // off limits while Reveal All is on, still showing what comes back
   // One or the other: two buttons joined into a switch. Buttons with a checkbox go on and off by themselves.
   const either = (name, chosen, label, list) => `<div class="switch" role="radiogroup" ${label}>${list.map(([value, sample, text]) => choice("radio", `name="${name}" value="${value}"`, value === chosen, sample, text)).join("")}</div>`;
   return `<section class="build" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build Your Sheet</h2>
       <div class="hints" role="group" aria-labelledby="hintMode">
-        <div>${either("show", String(state.letters), 'aria-label="First letters"', [["1", "H", "First Letter"], ["2", "HO", "First Two"]])}${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}</div>
+        <div>${either("show", String(state.letters), 'aria-label="First letters"', [["1", "H", "First Letter"], ["2", "HO", "First Two"]])}${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}${choice("checkbox", 'id="lengths"', state.lengths, `${"HONEY".slice(0, state.letters)}<sup>5</sup>`, "Lengths")}</div>
         <p id="hintMode">Pick Your Hint Mode</p></div>
-      <div class="sorts">${either("sort", state.sort, 'aria-labelledby="sortMode"', [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]])}
-        <p id="sortMode">Pick Your Sort Mode</p></div>
+      ${SORT_BUTTONS ? `<div class="sorts">${either("sort", state.sort, 'aria-labelledby="sortMode"', [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]])}
+        <p id="sortMode">Pick Your Sort Mode</p></div>` : ""}
       <div class="reveal">${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
-      ${LENGTHS_BUTTON ? choice("checkbox", 'id="lengths"', state.lengths, "HO<sup>5</sup>", "Word Lengths") : ""}
     </section>`;
 }
 
 const wordButton = ([word, jumble]) =>
-  `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
+  `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${showLengths() ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
 
 function sheetView() { // one group below another, whichever way they're sorted
   const byLetters = state.sort === "letter";
@@ -274,7 +274,7 @@ function printBands(smallest, tallest) {
   height = Math.max(smallest, Math.min(tallest, Math.floor(height)));
   return groups.map(([key, words]) => `<div class="band${height < 32 ? " tight" : ""}"><h2>${heading(key, words.length)}</h2>
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
-      `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
+      `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${showLengths() ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
 function printGrid() {
   const starts = twoLetterStarts();
@@ -298,6 +298,7 @@ async function share() {
   link.searchParams.set("date", puzzle.date);
   if (tool === "sheet" && state.letters === 1) link.searchParams.set("letters", "1");
   if (tool === "sheet" && state.jumble) link.searchParams.set("jumble", "1");
+  if (tool === "sheet" && state.lengths) link.searchParams.set("lengths", "1");
   if (tool === "sheet" && state.sort === "length") link.searchParams.set("sort", "length");
   const url = link.href;
   const data = { title: toolName(), text: `${toolName()} for ${niceDate(puzzle.date)}`, url };

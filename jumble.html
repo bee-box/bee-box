@@ -8,7 +8,7 @@ description: Every word in the Spelling Bee, scrambled. Tap to unscramble a word
 <main class="wrap">
   <div class="message">
     <p>Jumbled words are now a choice on Bee Sheet.</p>
-    <a class="button dark" id="open" href="sheet.html?jumble=1&amp;sort=length">Open Bee Sheet, jumbled</a>
+    <a class="button dark" id="open" href="sheet.html?jumble=1">Open Bee Sheet, jumbled</a>
   </div>
 </main>
 
@@ -17,7 +17,6 @@ description: Every word in the Spelling Bee, scrambled. Tap to unscramble a word
   const from = new URLSearchParams(location.search), to = new URLSearchParams();
   for (const key of ["puzzleid", "date"]) if (from.has(key)) to.set(key, from.get(key));
   to.set("jumble", "1");
-  to.set("sort", "length");
   document.getElementById("open").href = "sheet.html?" + to;
   location.replace("sheet.html?" + to);
 </script>
