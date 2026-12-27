@@ -86,7 +86,10 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 /* Build your sheet. Sort by length takes half of the Word lengths button's room, so no other button moves. */
 .build { padding: 14px 16px; display: grid; grid-template-columns: 218px 2fr auto 1fr; align-items: center; gap: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--pale); }
 .build h2 { font-size: 23px; }
-.build p { grid-area: 2 / 2; margin-top: -3px; font-size: 15px; line-height: 1.2; text-align: center; color: var(--soft); }
+/* A bracket under the four hint buttons, with the words in its bottom line */
+.build p { grid-area: 2 / 2; margin-top: -4px; display: flex; gap: 10px; font-size: 15px; font-weight: 500; line-height: 20px; }
+.build p::before, .build p::after { content: ""; flex: 1; height: 11px; border: solid var(--ink); border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.build p::after { border-width: 0 2px 2px 0; border-radius: 0 0 6px; }
 .show { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .lengths { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 .build label { position: relative; cursor: pointer; }
@@ -190,7 +193,7 @@ h2 { font-size: 20px; }
   .ranks b { font-size: 14px; }
   .build { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
   .build h2 { font-size: 20px; }
-  .build p { grid-area: auto; margin: -2px 0 2px; font-size: 14px; }
+  .build p { grid-area: auto; margin: -3px 0 2px; font-size: 14px; }
   .build label span { padding: 6px 1px 5px; gap: 4px; font-size: min(12.5px, 2.95vw); }
   .build i { width: calc(100% - 8px); height: 26px; }
   .plus { display: none; }
