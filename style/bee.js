@@ -150,7 +150,7 @@ const lengthsUsed = () => [...new Set(state.puzzle.words.map(w => w[0].length))]
 const byLength = () => lengthsUsed().map(n => [n, state.puzzle.words.filter(w => w[0].length === n)]);
 function stats() {
   const { words, pangrams, perfect, bingo } = state.puzzle;
-  return `${count(words.length)}, ${pangrams} ${pangrams === 1 ? "pangram" : "pangrams"} (${perfect} perfect), ${bingo ? "bingo" : "no bingo"}`;
+  return `${words.length} ${words.length === 1 ? "Word" : "Words"}, ${pangrams} ${pangrams === 1 ? "Pangram" : "Pangrams"} (${perfect} Perfect), ${bingo ? "Bingo" : "No Bingo"}`;
 }
 function twoLetterStarts() {
   const starts = {};
@@ -196,7 +196,7 @@ function render() {
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
       <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">SHARE</button></div>
-      <div class="figures">${figure(words.length, words.length === 1 ? "word" : "words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "pangrams" : "pangram"}/perfect`)}${figure(bingo ? 1 : 0, "bingo")}${figure(queenbee, "Queen Bee")}</div>
+      <div class="figures">${figure(words.length, words.length === 1 ? "Word" : "Words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "Pangrams" : "Pangram"}/Perfect`)}${figure(bingo ? 1 : 0, "Bingo")}${figure(queenbee, "Queen Bee")}</div>
       <ol class="ranks" aria-label="Ranks">${RANKS.slice(0, -1).map(([name, share]) => `<li><span>${name}</span> <b>${points(share)}</b></li>`).join("")}</ol>
     </section>
     ${tool === "grid" ? "" : controls()}

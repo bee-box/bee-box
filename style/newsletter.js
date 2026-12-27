@@ -1,6 +1,6 @@
 /* The date selector on the Newsletter page and on each day's newsletter. Loads after site.js. */
 (async () => {
-  const base = document.querySelector(".tabs [data-go=newsletter]").pathname.replace("newsletter/", "");
+  const base = document.querySelector(".masthead").pathname;
   const pages = await (await fetch(`${base}newsletters.json`, { cache: "no-cache" })).json();
   const days = Object.keys(pages).sort(), latest = days.at(-1);
   const picker = document.getElementById("date"), previous = document.getElementById("previous"), next = document.getElementById("next");
