@@ -82,7 +82,7 @@ function showMessage(text) {
   state.puzzle = null;
   $("title").textContent = toolName();
   document.body.classList.add("no-puzzle");
-  $("puzzle").innerHTML = `<div class="message"><p></p><a class="button" href="${state.tool}.html">See a recent puzzle</a></div>`;
+  $("puzzle").innerHTML = `<div class="message"><p></p><a class="button" href="${state.tool}.html">See A Recent Puzzle</a></div>`;
   $("puzzle").querySelector("p").textContent = text;
   $("print").innerHTML = "";
 }
@@ -138,7 +138,7 @@ const clueFor = ([word, jumble]) => state.jumble ? jumble : word.slice(0, state.
 const isOpen = word => state.all !== state.flipped.has(word);
 const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
 const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
-const count = n => `${n} ${n === 1 ? "word" : "words"}`;
+const count = n => `${n} ${n === 1 ? "Word" : "Words"}`;
 const points = share => Math.round(state.puzzle.queenbee * share);
 const rankList = () => RANKS.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ");
 const byLetter = () => [...state.puzzle.letters].map(letter => [letter, state.puzzle.words.filter(w => w[0][0] === letter)]);
@@ -191,7 +191,7 @@ function render() {
   const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
-      <div class="actions"><button type="button" class="button" id="printButton">PRINT TO PLAY</button><button type="button" class="button" id="share">SHARE</button></div>
+      <div class="actions"><button type="button" class="button" id="printButton">Print To Play</button><button type="button" class="button" id="share">Share</button></div>
       <div class="figures">${figure(words.length, words.length === 1 ? "Word" : "Words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "Pangrams" : "Pangram"}/Perfect`)}${figure(bingo ? 1 : 0, "Bingo")}</div>
       <ol class="ranks" aria-label="Ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span> <b>${points(share)}</b></li>`).join("")}</ol>
     </section>
@@ -205,8 +205,9 @@ function controls() { // each choice carries a sample of what the boxes will sho
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i>${label}</span></label>`;
   const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"], ["jumble", "YNEHO", "Jumbled"], ["words", "HONEY", "Whole Word"]];
   return `<section class="build" aria-labelledby="buildTitle">
-      <div><h2 id="buildTitle">Build your sheet</h2><p>Pick your hint mode.</p></div>
-      <div class="show" role="radiogroup" aria-label="Hint mode">${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
+      <h2 id="buildTitle">Build Your Sheet</h2>
+      <div class="show" role="radiogroup" aria-labelledby="hintMode">${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
+      <p id="hintMode">Pick Your Hint Mode</p>
       <b class="plus" aria-hidden="true">+</b>
       <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "HO<sup>5</sup>", "Word Lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "4 5 6", "Sort By Length") : ""}</div>
     </section>`;
@@ -216,7 +217,7 @@ const wordButton = ([word, jumble]) =>
   `<button type="button" class="word" data-word="${word}" data-clue="${clueFor([word, jumble])}"><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
 
 function lengthGroups() {
-  return `<div class="groups">${byLength().map(([n, words]) => `<section><div class="group-head"><h2>${n} letters</h2><span>${count(words.length)}</span></div>
+  return `<div class="groups">${byLength().map(([n, words]) => `<section><div class="group-head"><h2>${n} Letters</h2><span>${count(words.length)}</span></div>
     <div class="words">${words.map(wordButton).join("")}</div></section>`).join("")}</div>`;
 }
 function sheetView() {
@@ -233,8 +234,8 @@ function gridTable() {
     <tfoot>${row("Σ", words, "")}</tfoot></table>`;
 }
 function gridView() {
-  return `<div class="grid-view"><section><h2>Words by letter and length</h2><div class="scroll">${gridTable()}</div></section>
-    <section><h2>Two letter list</h2>${twoLetterStarts().map(list => `<p class="starts">${list.map(([two, n]) => `<span><b>${two}</b> ${n}</span>`).join("")}</p>`).join("")}</section></div>`;
+  return `<div class="grid-view"><section><h2>Words By Letter And Length</h2><div class="scroll">${gridTable()}</div></section>
+    <section><h2>Two Letter List</h2>${twoLetterStarts().map(list => `<p class="starts">${list.map(([two, n]) => `<span><b>${two}</b> ${n}</span>`).join("")}</p>`).join("")}</section></div>`;
 }
 
 function refreshWords() {
@@ -262,7 +263,7 @@ function qr(page) {
   return `<svg class="qr" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="Code that opens this puzzle online"><path d="${path}"></path></svg>`;
 }
 function printPage(title, body, page) {
-  return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p></div><div class="scan">${qr(page)}${page === "grid" ? "Scan to open this grid" : "Scan for answers"}</div><p class="small-ranks">${rankList()}</p></header>
+  return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p></div><div class="scan">${qr(page)}${page === "grid" ? "Scan To Open This Grid" : "Scan For Answers"}</div><p class="small-ranks">${rankList()}</p></header>
     ${body}<p class="end">THE END</p>
     <footer><span>${SITE}</span><span>Made by Kevin Kolb. Not affiliated with The New York Times.</span></footer></section>`;
 }
@@ -292,7 +293,7 @@ function printColumns() {
 /* Boxes in rows, grouped by word length. The largest jumbles run to a second page. */
 function printBands(smallest, tallest) {
   const groups = state.sort === "length" ? byLength() : byLetter().filter(([, words]) => words.length);
-  const heading = (key, n) => state.sort === "length" ? `${key}-letter words (${n})` : `${key} (${count(n)})`;
+  const heading = (key, n) => state.sort === "length" ? `${key}-Letter Words (${n})` : `${key} (${count(n)})`;
   let across, height;
   for (across of [4, 5]) {
     height = (PAGE - groups.length * 34) / groups.reduce((sum, [, words]) => sum + Math.ceil(words.length / across), 0);
@@ -306,8 +307,8 @@ function printBands(smallest, tallest) {
 function printGrid() {
   const starts = twoLetterStarts();
   const lines = Math.max(0, Math.floor((PAGE - 38 * (starts.length + 2) - 26 * starts.length - 90) / 30));
-  return `${gridTable()}<h2>Two letter list</h2>${starts.map(list => `<p class="starts">${list.map(([two, n]) => `<span>${two}-${n}</span>`).join("")}</p>`).join("")}
-    ${lines > 1 ? `<h2>My words</h2><div class="lines">${"<i></i>".repeat(lines * 4)}</div>` : ""}`;
+  return `${gridTable()}<h2>Two Letter List</h2>${starts.map(list => `<p class="starts">${list.map(([two, n]) => `<span>${two}-${n}</span>`).join("")}</p>`).join("")}
+    ${lines > 1 ? `<h2>My Words</h2><div class="lines">${"<i></i>".repeat(lines * 4)}</div>` : ""}`;
 }
 function renderPrint() {
   const { tool } = state;
@@ -333,11 +334,11 @@ async function share() {
   }
   try {
     await navigator.clipboard.writeText(url);
-    $("share").textContent = "LINK COPIED";
+    $("share").textContent = "Link Copied";
   } catch {
     prompt("Copy this link:", url);
   }
-  setTimeout(() => { if ($("share")) $("share").textContent = "SHARE"; }, 2000);
+  setTimeout(() => { if ($("share")) $("share").textContent = "Share"; }, 2000);
 }
 
 /* ───── Events ───── */
