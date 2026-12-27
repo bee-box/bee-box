@@ -136,15 +136,16 @@ const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word
 const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
 const count = n => `${n} ${n === 1 ? "Word" : "Words"}`;
 const points = share => Math.round(state.puzzle.queenbee * share);
-const rankList = () => RANKS.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ");
 const byLetter = () => [...state.puzzle.letters].map(letter => [letter, state.puzzle.words.filter(w => w[0][0] === letter)]);
 const lengthsUsed = () => [...new Set(state.puzzle.words.map(w => w[0].length))].sort((a, b) => a - b);
 const byLength = () => lengthsUsed().map(n => [n, state.puzzle.words.filter(w => w[0].length === n)]);
 const sortedGroups = () => state.sort === "length" ? byLength() : byLetter().filter(([, words]) => words.length);
-function stats() {
+function figures() { // the counts in boxes and the ranks along a line, the same on the page and on paper
   const { words, pangrams, perfect, bingo } = state.puzzle;
-  return `${words.length} ${words.length === 1 ? "Word" : "Words"}, ${pangrams} ${pangrams === 1 ? "Pangram" : "Pangrams"} (${perfect} Perfect), ${bingo ? "Bingo" : "No Bingo"}`;
+  const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
+  return `<div class="figures">${figure(words.length, words.length === 1 ? "Word" : "Words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "Pangrams" : "Pangram"}/Perfect`)}${figure(bingo ? 1 : 0, "Bingo")}</div>`;
 }
+const ranks = () => `<ol class="ranks" aria-label="Ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span> <b>${points(share)}</b></li>`).join("")}</ol>`;
 function twoLetterStarts() {
   const starts = {};
   state.puzzle.words.forEach(([w]) => { starts[w.slice(0, 2)] = (starts[w.slice(0, 2)] || 0) + 1; });
@@ -180,13 +181,11 @@ function render() {
   $("next").disabled = puzzle.date >= info.latest;
   keepDay(puzzle.date === info.latest ? "" : puzzle.date);
 
-  const { words, pangrams, perfect, bingo } = puzzle;
-  const figure = (n, label) => `<div><b>${n}</b><span>${label}</span></div>`;
   $("puzzle").innerHTML = `
     <section class="summary" aria-label="Puzzle summary">${hive()}
       <div class="actions"><button type="button" class="button" id="printButton">Print To Play</button><button type="button" class="button" id="share">Share</button></div>
-      <div class="figures">${figure(words.length, words.length === 1 ? "Word" : "Words")}${figure(`${pangrams}/${perfect}`, `${pangrams > 1 ? "Pangrams" : "Pangram"}/Perfect`)}${figure(bingo ? 1 : 0, "Bingo")}</div>
-      <ol class="ranks" aria-label="Ranks">${RANKS.map(([name, share]) => `<li><span>${name}</span> <b>${points(share)}</b></li>`).join("")}</ol>
+      ${figures()}
+      ${ranks()}
     </section>
     ${tool === "grid" ? "" : controls()}
     ${tool === "grid" ? gridView() : sheetView()}`;
@@ -229,8 +228,9 @@ function gridTable() {
 }
 function gridView() {
   return `<div class="grid-view"><section><h2>Words By Letter And Length</h2><div class="scroll">${gridTable()}</div></section>
-    <section><h2>Two Letter List</h2>${twoLetterStarts().map(list => `<p class="starts">${list.map(([two, n]) => `<span><b>${two}</b> ${n}</span>`).join("")}</p>`).join("")}</section></div>`;
+    <section><h2>Two Letter List</h2>${twoLetterList()}</section></div>`;
 }
+const twoLetterList = () => twoLetterStarts().map(list => `<p class="starts">${list.map(([two, n]) => `<span><b>${two}</b> ${n}</span>`).join("")}</p>`).join("");
 
 function refreshWords() {
   document.querySelectorAll(".word").forEach(b => {
@@ -249,7 +249,7 @@ function refreshWords() {
 
 /* ───── Print: one letter-size page per worksheet, sized to fit ───── */
 
-const PAGE = 740; // px left on the page for the worksheet, under the header
+const PAGE = 725; // px left on the page for the worksheet, under the header
 
 function qr(page) {
   const rows = state.puzzle.qr[page], size = rows.length;
@@ -258,7 +258,7 @@ function qr(page) {
   return `<svg class="qr" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="Code that opens this puzzle online"><path d="${path}"></path></svg>`;
 }
 function printPage(title, body, page) {
-  return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p><p>${stats()}</p></div><div class="scan">${qr(page)}${page === "grid" ? "Scan To Open This Grid" : "Scan For Answers"}</div><p class="small-ranks">${rankList()}</p></header>
+  return `<section class="page"><header>${hive()}<div><h1>${title}</h1><p class="day">${niceDate(state.puzzle.date)}</p>${figures()}</div><div class="scan">${qr(page)}${page === "grid" ? "Scan To Open This Grid" : "Scan For Answers"}</div>${ranks()}</header>
     ${body}<p class="end">THE END</p>
     <footer><span>${SITE}</span><span>Made by Kevin Kolb. Not affiliated with The New York Times.</span></footer></section>`;
 }
@@ -278,14 +278,14 @@ function printBands(smallest, tallest) {
       `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
 function printGrid() { // taller rows when there are fewer letters, so the page looks full
-  const starts = twoLetterStarts();
-  const row = Math.min(54, Math.floor((PAGE - 80) / (starts.length + 2 + starts.length * .7)));
-  return `<div style="--row:${row}px">${gridTable()}<h2>Two Letter List</h2>${starts.map(list => `<p class="starts">${list.map(([two, n]) => `<span>${two}-${n}</span>`).join("")}</p>`).join("")}</div>`;
+  const letters = twoLetterStarts().length;
+  const row = Math.min(54, Math.floor((PAGE - 100) / (letters + 2 + letters * .75)));
+  return `<div style="--row:${row}px"><h2>Words By Letter And Length</h2>${gridTable()}<h2>Two Letter List</h2>${twoLetterList()}</div>`;
 }
 function renderPrint() {
   const { tool } = state;
   const body = tool === "grid" ? printGrid()
-    : state.jumble && !state.all ? `<div class="jumbles">${printBands(34, 58)}</div>`
+    : state.jumble && !state.all ? `<div class="jumbles">${printBands(32, 58)}</div>`
     : printBands(state.sort === "letter" ? 23 : 27, 48);
   $("print").innerHTML = printPage(toolName(), body, tool === "sheet" && state.jumble ? "jumble" : tool);
 }

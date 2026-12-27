@@ -81,7 +81,6 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .ranks li:last-child::before { background: var(--yellow); }
 .ranks span { display: block; }
 .ranks b { font-size: 16px; color: var(--ink); }
-.small-ranks { white-space: nowrap; }
 
 .button { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; }
 @media (hover: hover) { .button:hover { background: var(--pale); } }
@@ -243,17 +242,28 @@ h2 { font-size: 20px; }
   #print { display: block; }
   .page { max-width: 720px; margin: 0 auto; }
   .page + .page { break-before: page; }
-  .page header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-bottom: 14px; }
+  .page header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-bottom: 10px; }
   .page header > div:nth-child(2) { flex: 1; }
   .page .hive { width: 118px; height: 128px; }
   .page .hive polygon { fill: none; stroke: #000; stroke-width: 1.5; }
   .page .hive .center { stroke-width: 5; }
   .page .hive text { font-weight: 500; }
   .page .hive .center + text { font-weight: 800; }
-  .page h1 { font-size: 38px; font-weight: 500; }
+  .page h1 { line-height: 1.15; font-size: 38px; font-weight: 500; }
   .page b, .page th, .page h2 { font-weight: 500; }
-  .day { margin: 4px 0; font-size: 17px; font-weight: 500; }
-  .small-ranks { width: 100%; font-size: 12px; text-align: center; color: #555; overflow: visible; }
+  .day { margin: 0; font-size: 17px; font-weight: 500; }
+  .page .figures { margin-top: 5px; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .page .figures div { padding: 3px 2px; border: 1px solid #000; border-radius: 7px; }
+  .page .figures b { font-size: 20px; }
+  .page .figures span { font-size: 11.5px; line-height: 1.2; color: #000; display: block; }
+  /* The rank line as outlines: small hexagons with a line between them, and a heavier one for Queen Bee */
+  .page .ranks { width: 100%; font-size: 11.5px; color: #000; }
+  .page .ranks::before { display: none; }
+  .page .ranks li { position: relative; }
+  .page .ranks li::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='13'%3E%3Cpath d='M4 1h7l3.2 5.5L11 12H4L.8 6.5z' fill='none' stroke='%23000'/%3E%3C/svg%3E"); margin-bottom: 2px; clip-path: none; }
+  .page .ranks li:last-child::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='13'%3E%3Cpath d='M4.2 1.5h6.6l2.8 5-2.8 5H4.2l-2.8-5z' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E"); }
+  .page .ranks li:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: calc(50% + 7px); width: calc(100% - 14px); border-top: 1px solid #000; }
+  .page .ranks b { font-size: 14px; }
   .scan { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-align: center; }
   .qr { width: 78px; height: 78px; }
   .page h2 { font-size: 16px; }
@@ -279,8 +289,8 @@ h2 { font-size: 20px; }
   .page .grid th, .page .grid td { height: var(--row); padding: 2px 4px; border: .8px solid #000; font-size: 20px; }
   .page .grid thead th, .page .grid tfoot th, .page .grid tfoot td { font-weight: 500; }
   .page .grid .center th { border-width: 3px; font-weight: 800; }
-  .page .grid + h2 { margin: 16px 0 4px; font-size: 18px; }
-  .page .starts { margin: 0; gap: 0 26px; font-size: 20px; line-height: calc(var(--row) * .7); }
-  .page .starts span { padding: 0; background: none; }
-  .page .starts + h2 { margin-top: 10px; }
+  .page:has(.grid) h2 { margin-bottom: 6px; font-size: 18px; }
+  .page .grid + h2 { margin-top: 14px; }
+  .page .starts { height: calc(var(--row) * .75); margin: 0; align-items: center; gap: 0 8px; font-size: 18px; }
+  .page .starts span { padding: 0 12px; line-height: calc(var(--row) * .75 - 9px); border: 1px solid #000; border-radius: 7px; }
 }
