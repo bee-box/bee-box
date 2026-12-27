@@ -19,8 +19,8 @@
   <link rel="icon" href="{{ '/style/bee.ico' | relative_url }}" type="image/x-icon" />
   <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}" />
   <link rel="preload" href="{{ '/style/rubik.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="{{ '/style/bee.css' | relative_url }}" />
-  <link rel="stylesheet" href="{{ '/style/site.css' | relative_url }}" />
+  <link rel="stylesheet" href="{{ '/style/bee.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  <link rel="stylesheet" href="{{ '/style/site.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D39VM8GND8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -44,8 +44,8 @@
   {% include signup.html heading="subscribe-title" %}
 </dialog>
 
-<script src="{{ '/style/site.js' | relative_url }}"></script>
-{% if page.tool %}<script src="{{ '/style/bee.js' | relative_url }}"></script>
-{% elsif tab == 'newsletter' %}<script src="{{ '/style/newsletter.js' | relative_url }}"></script>
+<script src="{{ '/style/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% if page.tool %}<script src="{{ '/style/bee.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% elsif tab == 'newsletter' %}<script src="{{ '/style/newsletter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}</body>
 </html>
