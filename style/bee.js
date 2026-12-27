@@ -203,7 +203,7 @@ function render() {
 function controls() { // each choice carries a sample of what the boxes will show
   const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i>${label}</span></label>`;
-  const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"], ["jumble", "YNEHO", "Jumbled"], ["words", "HONEY", "Whole Word"]];
+  const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"], ["jumble", "YNEHO", "Jumbled"], ["words", "HONEY", "Reveal All"]];
   return `<section class="build" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build Your Sheet</h2>
       <div class="show" role="radiogroup" aria-labelledby="hintMode">${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
