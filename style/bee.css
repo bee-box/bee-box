@@ -65,7 +65,8 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .hive polygon { fill: #e9e8e2; }
 .hive .center { fill: var(--yellow); }
 .hive text { font-size: 28px; font-weight: 700; text-anchor: middle; }
-.figures { grid-column: 3; margin-left: 28px; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
+/* Every width here is fixed, so nothing moves when the date changes */
+.figures { grid-column: 3; margin-left: 28px; display: grid; grid-template-columns: 56px 120px; gap: 10px 0; }
 .figures b { display: block; font-size: 26px; line-height: 1.1; }
 .figures span { font-size: 14px; color: var(--soft); }
 /* Always one line. On a phone it slides sideways. */
@@ -129,16 +130,17 @@ h2 { font-size: 20px; }
   .wrap { padding-inline: 32px; }
   .summary { row-gap: 8px; }
   .hive { grid-row: 1 / 3; width: 128px; }
-  .figures { align-self: end; justify-content: space-between; grid-template-columns: repeat(4, auto); gap: 4px 34px; margin-left: 34px; }
+  .figures { align-self: end; grid-template-columns: 162px 235px 159px 84px; margin-left: 34px; }
   .figures b { font-size: 30px; }
-  .small-ranks { grid-column: 3; align-self: start; margin-left: 34px; }
+  .small-ranks { grid-column: 3; align-self: start; width: 640px; margin-left: 34px; }
   .letters { grid-template-columns: repeat(2, 1fr); }
   .grid-view { grid-template-columns: 3fr 2fr; }
 }
 @media (min-width: 760px) and (max-width: 999px) {
+  .summary { grid-template-columns: minmax(0, 1fr) 128px 407px minmax(0, 1fr); }
   .hive { grid-row: 1; }
-  .figures { align-self: center; }
-  .small-ranks { grid-column: 1 / -1; margin: 0; text-align: center; }
+  .figures { align-self: center; grid-template-columns: 74px 154px 71px 74px; }
+  .small-ranks { grid-column: 1 / -1; justify-self: center; margin: 0; }
 }
 
 /* Title, date picker, Print and Share on one row where they fit */
@@ -182,7 +184,7 @@ h2 { font-size: 20px; }
   .word.longest { font-size: 10.5px; }
   .word.giant { font-size: 9.5px; }
 }
-@media screen and (max-width: 339px) { .day-row h1 { font-size: 20px; } .actions { gap: 4px; } .actions .button { padding: 0 6px; font-size: 11.5px; } .dates button { width: 32px; } .hive { width: 92px; } .figures { margin-left: 10px; column-gap: 12px; } .tabs a { padding: 0 1px; font-size: 12px; } .show label span { font-size: 13px; } }
+@media screen and (max-width: 339px) { .day-row h1 { font-size: 20px; } .actions { gap: 4px; } .actions .button { padding: 0 6px; font-size: 11.5px; } .dates button { width: 32px; } .hive { width: 92px; } .figures { margin-left: 10px; grid-template-columns: 52px 120px; } .tabs a { padding: 0 1px; font-size: 12px; } .show label span { font-size: 13px; } }
 
 /* ───── Worksheets ───── */
 
