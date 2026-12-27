@@ -205,8 +205,8 @@ function controls() { // each choice carries a sample of what the boxes will sho
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i>${label}</span></label>`;
   const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"], ["jumble", "YNEHO", "Jumbled"], ["words", "HONEY", "Whole Word"]];
   return `<section class="build" aria-labelledby="buildTitle">
-      <div><h2 id="buildTitle">Build your sheet</h2><p>Pick what each box shows. It prints the same.</p></div>
-      <div class="show" role="radiogroup" aria-label="Each box shows">${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
+      <div><h2 id="buildTitle">Build your sheet</h2><p>Pick your hint mode.</p></div>
+      <div class="show" role="radiogroup" aria-label="Hint mode">${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
       <b class="plus" aria-hidden="true">+</b>
       <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "HO<sup>5</sup>", "Word Lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "4 5 6", "Sort By Length") : ""}</div>
     </section>`;
