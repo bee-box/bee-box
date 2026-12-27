@@ -9,11 +9,11 @@ const state = {
   tool: document.body.dataset.tool,
   puzzle: null,
   flipped: new Set(),     // words the reader tapped
-  all: false,             // "Show words" is on
+  all: false,             // Reveal All is on. Never together with jumble
   lengths: false,         // Bee Sheet: show each word's length in its box
   sort: "letter",         // Bee Sheet: group by "letter", or by "length"
-  letters: 2,             // Bee Sheet: how many first letters each box shows, 2 or 1
-  jumble: false           // Bee Sheet: show scrambled words instead of first letters
+  letters: 2,             // Bee Sheet, the hint mode: how many first letters each box shows, 2 or 1
+  jumble: false           // Bee Sheet: add the rest of the word, scrambled, after those first letters
 };
 const toolName = () => state.tool === "grid" ? "Bee Grid" : "Bee Sheet";
 let info;                 // newest and first puzzle dates, and dates with no puzzle
@@ -97,13 +97,6 @@ function readOptions(params) {
   state.letters = params.get("letters") === "1" ? 1 : 2;
   state.jumble = params.get("jumble") === "1";
 }
-function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
-  state.all = value === "words";
-  state.jumble = value === "jumble";
-  if (value === "1" || value === "2") state.letters = Number(value);
-  state.flipped.clear();
-  saveOptions();
-}
 function saveOptions() { // keeps a link that carries choices in step with the page
   const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters), jumble: state.jumble ? "1" : "0" };
   const url = new URL(location);
@@ -115,7 +108,7 @@ function saveOptions() { // keeps a link that carries choices in step with the p
 
 /* ───── Moving around ───── */
 
-const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}${tool === "sheet" && state.jumble ? "&jumble=1" : ""}`;
+const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}${tool === "sheet" && state.jumble ? `&jumble=1${state.letters === 1 ? "&letters=1" : ""}` : ""}`;
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
   history.pushState(null, "", linkTo(state.tool, date));
@@ -128,8 +121,13 @@ addEventListener("popstate", () => {
 
 /* ───── Puzzle helpers ───── */
 
-// Sorted by letter, a jumble keeps the word's real first letter. code/waxer.py checks both forms.
-const jumbleFor = (word, jumble) => state.sort === "letter" ? `<b class="first">${word[0]}</b>${jumble.replace(word[0], "")}` : jumble;
+// A jumble keeps the word's real first letters in front, one or two as the hint mode says, and scrambles the rest.
+// When that leaves only the word itself (BA LL), it keeps one letter (B LAL). code/waxer.py checks every form.
+function jumbleFor(word, jumble) {
+  const rest = kept => [...word.slice(0, kept)].reduce((left, letter) => left.replace(letter, ""), jumble);
+  const kept = rest(state.letters) === word.slice(state.letters) ? 1 : state.letters;
+  return `<b class="first">${word.slice(0, kept)}</b>${rest(kept)}`;
+}
 const clueFor = ([word, jumble]) => state.jumble ? jumbleFor(word, jumble) : word.slice(0, state.letters);
 const isOpen = word => state.all !== state.flipped.has(word);
 const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
@@ -194,15 +192,17 @@ function render() {
 }
 
 function controls() { // each choice carries a sample of what the boxes will show
-  const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i>${label}</span></label>`;
-  const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"], ["jumble", "YNEHO", "Jumbled"], ["words", "HONEY", "Reveal All"]];
+  const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"]];
   const sort = [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]];
   return `<section class="build" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build Your Sheet</h2>
       <div class="hints" role="radiogroup" aria-labelledby="hintMode">
-        <div>${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
+        <div>${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === String(state.letters), sample, label)).join("")}</div>
         <p id="hintMode">Pick Your Hint Mode</p></div>
+      <div class="modes" role="group" aria-labelledby="wordMode">
+        <div>${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
+        <p id="wordMode">Pick Your Word Mode</p></div>
       <div class="sorts" role="radiogroup" aria-labelledby="sortMode">
         <div>${sort.map(([value, sample, label]) => choice("radio", `name="sort" value="${value}"`, value === state.sort, sample, label)).join("")}</div>
         <p id="sortMode">Pick Your Sort Mode</p></div>
@@ -331,10 +331,12 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
   if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
-  if (e.target.name === "show") {
-    showWordsAs(e.target.value);
-    render(); document.querySelector("[name=show]:checked").focus();
+  if (e.target.id === "jumble" || e.target.id === "all") { // one or the other, and pressing the one that's on turns it off
+    state.jumble = state.all = false;
+    state[e.target.id] = e.target.checked;
+    state.flipped.clear(); saveOptions(); render(); $(e.target.id).focus();
   }
+  if (e.target.name === "show") { state.letters = Number(e.target.value); state.flipped.clear(); saveOptions(); render(); document.querySelector("[name=show]:checked").focus(); }
   if (e.target.name === "sort") { state.sort = e.target.value; saveOptions(); render(); document.querySelector("[name=sort]:checked").focus(); }
 });
 

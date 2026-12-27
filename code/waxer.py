@@ -129,21 +129,31 @@ def generate_id(date_str, existing_ids):
         if new_id not in existing_ids:
             return new_id
 
-def good_jumble(word, jumbled):
+def jumble_score(word, jumbled):
     """
-    Checks a jumble in both forms Bee Sheet shows: as it is, and with the word's
-    first letter moved back to the front (style/bee.js, jumbleFor).
+    Rates a jumble in every form Bee Sheet can show: with the word's first letter, or
+    first two, moved back to the front (style/bee.js, jumbleFor), and as it is.
     
     Args:
         word (str): The real word
         jumbled (str): The jumble to check
     
     Returns:
-        bool: True if neither form is the word itself or holds a slur or swear word
+        int: 2 if no form is the word itself or holds a slur or swear word,
+             1 if that's true except that keeping two letters gives the word itself, as it
+             always does for BALL (Bee Sheet then keeps one letter), 0 if it can't be used
     """
-    first_kept = word[:1] + jumbled.replace(word[:1], "", 1)
-    return (sorted(jumbled) == sorted(word)
-            and all(form != word and not RUDE.search(form) for form in (jumbled, first_kept)))
+    one_kept = word[:1] + jumbled.replace(word[:1], "", 1)
+    two_kept = word[:2] + one_kept[1:].replace(word[1:2], "", 1)
+    if sorted(jumbled) != sorted(word) or any(form == word or RUDE.search(form) for form in (jumbled, one_kept)):
+        return 0
+    if two_kept == word:
+        return 1
+    return 0 if RUDE.search(two_kept) else 2
+
+def best_score(word):
+    """The most jumble_score can give: 1 when the letters after the first two are all the same."""
+    return 2 if len(set(word[2:])) > 1 else 1
 
 def generate_jumble(word):
     """
@@ -159,13 +169,15 @@ def generate_jumble(word):
         return word  # Can't jumble a single character
     
     chars = list(word)
-    jumbled = word
+    best = word
     for _ in range(1000):
         random.shuffle(chars)
         jumbled = "".join(chars)
-        if good_jumble(word, jumbled):
+        if jumble_score(word, jumbled) > jumble_score(word, best) or best == word:
+            best = jumbled
+        if jumble_score(word, best) == best_score(word):
             break
-    return jumbled
+    return best
 
 def add_word_attributes(word_el, letterset=None):
     """
@@ -188,9 +200,9 @@ def add_word_attributes(word_el, letterset=None):
     word_el.set("firsttwo", text[:2])  # First two letters
     # Keep a jumble once it is made, so printed worksheets match the site and daily changes stay small
     jumbled = word_el.get("jumbled", "")
-    if not good_jumble(text, jumbled):
+    if jumble_score(text, jumbled) < best_score(text):
         new = generate_jumble(text)
-        if good_jumble(text, new) or sorted(jumbled) != sorted(text):  # a few words have no good jumble, so theirs stays
+        if jumble_score(text, new) > jumble_score(text, jumbled) or sorted(jumbled) != sorted(text):  # a few words have no good jumble, so theirs stays
             word_el.set("jumbled", new)
     
     # Check if word is a pangram (contains all required letters)
