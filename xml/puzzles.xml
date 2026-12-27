@@ -127453,8 +127453,54 @@
     <word length="7" first="V" firsttwo="VA" jumbled="MAVNTRI" pangram="yes" perfectpangram="yes" points="14">VARMINT</word>
     <word length="7" first="V" firsttwo="VI" jumbled="IMINAVT" points="7">VITAMIN</word>
   </puzzle>
-  <puzzle date="2026-05-26" id="20260526-bd3927">
-</puzzle>
+  <puzzle date="2026-05-26" id="20260526-bd3927" count="46" letters="EABCIKL" letter1="E" letter1count="0" letter2="A" letter2count="3" letter3="B" letter3count="15" letter4="C" letter4count="10" letter5="I" letter5count="1" letter6="K" letter6count="4" letter7="L" letter7count="13" pangrams="1" perfectpangrams="0" queenbee="187" bingo="">
+    <word length="4" first="A" firsttwo="AB" jumbled="LBEA" points="1">ABLE</word>
+    <word length="5" first="A" firsttwo="AL" jumbled="LAEIK" points="5">ALIKE</word>
+    <word length="6" first="A" firsttwo="AL" jumbled="LLAELE" points="6">ALLELE</word>
+    <word length="6" first="B" firsttwo="BA" jumbled="BELABB" points="6">BABBLE</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="AEBB" points="1">BABE</word>
+    <word length="5" first="B" firsttwo="BA" jumbled="LEBBA" points="5">BABEL</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="AKBE" points="1">BAKE</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="BLEA" points="1">BALE</word>
+    <word length="4" first="B" firsttwo="BE" jumbled="BEKA" points="1">BEAK</word>
+    <word length="4" first="B" firsttwo="BE" jumbled="BEKC" points="1">BECK</word>
+    <word length="5" first="B" firsttwo="BE" jumbled="LIEBE" points="5">BELIE</word>
+    <word length="4" first="B" firsttwo="BE" jumbled="ELBL" points="1">BELL</word>
+    <word length="5" first="B" firsttwo="BE" jumbled="EELLB" points="5">BELLE</word>
+    <word length="5" first="B" firsttwo="BI" jumbled="EBBIL" points="5">BIBLE</word>
+    <word length="4" first="B" firsttwo="BI" jumbled="BEKI" points="1">BIKE</word>
+    <word length="4" first="B" firsttwo="BI" jumbled="BLEI" points="1">BILE</word>
+    <word length="8" first="B" firsttwo="BI" jumbled="ALBILELB" points="8">BILLABLE</word>
+    <word length="5" first="B" firsttwo="BL" jumbled="BAELK" points="5">BLEAK</word>
+    <word length="6" first="C" firsttwo="CA" jumbled="AEBBCI" points="6">CABBIE</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="ALECB" points="5">CABLE</word>
+    <word length="6" first="C" firsttwo="CA" jumbled="ALCKCE" points="6">CACKLE</word>
+    <word length="4" first="C" firsttwo="CA" jumbled="AEKC" points="1">CAKE</word>
+    <word length="8" first="C" firsttwo="CA" jumbled="ALLELACB" points="8">CALLABLE</word>
+    <word length="5" first="C" firsttwo="CE" jumbled="EBECL" points="5">CELEB</word>
+    <word length="6" first="C" firsttwo="CE" jumbled="CECLIA" points="6">CELIAC</word>
+    <word length="4" first="C" firsttwo="CE" jumbled="ECLL" points="1">CELL</word>
+    <word length="5" first="C" firsttwo="CE" jumbled="EILLC" points="5">CELLI</word>
+    <word length="9" first="C" firsttwo="CL" jumbled="CLECKLBIA" pangram="yes" points="16">CLICKABLE</word>
+    <word length="6" first="I" firsttwo="IC" jumbled="ECLIIC" points="6">ICICLE</word>
+    <word length="4" first="K" firsttwo="KA" jumbled="AKLE" points="1">KALE</word>
+    <word length="5" first="K" firsttwo="KE" jumbled="BAEKB" points="5">KEBAB</word>
+    <word length="4" first="K" firsttwo="KE" jumbled="ELEK" points="1">KEEL</word>
+    <word length="6" first="K" firsttwo="KI" jumbled="BEIKBL" points="6">KIBBLE</word>
+    <word length="5" first="L" firsttwo="LA" jumbled="LABLE" points="5">LABEL</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="BALEIL" points="6">LABILE</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="CAEL" points="1">LACE</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="LEKA" points="1">LAKE</word>
+    <word length="4" first="L" firsttwo="LE" jumbled="AEKL" points="1">LEAK</word>
+    <word length="4" first="L" firsttwo="LE" jumbled="EELK" points="1">LEEK</word>
+    <word length="6" first="L" firsttwo="LI" jumbled="BLLAIE" points="6">LIABLE</word>
+    <word length="5" first="L" firsttwo="LI" jumbled="LIBLE" points="5">LIBEL</word>
+    <word length="7" first="L" firsttwo="LI" jumbled="LBEELIE" points="7">LIBELEE</word>
+    <word length="4" first="L" firsttwo="LI" jumbled="LIEC" points="1">LICE</word>
+    <word length="7" first="L" firsttwo="LI" jumbled="IBKEALL" points="7">LIKABLE</word>
+    <word length="4" first="L" firsttwo="LI" jumbled="KIEL" points="1">LIKE</word>
+    <word length="8" first="L" firsttwo="LI" jumbled="EILBKAEL" points="8">LIKEABLE</word>
+  </puzzle>
   <puzzle date="2026-05-27" id="20260527-9a7904" count="27" letters="OEFILNX" letter1="O" letter1count="7" letter2="E" letter2count="0" letter3="F" letter3count="6" letter4="I" letter4count="1" letter5="L" letter5count="7" letter6="N" letter6count="5" letter7="X" letter7count="1" pangrams="1" perfectpangrams="1" queenbee="90" bingo="">
     <word length="5" first="F" firsttwo="FE" jumbled="NLFOE" points="5">FELON</word>
     <word length="7" first="F" firsttwo="FL" jumbled="IENXFOL" pangram="yes" perfectpangram="yes" points="14">FLEXION</word>
@@ -136412,8 +136458,50 @@
     <word length="4" first="T" firsttwo="TI" jumbled="ITFF" points="1">TIFF</word>
     <word length="7" first="T" firsttwo="TI" jumbled="OITILFN" points="7">TINFOIL</word>
   </puzzle>
-  <puzzle date="2026-12-02" id="20261202-8766b5">
-</puzzle>
+  <puzzle date="2026-12-02" id="20261202-8766b5" count="42" letters="IABCDLO" letter1="I" letter1count="2" letter2="A" letter2count="8" letter3="B" letter3count="7" letter4="C" letter4count="10" letter5="D" letter5count="6" letter6="L" letter6count="8" letter7="O" letter7count="1" pangrams="1" perfectpangrams="0" queenbee="192" bingo="BINGO">
+    <word length="5" first="A" firsttwo="AB" jumbled="AABIC" points="5">ABACI</word>
+    <word length="5" first="A" firsttwo="AB" jumbled="LBOIA" points="5">ABOIL</word>
+    <word length="6" first="A" firsttwo="AC" jumbled="AAICAC" points="6">ACACIA</word>
+    <word length="4" first="A" firsttwo="AC" jumbled="CIAA" points="1">ACAI</word>
+    <word length="4" first="A" firsttwo="AC" jumbled="DACI" points="1">ACID</word>
+    <word length="6" first="A" firsttwo="AC" jumbled="DCIICA" points="6">ACIDIC</word>
+    <word length="5" first="A" firsttwo="AI" jumbled="AIOIL" points="5">AIOLI</word>
+    <word length="5" first="A" firsttwo="AL" jumbled="ILAIB" points="5">ALIBI</word>
+    <word length="7" first="B" firsttwo="BA" jumbled="LIBACLI" points="7">BACILLI</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="IALB" points="1">BAIL</word>
+    <word length="8" first="B" firsttwo="BI" jumbled="LIBABLIC" points="8">BIBLICAL</word>
+    <word length="8" first="B" firsttwo="BI" jumbled="ABBLLIAI" points="8">BILABIAL</word>
+    <word length="4" first="B" firsttwo="BI" jumbled="LBIL" points="1">BILL</word>
+    <word length="5" first="B" firsttwo="BO" jumbled="CBICO" points="5">BOCCI</word>
+    <word length="4" first="B" firsttwo="BO" jumbled="LIBO" points="1">BOIL</word>
+    <word length="6" first="C" firsttwo="CA" jumbled="LACOIC" points="6">CALICO</word>
+    <word length="4" first="C" firsttwo="CI" jumbled="AICO" points="1">CIAO</word>
+    <word length="6" first="C" firsttwo="CI" jumbled="CIDCAA" points="6">CICADA</word>
+    <word length="5" first="C" firsttwo="CI" jumbled="AIILC" points="5">CILIA</word>
+    <word length="5" first="C" firsttwo="CO" jumbled="ICCOC" points="5">COCCI</word>
+    <word length="7" first="C" firsttwo="CO" jumbled="CCIILOD" points="7">CODICIL</word>
+    <word length="4" first="C" firsttwo="CO" jumbled="IOCL" points="1">COIL</word>
+    <word length="5" first="C" firsttwo="CO" jumbled="OLICC" points="5">COLIC</word>
+    <word length="7" first="C" firsttwo="CO" jumbled="LCOIODL" points="7">COLLOID</word>
+    <word length="9" first="C" firsttwo="CO" jumbled="LDLACIOLO" points="9">COLLOIDAL</word>
+    <word length="6" first="D" firsttwo="DI" jumbled="LIABOD" points="6">DIABLO</word>
+    <word length="10" first="D" firsttwo="DI" jumbled="ABLLAIIDCO" pangram="yes" points="17">DIABOLICAL</word>
+    <word length="7" first="D" firsttwo="DI" jumbled="DOIOBLA" points="7">DIABOLO</word>
+    <word length="4" first="D" firsttwo="DI" jumbled="ALID" points="1">DIAL</word>
+    <word length="5" first="D" firsttwo="DI" jumbled="DLDOI" points="5">DILDO</word>
+    <word length="4" first="D" firsttwo="DI" jumbled="LDIL" points="1">DILL</word>
+    <word length="4" first="I" firsttwo="ID" jumbled="ILDO" points="1">IDOL</word>
+    <word length="5" first="I" firsttwo="IL" jumbled="LIAIC" points="5">ILIAC</word>
+    <word length="5" first="L" firsttwo="LA" jumbled="LAABI" points="5">LABIA</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="ALBIAL" points="6">LABIAL</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="LCAI" points="1">LAIC</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="ALCLAI" points="6">LAICAL</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="DIAL" points="1">LAID</word>
+    <word length="6" first="L" firsttwo="LI" jumbled="ODIBLI" points="6">LIBIDO</word>
+    <word length="5" first="L" firsttwo="LI" jumbled="LCAIL" points="5">LILAC</word>
+    <word length="4" first="L" firsttwo="LO" jumbled="CLIO" points="1">LOCI</word>
+    <word length="4" first="O" firsttwo="OL" jumbled="IOLO" points="1">OLIO</word>
+  </puzzle>
   <puzzle date="2026-12-03" id="20261203-66e88d" count="69" letters="GADENOT" letter1="G" letter1count="29" letter2="A" letter2count="6" letter3="D" letter3count="9" letter4="E" letter4count="7" letter5="N" letter5count="4" letter6="O" letter6count="1" letter7="T" letter7count="13" pangrams="1" perfectpangrams="1" queenbee="299" bingo="BINGO">
     <word length="5" first="A" firsttwo="AD" jumbled="AAGED" points="5">ADAGE</word>
     <word length="5" first="A" firsttwo="AG" jumbled="GAEAT" points="5">AGATE</word>

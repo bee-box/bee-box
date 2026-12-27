@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-🏈 Waxer – waxer.py (newest 5 only)
+🏈 Waxer – waxer.py
 
 Processes Spelling Bee puzzles:
-- Only processes the newest 5 puzzles from words.xml
+- Processes the newest 5 puzzles from words.xml, and older ones whose day is still blank
 - Fills placeholders and preserves IDs
 - Appends blank puzzles through Jan 3 of next year
 - Logs all activity to log/log.txt with New Orleans timestamps
@@ -308,7 +308,7 @@ def update_puzzle_metadata(puzzle, existing_ids):
 def wax():
     """
     Main function that processes word puzzles:
-    - Takes newest 5 puzzles from words.xml
+    - Takes newest 5 puzzles from words.xml, and older ones whose day is still blank
     - Updates puzzles.xml with new data
     - Fills placeholder puzzles
     - Adds new placeholders for future dates
@@ -323,10 +323,10 @@ def wax():
     # Parse words.xml
     words_root = ET.parse("xml/words.xml").getroot()
     
-    # Get the newest 5 puzzles, sorted by date
+    # Get all puzzles, newest first
     puzzles = sorted(words_root.findall("puzzle"), 
                     key=lambda p: p.attrib.get("date", ""), 
-                    reverse=True)[:5]
+                    reverse=True)
     
     # Load or create puzzles.xml
     if os.path.exists("xml/puzzles.xml"):
@@ -340,7 +340,11 @@ def wax():
     existing_ids = get_existing_ids(puzzles_root)
     existing_puzzles = {p.attrib.get("date"): p for p in puzzles_root.findall("puzzle")}
     
-    # Process each of the 5 newest puzzles
+    # Keep the 5 newest, and older ones that were added late and whose day is still blank
+    blank = {day for day, p in existing_puzzles.items() if p.find("word") is None}
+    puzzles = puzzles[:5] + [p for p in puzzles[5:] if p.attrib.get("date") in blank]
+    
+    # Process each of those puzzles
     for puzzle in puzzles:
         date_str = puzzle.attrib.get("date")
         if not date_str:
