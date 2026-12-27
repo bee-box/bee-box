@@ -140,6 +140,7 @@ const rankList = () => RANKS.map(([name, share]) => `<span>${name} ${points(shar
 const byLetter = () => [...state.puzzle.letters].map(letter => [letter, state.puzzle.words.filter(w => w[0][0] === letter)]);
 const lengthsUsed = () => [...new Set(state.puzzle.words.map(w => w[0].length))].sort((a, b) => a - b);
 const byLength = () => lengthsUsed().map(n => [n, state.puzzle.words.filter(w => w[0].length === n)]);
+const sortedGroups = () => state.sort === "length" ? byLength() : byLetter().filter(([, words]) => words.length);
 function stats() {
   const { words, pangrams, perfect, bingo } = state.puzzle;
   return `${words.length} ${words.length === 1 ? "Word" : "Words"}, ${pangrams} ${pangrams === 1 ? "Pangram" : "Pangrams"} (${perfect} Perfect), ${bingo ? "Bingo" : "No Bingo"}`;
@@ -212,14 +213,10 @@ function controls() { // each choice carries a sample of what the boxes will sho
 const wordButton = ([word, jumble]) =>
   `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
 
-function lengthGroups() {
-  return `<div class="groups">${byLength().map(([n, words]) => `<section><div class="group-head"><h2>${n} Letters</h2><span>${count(words.length)}</span></div>
-    <div class="words">${words.map(wordButton).join("")}</div></section>`).join("")}</div>`;
-}
-function sheetView() {
-  if (state.sort === "length") return lengthGroups();
-  return `<div class="letters">${byLetter().filter(([, words]) => words.length).map(([letter, words]) => `<section>
-    <div class="letter-head"><h2${letter === state.puzzle.center ? ' class="center"' : ""}>${letter}</h2><span>${count(words.length)}</span></div>
+function sheetView() { // one group below another, whichever way they're sorted
+  const byLetters = state.sort === "letter";
+  const heading = key => byLetters ? `<h2 class="letter${key === state.puzzle.center ? " center" : ""}">${key}</h2>` : `<h2>${key} Letters</h2>`;
+  return `<div class="groups">${sortedGroups().map(([key, words]) => `<section><div class="group-head">${heading(key)}<span>${count(words.length)}</span></div>
     <div class="words">${words.map(wordButton).join("")}</div></section>`).join("")}</div>`;
 }
 function gridTable() {
@@ -265,31 +262,9 @@ function printPage(title, body, page) {
     <footer><span>${SITE}</span><span>Made by Kevin Kolb. Not affiliated with The New York Times.</span></footer></section>`;
 }
 
-/* One column per letter. A letter with very many words gets a wider column with boxes side by side. */
-function printColumns() {
-  const WIDTH = 720, GAP = 6, EMPTY = 34, HEAD = 34;
-  const groups = byLetter(), filled = groups.filter(([, words]) => words.length);
-  const span = Object.fromEntries(filled.map(([letter]) => [letter, 1]));
-  let units, unit, rowHeight;
-  for (;;) {
-    units = Object.values(span).reduce((a, b) => a + b);
-    unit = (WIDTH - GAP * (groups.length - 1) - EMPTY * (groups.length - filled.length)) / units;
-    rowHeight = (PAGE - HEAD - 12) / Math.max(...filled.map(([letter, words]) => Math.ceil(words.length / span[letter])));
-    if (rowHeight >= 25 || units >= 9) break;
-    span[filled.reduce((a, b) => b[1].length / span[b[0]] > a[1].length / span[a[0]] ? b : a)[0]]++;
-  }
-  rowHeight = Math.min(50, Math.floor(rowHeight));
-  const cell = ([word]) => `<div class="box${isOpen(word) ? " open" : ""}${isOpen(word) && word.length > 9 ? " long" : ""}"><span>${isOpen(word) ? word : clueFor([word])}</span>${state.lengths ? `<small>${word.length}</small>` : ""}${printedLabel(word)}</div>`;
-  return `<div class="columns" style="--row:${rowHeight}px">${groups.map(([letter, words]) => {
-    const n = span[letter] || 0;
-    return `<div style="width:${((n ? unit * n : EMPTY) / WIDTH * 100).toFixed(3)}%"><div class="head${letter === state.puzzle.center ? " center" : ""}"><b>${letter}</b> ${words.length}</div>
-      ${n ? `<div class="cells" style="grid-template-rows:repeat(${Math.ceil(words.length / n)},${rowHeight}px);grid-template-columns:repeat(${n},minmax(0,1fr))">${words.map(cell).join("")}</div>` : ""}</div>`;
-  }).join("")}</div>`;
-}
-
-/* Boxes in rows, grouped by word length. The largest jumbles run to a second page. */
+/* Boxes in rows, in the same groups as the screen. The largest jumbles run to a second page. */
 function printBands(smallest, tallest) {
-  const groups = state.sort === "length" ? byLength() : byLetter().filter(([, words]) => words.length);
+  const groups = sortedGroups();
   const heading = (key, n) => state.sort === "length" ? `${key}-Letter Words (${n})` : `${key} (${count(n)})`;
   let across, height;
   for (across of [4, 5]) {
@@ -297,7 +272,7 @@ function printBands(smallest, tallest) {
     if (height >= smallest) break;
   }
   height = Math.max(smallest, Math.min(tallest, Math.floor(height)));
-  return groups.map(([key, words]) => `<div class="band"><h2>${heading(key, words.length)}</h2>
+  return groups.map(([key, words]) => `<div class="band${height < 32 ? " tight" : ""}"><h2>${heading(key, words.length)}</h2>
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
       `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
@@ -311,8 +286,7 @@ function renderPrint() {
   const { tool } = state;
   const body = tool === "grid" ? printGrid()
     : state.jumble ? `<div class="jumbles">${printBands(34, 58)}</div>`
-    : state.sort === "length" ? printBands(27, 48)
-    : printColumns();
+    : printBands(state.sort === "letter" ? 23 : 27, 48);
   $("print").innerHTML = printPage(toolName(), body, tool === "sheet" && state.jumble ? "jumble" : tool);
 }
 
