@@ -6,6 +6,7 @@ Changes only the body. Dates, recipients and everything else are checked after e
 and at the first surprise the original body is put back and the run stops. Finished emails are skipped, so it can be run again.
 """
 
+import difflib
 import json
 import os
 import re
@@ -68,9 +69,12 @@ def main():
             done['email already done'] += 1
             continue
         html = without_old_buttons(block['html'])
-        if html.split() != format_subscriber_html(ET.Element('puzzle', id=puzzle_id)).split():
+        wanted = format_subscriber_html(ET.Element('puzzle', id=puzzle_id))
+        if html.split() != wanted.split():
             done['email not as expected, left alone'] += 1
             print(f'? {name}: the result would not match the template')
+            if done['email not as expected, left alone'] <= 2:
+                print('\n'.join(difflib.unified_diff(html.split(), wanted.split(), 'result', 'template', n=2, lineterm='')))
             continue
         if datetime.fromisoformat(post['published_at'].replace('Z', '+00:00')) < datetime.now(timezone.utc) + LEAVE_ALONE:
             done['email about to go out, left alone'] += 1
