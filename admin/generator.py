@@ -51,38 +51,12 @@ def format_subscriber_html(puzzle):
             <!-- Buttons -->
             <table cellpadding="0" cellspacing="7" border="0" width="100%" style="margin-bottom: 30px;">
                 <tr>
-                    <!-- First Row -->
-                    <td width="50%" style="vertical-align: top;">
+                    <td width="100%" style="vertical-align: top;">
                         <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 3px solid #333; background-color: #FFDC00;">
                             <tr>
                                 <td style="padding: 0; text-align: center; height: 56px; vertical-align: middle;">
                                     <a href="https://bee-box.github.io/bee-box/sheet.html?puzzleid={puzzle_id}" style="text-decoration: none !important; display: block; white-space: nowrap; padding: 18px 12px; width: 100%; height: 100%; box-sizing: border-box;">
                                         <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 700; color: #333 !important; text-transform: uppercase; letter-spacing: 0.5px;">BEE SHEET</span>
-                                    </a>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td width="50%" style="vertical-align: top;">
-                        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 3px solid #333; background-color: #8A2BE2;">
-                            <tr>
-                                <td style="padding: 0; text-align: center; height: 56px; vertical-align: middle;">
-                                    <a href="https://bee-box.github.io/bee-box/jumble.html?puzzleid={puzzle_id}" style="text-decoration: none !important; display: block; white-space: nowrap; padding: 18px 12px; width: 100%; height: 100%; box-sizing: border-box;">
-                                        <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 700; color: white !important; text-transform: uppercase; letter-spacing: 0.5px;">BEE JUMBLE</span>
-                                    </a>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <!-- Second Row -->
-                    <td colspan="2" style="vertical-align: top;">
-                        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 3px solid #333; background-color: #0023FF;">
-                            <tr>
-                                <td style="padding: 0; text-align: center; height: 56px; vertical-align: middle;">
-                                    <a href="https://bee-box.github.io/bee-box/grid.html?puzzleid={puzzle_id}" style="text-decoration: none !important; display: block; white-space: nowrap; padding: 18px 12px; width: 100%; height: 100%; box-sizing: border-box;">
-                                        <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 700; color: white !important; text-transform: uppercase; letter-spacing: 0.5px;">BEE GRID</span>
                                     </a>
                                 </td>
                             </tr>
