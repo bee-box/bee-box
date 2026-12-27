@@ -131,7 +131,7 @@ function jumbleFor(word, jumble) {
   return `<b class="first">${word.slice(0, kept)}</b>${rest(kept)}`;
 }
 const clueFor = ([word, jumble]) => state.jumble ? jumbleFor(word, jumble) : word.slice(0, state.letters);
-const showLengths = () => state.lengths && !state.all;
+const showLengths = () => state.lengths && !state.jumble && !state.all; // a jumble already shows every letter
 const isOpen = word => state.all !== state.flipped.has(word);
 const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
 const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
@@ -195,8 +195,9 @@ function render() {
 }
 
 function controls() { // each choice carries a sample of what the boxes will show
-  const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}${state.all && hints.test(attrs) ? " disabled" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
-  const hints = /"(show|jumble|lengths)"/; // off limits while Reveal All is on, still showing what comes back
+  // Reveal All makes the hint mode off limits, and Jumbled makes Lengths. They still show what comes back.
+  const off = attrs => state.all && /"(show|jumble|lengths)"/.test(attrs) || state.jumble && attrs.includes('"lengths"');
+  const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}${off(attrs) ? " disabled" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
   // One or the other: two buttons joined into a switch. Buttons with a checkbox go on and off by themselves.
   const either = (name, chosen, label, list) => `<div class="switch" role="radiogroup" ${label}>${list.map(([value, sample, text]) => choice("radio", `name="${name}" value="${value}"`, value === chosen, sample, text)).join("")}</div>`;
   return `<section class="build" aria-labelledby="buildTitle">
