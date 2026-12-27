@@ -128,7 +128,9 @@ addEventListener("popstate", () => {
 
 /* ───── Puzzle helpers ───── */
 
-const clueFor = ([word, jumble]) => state.jumble ? jumble : word.slice(0, state.letters);
+// Sorted by letter, a jumble keeps the word's real first letter. code/waxer.py checks both forms.
+const jumbleFor = (word, jumble) => state.sort === "letter" ? `<b class="first">${word[0]}</b>${jumble.replace(word[0], "")}` : jumble;
+const clueFor = ([word, jumble]) => state.jumble ? jumbleFor(word, jumble) : word.slice(0, state.letters);
 const isOpen = word => state.all !== state.flipped.has(word);
 const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
 const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
@@ -208,7 +210,7 @@ function controls() { // each choice carries a sample of what the boxes will sho
 }
 
 const wordButton = ([word, jumble]) =>
-  `<button type="button" class="word" data-word="${word}" data-clue="${clueFor([word, jumble])}"><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
+  `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
 
 function lengthGroups() {
   return `<div class="groups">${byLength().map(([n, words]) => `<section><div class="group-head"><h2>${n} Letters</h2><span>${count(words.length)}</span></div>
@@ -235,12 +237,13 @@ function gridView() {
 function refreshWords() {
   document.querySelectorAll(".word").forEach(b => {
     const open = isOpen(b.dataset.word);
-    b.firstElementChild.textContent = open ? b.dataset.word : b.dataset.clue;
+    b.firstElementChild.innerHTML = open ? b.dataset.word : b.dataset.clue;
     b.lastElementChild.textContent = pangramLabel(b.dataset.word);
     b.classList.toggle("open", open);
-    b.classList.toggle("long", b.firstElementChild.textContent.length > 8);
-    b.classList.toggle("longest", b.firstElementChild.textContent.length > 10);
-    b.classList.toggle("giant", b.firstElementChild.textContent.length > 12);
+    const size = b.firstElementChild.textContent.length + (b.querySelector(".first") ? 2 : 0); // the hexagon takes about two letters' room
+    b.classList.toggle("long", size > 8);
+    b.classList.toggle("longest", size > 10);
+    b.classList.toggle("giant", size > 12);
     b.setAttribute("aria-pressed", open);
   });
   renderPrint();
@@ -296,7 +299,7 @@ function printBands(smallest, tallest) {
   height = Math.max(smallest, Math.min(tallest, Math.floor(height)));
   return groups.map(([key, words]) => `<div class="band"><h2>${heading(key, words.length)}</h2>
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
-      `<div class="box${isOpen(w[0]) ? " open" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
+      `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
 function printGrid() {
   const starts = twoLetterStarts();
@@ -321,6 +324,7 @@ async function share() {
   link.searchParams.set("date", puzzle.date);
   if (tool === "sheet" && state.letters === 1) link.searchParams.set("letters", "1");
   if (tool === "sheet" && state.jumble) link.searchParams.set("jumble", "1");
+  if (tool === "sheet" && state.sort === "length") link.searchParams.set("sort", "length");
   const url = link.href;
   const data = { title: toolName(), text: `${toolName()} for ${niceDate(puzzle.date)}`, url };
   if (navigator.share) {

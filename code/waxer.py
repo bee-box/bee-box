@@ -129,6 +129,22 @@ def generate_id(date_str, existing_ids):
         if new_id not in existing_ids:
             return new_id
 
+def good_jumble(word, jumbled):
+    """
+    Checks a jumble in both forms Bee Sheet shows: as it is, and with the word's
+    first letter moved back to the front (style/bee.js, jumbleFor).
+    
+    Args:
+        word (str): The real word
+        jumbled (str): The jumble to check
+    
+    Returns:
+        bool: True if neither form is the word itself or holds a slur or swear word
+    """
+    first_kept = word[:1] + jumbled.replace(word[:1], "", 1)
+    return (sorted(jumbled) == sorted(word)
+            and all(form != word and not RUDE.search(form) for form in (jumbled, first_kept)))
+
 def generate_jumble(word):
     """
     Generates a randomized jumble of a word.
@@ -147,7 +163,7 @@ def generate_jumble(word):
     for _ in range(1000):
         random.shuffle(chars)
         jumbled = "".join(chars)
-        if jumbled != word and not RUDE.search(jumbled):
+        if good_jumble(word, jumbled):
             break
     return jumbled
 
@@ -172,8 +188,10 @@ def add_word_attributes(word_el, letterset=None):
     word_el.set("firsttwo", text[:2])  # First two letters
     # Keep a jumble once it is made, so printed worksheets match the site and daily changes stay small
     jumbled = word_el.get("jumbled", "")
-    if sorted(jumbled) != sorted(text) or RUDE.search(jumbled):
-        word_el.set("jumbled", generate_jumble(text))
+    if not good_jumble(text, jumbled):
+        new = generate_jumble(text)
+        if good_jumble(text, new) or sorted(jumbled) != sorted(text):  # a few words have no good jumble, so theirs stays
+            word_el.set("jumbled", new)
     
     # Check if word is a pangram (contains all required letters)
     pangram = False
