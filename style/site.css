@@ -78,23 +78,20 @@ dialog [method=dialog] button { width: 44px; height: 44px; border: 2px solid var
 
 /* The footer, the same on every page. bee.css keeps it off paper. */
 .bottom { background: var(--ink); color: #fff; }
-.bottom .wrap { padding-block: 12px; display: flex; align-items: center; gap: 24px; }
+.bottom .wrap { padding-block: 4px; display: flex; align-items: center; gap: 24px; }
 .bottom a { color: inherit; text-decoration: none; }
 .bottom a:hover { color: var(--yellow); }
-.bottom .name { color: var(--yellow); font-size: 18px; font-weight: 700; line-height: 1.25; }
+.bottom .name { color: var(--yellow); font-size: 17px; font-weight: 700; line-height: 1.2; }
 .bottom .social { margin-left: auto; display: flex; gap: 8px; }
 .bottom .social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #5a5953; border-radius: 50%; }
 .bottom .social a:hover { border-color: var(--yellow); }
 .bottom svg { width: 20px; height: 20px; fill: currentColor; }
-.bottom p { color: #b9b7ae; font-size: 14px; line-height: 1.3; }
-@media (max-width: 899px) {
-  .bottom .wrap { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; }
-  .bottom .name { grid-column: 1 / -1; font-size: min(18px, 3.75vw); }
-  .bottom p { font-size: 13px; }
-}
-@media (max-width: 479px) {
-  .bottom .wrap { padding-block: 10px; column-gap: 8px; }
-  .bottom p { font-size: 12px; }
+.bottom p { color: #b9b7ae; font-size: 13px; line-height: 1.3; }
+@media (max-width: 759px) {
+  .bottom .wrap { padding-block: 6px; display: grid; grid-template-columns: 1fr auto; gap: 0 8px; }
+  .bottom .wrap > div { display: contents; }
+  .bottom .name { grid-column: 1 / -1; font-size: min(17px, 3.75vw); }
+  .bottom p { font-size: 11.5px; line-height: 1.25; }
   .bottom .social { gap: 5px; }
   .bottom .social a { width: 36px; height: 36px; }
 }
