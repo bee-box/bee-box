@@ -271,12 +271,10 @@ h2 { font-size: 20px; }
   .jumbles .box { padding: 3px 6px; align-items: flex-start; font-size: 13px; line-height: 1; }
   .jumbles .box.long { font-size: 10px; letter-spacing: .02em; }
 
-  .page .grid th, .page .grid td { height: 38px; padding: 2px 4px; border: 1.5px solid #111; font-size: 17px; background: none; }
+  .page .grid th, .page .grid td { height: var(--row); padding: 2px 4px; border: 1.5px solid #111; font-size: 20px; background: none; }
   .page .grid .center th { background: #d4d4d4; }
-  .page .grid + h2 { margin-top: 12px; }
-  .page .starts { margin: 0; gap: 0 22px; font-size: 17px; line-height: 26px; }
+  .page .grid + h2 { margin: 16px 0 4px; font-size: 18px; }
+  .page .starts { margin: 0; gap: 0 26px; font-size: 20px; line-height: calc(var(--row) * .7); }
   .page .starts span { padding: 0; background: none; }
   .page .starts + h2 { margin-top: 10px; }
-  .lines { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 18px; }
-  .lines i { height: 30px; border-bottom: 1.2px solid #111; }
 }
