@@ -6,6 +6,9 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scrollbar-gutter: stable; }
 body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.4 Rubik, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+/* The footer is at the bottom of the window on a short page, and after the content on a long one */
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
 h1, h2, p, ul { margin: 0; padding: 0; }
 button, input { margin: 0; font: inherit; }
 button, a, label { touch-action: manipulation; }
@@ -56,7 +59,8 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .top:not(.big) .tabs a[aria-current] { color: var(--ink); }
 .top:not(.big) .tabs .play { margin-left: 8px; }
 
-#puzzle { padding-block: 16px 44px; display: flex; flex-direction: column; gap: 18px; min-height: 60vh; }
+#puzzle { padding-block: 16px 44px; display: flex; flex-direction: column; gap: 18px; }
+#puzzle:has(.loading) { min-height: 100vh; } /* so the footer never shows, then drops, while the puzzle loads */
 /* The hive, the counts and the ranks. Every column is a set width, so nothing moves when the date changes. */
 .summary { position: relative; display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 14px 26px; }
 /* Print and Share sit at the top right, level with the page title */
@@ -219,7 +223,7 @@ h2 { font-size: 20px; }
 @media print {
   @page { size: auto; margin: .4in; }
   html { scrollbar-gutter: auto; }
-  body { color: #111; font-size: 14px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { display: block; min-height: 0; color: #111; font-size: 14px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body > :not(#print) { display: none; }
   body.no-puzzle > main { display: block; }
   #print { display: block; }
