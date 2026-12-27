@@ -18,14 +18,14 @@ button, a, label { touch-action: manipulation; }
 .masthead em { padding: 0 .16em .04em; display: inline-block; border-radius: .12em; background: var(--ink); color: var(--yellow); font-style: normal; transform: rotate(-2deg); }
 .top p { margin-top: 4px; }
 .top p:first-of-type { margin-top: 12px; font-size: 19px; line-height: 1.25; }
-/* The home page has the same header, larger, with a honeycomb of the eight letters in COMPLETELY */
+/* The home page has the same header, larger, with a honeycomb of the seven letters in SPELLING */
 .big .wrap { position: relative; padding-top: 40px; }
 .big .masthead { display: block; font-size: clamp(38px, 7.4vw, 84px); line-height: .98; }
 .big .masthead em { width: fit-content; margin: .1em 0 .14em -.06em; padding: .04em .16em .06em; display: block; }
 .big p { max-width: 34em; }
 .big p:first-of-type { margin-top: 26px; font-size: 22px; }
 .big .tabs { margin-top: 40px; }
-.big svg { position: absolute; top: 44px; right: 32px; width: clamp(161px, 17.3vw, 210px); }
+.big svg { position: absolute; top: 44px; right: 32px; width: clamp(130px, 14vw, 170px); }
 .big polygon { fill: #fff; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 .big text { font-size: 44px; font-weight: 700; text-anchor: middle; }
 .big .center polygon { fill: var(--ink); }
