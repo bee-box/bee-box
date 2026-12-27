@@ -30,3 +30,6 @@ Thumbs.db
 
 # Notebook checkpoints (if any)
 .ipynb_checkpoints/
+
+# Emails built by code/newsletter.py
+newsletter_out/
