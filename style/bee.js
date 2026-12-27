@@ -9,6 +9,7 @@ const state = {
   tool: document.body.dataset.tool,
   puzzle: null,
   flipped: new Set(),     // words the reader tapped
+  before: new Set(),      // the words tapped before Reveal All, for when it's turned off
   all: false,             // Reveal All is on, whatever else is chosen
   lengths: false,         // Bee Sheet: show each word's length in its box
   sort: "letter",         // Bee Sheet: group by "letter", or by "length"
@@ -65,7 +66,8 @@ async function load() {
 
 function show(puzzle) {
   state.puzzle = puzzle;
-  state.flipped.clear();
+  state.flipped = new Set();
+  state.before = new Set();
   state.all = false;
   render();
 }
@@ -192,7 +194,8 @@ function render() {
 }
 
 function controls() { // each choice carries a sample of what the boxes will show
-  const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
+  const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}${state.all && hints.test(attrs) ? " disabled" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
+  const hints = /"(show|jumble)"/; // off limits while Reveal All is on, still showing what comes back
   // One or the other: two buttons joined into a switch. Buttons with a checkbox go on and off by themselves.
   const either = (name, chosen, label, list) => `<div class="switch" role="radiogroup" ${label}>${list.map(([value, sample, text]) => choice("radio", `name="${name}" value="${value}"`, value === chosen, sample, text)).join("")}</div>`;
   return `<section class="build" aria-labelledby="buildTitle">
@@ -329,7 +332,8 @@ document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
   if (["jumble", "all", "lengths"].includes(e.target.id)) {
     state[e.target.id] = e.target.checked;
-    if (e.target.id !== "lengths") state.flipped.clear();
+    if (e.target.id === "jumble") state.flipped.clear();
+    if (e.target.id === "all") [state.flipped, state.before] = state.all ? [new Set(), state.flipped] : [state.before, new Set()];
     saveOptions(); render(); $(e.target.id).focus();
   }
   if (e.target.name === "show") { state.letters = Number(e.target.value); state.flipped.clear(); saveOptions(); render(); document.querySelector("[name=show]:checked").focus(); }
