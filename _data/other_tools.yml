@@ -1,0 +1,101 @@
+# The Other tools page. Each icon is drawn on a 24 by 24 grid in other.html's line style.
+- game: Spelling Bee
+  tools:
+    - name: Bee Buddy
+      url: https://www.nytimes.com/interactive/2023/upshot/spelling-bee-buddy.html
+      about: 'The Times'' own helper. Its grid and two-letter list update as you find words, with clues for the ones you''re missing. Needs a Times Games subscription.'
+      icon: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/>'
+    - name: Bee Forum
+      url: https://www.nytimes.com/2025/05/14/crosswords/spelling-bee-forum.html#commentsContainer
+      about: 'The daily comments section at the Times, where other solvers trade hints, tips and good-natured complaints.'
+      icon: '<path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M8 8.5h8M8 12h5"/>'
+    - name: Bee Solver
+      url: https://www.sbsolver.com/
+      about: 'Choose how much help you get, from spoiler-free hints to every answer, for today''s puzzle or any seven letters.'
+      icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'
+    - name: Bee Answers
+      url: https://nytbee.com/
+      about: 'The full answer list with definitions, and charts of how today''s puzzle compares with past ones. Spoilers right away.'
+      icon: '<path d="M9 6h12M9 12h12M9 18h12M3 6l1.3 1.3L6.5 5M3 12l1.3 1.3L6.5 11M3 18l1.3 1.3L6.5 17"/>'
+- game: Wordle
+  tools:
+    - name: Scoredle
+      url: https://scoredle.com/
+      about: 'For after you finish. Enter the answer and your guesses to see how good each guess was and what else you could have played.'
+      icon: '<path d="M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6M2 20h20"/>'
+    - name: Wordle Hint
+      url: https://www.thewordfinder.com/wordle-hint/
+      about: 'Today''s word, one clue at a time. It starts with the vowels, and the answer stays hidden until you ask for it.'
+      icon: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"/>'
+- game: Connections
+  tools:
+    - name: Connections+
+      url: https://connectionsplus.io/
+      about: 'Play today''s puzzle or any past one, with hints you tap to reveal. You can make your own puzzles too.'
+      icon: '<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM17 13v8M13 17h8"/>'
+    - name: Connections Creator
+      url: https://connections.swellgarfo.com/
+      about: 'Write four groups of four and make a Connections puzzle of your own for friends to solve.'
+      icon: '<path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"/>'
+- game: Strands
+  tools:
+    - name: Strands Solver
+      url: https://www.thewordfinder.com/strands-solver/
+      about: 'Go gently with a theme hint or first letters, or see where one word sits on the board. The full answer is there if you give up.'
+      icon: '<path d="M5 6l7 0 0 6 7 6"/><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="18" r="2"/>'
+    - name: Strands Maker
+      url: https://puzzel.org/en/strands/build
+      about: 'Build a Strands-style puzzle from your own words, then share a link or print it. Free to try without an account.'
+      icon: '<path d="M4 4h16v16H4zM12 8v8M8 12h8"/>'
+- game: Crosswords
+  tools:
+    - name: Rex Parker
+      url: https://rexwordpuzzle.blogspot.com/
+      about: 'A blog that solves, rates and grumbles about the New York Times crossword every day. Shows the finished grid.'
+      icon: '<path d="M4 20l1.5-5L16 4.5l3.5 3.5L9 18.5zM12 20h8"/>'
+    - name: XWord Info
+      url: https://www.xwordinfo.com/
+      about: 'Search decades of Times crosswords for past answers, clues and constructors. Some pages need an account.'
+      icon: '<path d="M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3v14c0 1.7-3.6 3-8 3s-8-1.3-8-3zM4 5c0 1.7 3.6 3 8 3s8-1.3 8-3M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+    - name: Daily Crossword Links
+      url: https://dailycrosswordlinks.com/
+      about: 'One list a day of new crosswords from all over, marked free or paid. For when one puzzle isn''t enough.'
+      icon: '<path d="M10 14a4 4 0 0 0 6 .5l3.5-3.5a4 4 0 0 0-6-6L12 6.5M14 10a4 4 0 0 0-6-.5L4.5 13a4 4 0 0 0 6 6l1.5-1.5"/>'
+    - name: Crosshare
+      url: https://crosshare.org/
+      about: 'Solve crosswords made by other people, or build and share your own. Free, with no ads.'
+      icon: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M9 9h6v6H9z" fill="currentColor"/>'
+- game: Letter Boxed and Pips
+  tools:
+    - name: Letter Boxed Solver
+      url: https://www.dcode.fr/letter-boxed-solver
+      about: 'Type in the letters on each side of the box and get words that solve it.'
+      icon: '<path d="M3 3h18v18H3zM8 3l13 8L8 21"/>'
+    - name: Pips Solver
+      url: https://www.thewordfinder.com/nyt-pips-solver/
+      about: 'Stuck on the dominoes? Place one correct domino at a time on the easy, medium or hard board.'
+      icon: '<path d="M7 2h10v20H7zM7 12h10"/><path d="M12 7h.01M10 15.5h.01M14 18.5h.01" stroke-width="2.6"/>'
+- game: Sudoku and Queens
+  tools:
+    - name: SudokuWiki Solver
+      url: https://www.sudokuwiki.org/sudoku.htm
+      about: 'Enter your grid and it shows the next step and the logic behind it, so you learn the trick instead of just the number.'
+      icon: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/>'
+    - name: SudokuPad
+      url: https://sudokupad.app/
+      about: 'A sudoku board with pencil marks and colors, and puzzles from the Cracking the Cryptic channel to try on it.'
+      icon: '<path d="M5 3h14v18H5zM9 17.5h6"/><path d="M10.5 8L12.5 6.5v7"/>'
+    - name: Queens Unlimited
+      url: https://www.playqueensgame.com/unlimited
+      about: 'LinkedIn''s Queens gives you one board a day. This independent version never runs out, from 5 by 5 up to 12 by 12.'
+      icon: '<path d="M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16"/>'
+- game: Quordle and Waffle
+  tools:
+    - name: Quordle Solver
+      url: https://www.thewordfinder.com/quordle-solver/
+      about: 'Enter each guess and mark its colors to see which words are still possible on all four boards.'
+      icon: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>'
+    - name: Waffle Answers
+      url: https://www.thewordfinder.com/waffle-answers/
+      about: 'Click a single square to reveal just that letter, or show the whole waffle.'
+      icon: '<path d="M3 3h18v18H3zM12 3v18M3 12h18"/><path d="M7.5 7.5h.01M16.5 7.5h.01M7.5 16.5h.01M16.5 16.5h.01" stroke-width="3"/>'

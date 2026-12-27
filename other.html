@@ -1,11 +1,24 @@
 ---
 title: Other Tools
+description: Helpers made by other people for Spelling Bee, Wordle, Connections, Strands, crosswords, sudoku and more.
+layout: default
 permalink: /other/
 tab: other
 ---
-<h2 id="the-new-york-times-spelling-bee">The New York Times Spelling Bee</h2>
-<hr>
-<a href="https://www.nytimes.com/interactive/2023/upshot/spelling-bee-buddy.html" class="button">BEE BUDDY</a>
-<a href="https://www.nytimes.com/2025/05/14/crosswords/spelling-bee-forum.html#commentsContainer" class="button">BEE FORUM</a>
-<a href="https://www.sbsolver.com/" class="button">BEE SOLVER</a>
-<a href="https://nytbee.com/" class="button">BEE ANSWERS</a>
+<main class="wrap others">
+  <h1>{{ page.title }}</h1>
+  <p>Helpers from around the web, grouped by game. We don't run these, so watch for spoilers, ads and sign-ups.</p>
+  {%- for group in site.data.other_tools %}
+  <section>
+    <h2>{{ group.game }}</h2>
+    <ul>
+      {%- for tool in group.tools %}
+      <li><a href="{{ tool.url }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">{{ tool.icon }}</svg>
+        <span><b>{{ tool.name }}</b> {{ tool.about }}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</main>

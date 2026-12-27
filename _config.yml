@@ -15,5 +15,3 @@ defaults:
     values: { layout: post, tab: newsletter }
   - scope: { path: about.html }
     values: { layout: page }
-  - scope: { path: other.html }
-    values: { layout: page }
