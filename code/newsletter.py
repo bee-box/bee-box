@@ -2,7 +2,7 @@
 """
 Newsletter – newsletter.py
 
-Builds the daily "Throwback Bee" email. It only writes files: it never sends anything.
+Builds the daily "Throwback Bee" email. It only writes files: resend.py sends them.
 
     python code/newsletter.py 2027-01-01              one day, into newsletter_out/
     python code/newsletter.py 2027-01-01 2027-01-07   a range of days
@@ -27,7 +27,7 @@ SITE = "https://thecompletelyunauthorizedgamestoolbox.com"
 BEE = "https://www.nytimes.com/puzzles/spelling-bee"
 PICTURES = f"{SITE}/mail"                        # where the email's pictures are read from
 UNSUBSCRIBE = "{{{RESEND_UNSUBSCRIBE_URL}}}"     # the mail service fills this in for each reader
-ADDRESS = "Your mailing address goes here"       # shown at the bottom of every email
+ADDRESS = os.environ.get("NEWSLETTER_ADDRESS", "").strip() or "Your mailing address goes here"  # a GitHub secret
 START = date(2026, 12, 26)                       # the first game. Changing this changes every game after it
 FONT = "Rubik,'Helvetica Neue',Helvetica,Arial,sans-serif"
 
@@ -136,8 +136,9 @@ def button(words, url, background, color, name):
             f'font-size:17px;line-height:20px;font-weight:700;color:{color};text-decoration:none;">{words}</a></td></tr></table>')
 
 
-def email(day, games, ids, folder, pictures=PICTURES):
-    """One day's email: its subject and its HTML. Its pictures are saved in the folder."""
+def email(day, games, ids, folder, pictures=PICTURES, first=False):
+    """One day's email: its subject and its HTML. Its pictures are saved in the folder.
+    The first one ever sent has no answer from yesterday, because nobody saw that game."""
     before = day - timedelta(1)
     game, last = games[day], games[before]
     answer, year = pangram(game), date.fromisoformat(game["date"])
@@ -159,7 +160,7 @@ def email(day, games, ids, folder, pictures=PICTURES):
             + text(f"Clue: it has {len(answer)} letters and starts with&nbsp;{answer[0]}.", style="margin:16px 0 14px;font-weight:700;")
             + text("Answer in tomorrow's email, or " + link("on its Bee Sheet", f"{SITE}/sheet.html?puzzleid={game['id']}") + ".")
             + "</td></tr></table>"
-            + text(f"Yesterday's answer: <b>{pangram(last)}</b>, from {long_date(date.fromisoformat(last['date']))}.", style="margin:16px 0 0;"))
+            + ("" if first else text(f"Yesterday's answer: <b>{pangram(last)}</b>, from {long_date(date.fromisoformat(last['date']))}.", style="margin:16px 0 0;")))
     picture = (f'<img src="{pictures}/{photo_name}" width="{photo_width}" alt="The bee picture for {day:%B} {day.day}" '
                f'style="display:block;margin:0 auto;width:{photo_width}px;max-width:100%;height:auto;border:0;border-radius:12px;">'
                + text("Photo Du Jour", 14, "soft", "margin:8px 0 0;"))
@@ -190,6 +191,12 @@ def email(day, games, ids, folder, pictures=PICTURES):
 """
 
 
+def puzzle_ids():
+    """The Bee Sheet ID for every date, future ones included."""
+    with open("xml/puzzles.xml", encoding="utf-8") as f:
+        return dict(re.findall(r'<puzzle date="([\d-]+)" id="([^"]+)"', f.read()))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the daily email. Writes files only, sends nothing.")
     parser.add_argument("start", type=date.fromisoformat, help="first day, YYYY-MM-DD")
@@ -201,8 +208,7 @@ def main():
         parser.error(f"the first email is for {START + timedelta(1)}")
     games = throwbacks(args.end or args.start)
 
-    with open("xml/puzzles.xml", encoding="utf-8") as f:
-        ids = dict(re.findall(r'<puzzle date="([\d-]+)" id="([^"]+)"', f.read()))
+    ids = puzzle_ids()
     os.makedirs(args.out, exist_ok=True)
     day = args.start
     while day <= (args.end or args.start):

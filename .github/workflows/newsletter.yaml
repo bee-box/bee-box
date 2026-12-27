@@ -1,0 +1,56 @@
+name: Newsletter 🐝
+
+# Keeps a week of daily emails waiting in Resend. See code/resend.py.
+# Off until the repository variable NEWSLETTER_FIRST_DAY holds the first date to send.
+on:
+  schedule:
+    # Twice a day, away from the start of the hour, because GitHub delays or skips busy times
+    - cron: '23 17 * * *'
+    - cron: '41 22 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'plan: look only. test: one email to "Newsletter test". copy: subscribers from Ghost. queue: schedule the coming week'
+        type: choice
+        options: [plan, test, copy, queue]
+        default: plan
+
+permissions:
+  contents: write
+
+concurrency: newsletter
+
+jobs:
+  newsletter:
+    if: github.event_name == 'workflow_dispatch' || vars.NEWSLETTER_FIRST_DAY != ''
+    runs-on: ubuntu-latest
+    env:
+      ACTION: ${{ inputs.action || 'queue' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - run: pip install -r requirements.txt
+
+      - name: Put the coming days' pictures on the website
+        if: env.ACTION == 'test' || env.ACTION == 'queue'
+        run: |
+          python code/resend.py pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add mail
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: Pictures for the coming newsletters"
+            git pull --rebase origin main && git push
+          fi
+
+      - name: Run
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NEWSLETTER_ADDRESS: ${{ secrets.NEWSLETTER_ADDRESS }}
+          NEWSLETTER_FIRST_DAY: ${{ vars.NEWSLETTER_FIRST_DAY }}
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+        run: python -u code/resend.py "$ACTION"
