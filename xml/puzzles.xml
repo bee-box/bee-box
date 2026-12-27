@@ -137581,8 +137581,58 @@
     <word length="8" first="N" firsttwo="NA" jumbled="NANNYNGI" points="8">NANNYING</word>
     <word length="4" first="Y" firsttwo="YA" jumbled="YAGN" points="1">YANG</word>
   </puzzle>
-  <puzzle date="2026-12-27" id="20261227-bbb70d">
-</puzzle>
+  <puzzle date="2026-12-27" id="20261227-bbb70d" count="50" letters="UADELTV" letter1="U" letter1count="5" letter2="A" letter2count="5" letter3="D" letter3count="13" letter4="E" letter4count="5" letter5="L" letter5count="8" letter6="T" letter6count="5" letter7="V" letter7count="9" pangrams="3" perfectpangrams="1" queenbee="267" bingo="BINGO">
+    <word length="7" first="A" firsttwo="AD" jumbled="UAAETDL" points="7">ADULATE</word>
+    <word length="8" first="A" firsttwo="AD" jumbled="DAELTUAD" points="8">ADULATED</word>
+    <word length="5" first="A" firsttwo="AD" jumbled="LADTU" points="5">ADULT</word>
+    <word length="6" first="A" firsttwo="AL" jumbled="ALEULD" points="6">ALLUDE</word>
+    <word length="7" first="A" firsttwo="AL" jumbled="DUEADLL" points="7">ALLUDED</word>
+    <word length="6" first="D" firsttwo="DE" jumbled="DELDUE" points="6">DELUDE</word>
+    <word length="7" first="D" firsttwo="DE" jumbled="LEDDEUD" points="7">DELUDED</word>
+    <word length="7" first="D" firsttwo="DE" jumbled="DLVEEUA" points="7">DEVALUE</word>
+    <word length="8" first="D" firsttwo="DE" jumbled="VDDLEEAU" points="8">DEVALUED</word>
+    <word length="4" first="D" firsttwo="DU" jumbled="DLUA" points="1">DUAL</word>
+    <word length="4" first="D" firsttwo="DU" jumbled="EDDU" points="1">DUDE</word>
+    <word length="4" first="D" firsttwo="DU" jumbled="LEUD" points="1">DUEL</word>
+    <word length="6" first="D" firsttwo="DU" jumbled="EDDULE" points="6">DUELED</word>
+    <word length="4" first="D" firsttwo="DU" jumbled="TDEU" points="1">DUET</word>
+    <word length="7" first="D" firsttwo="DU" jumbled="EDTEDUT" points="7">DUETTED</word>
+    <word length="4" first="D" firsttwo="DU" jumbled="DLLU" points="1">DULL</word>
+    <word length="6" first="D" firsttwo="DU" jumbled="LEDULD" points="6">DULLED</word>
+    <word length="5" first="D" firsttwo="DU" jumbled="ETDVU" points="5">DUVET</word>
+    <word length="5" first="E" firsttwo="EL" jumbled="ULEED" points="5">ELUDE</word>
+    <word length="6" first="E" firsttwo="EL" jumbled="EUDDLE" points="6">ELUDED</word>
+    <word length="5" first="E" firsttwo="ET" jumbled="EEUTD" points="5">ETUDE</word>
+    <word length="8" first="E" firsttwo="EV" jumbled="TALEAVEU" points="8">EVALUATE</word>
+    <word length="9" first="E" firsttwo="EV" jumbled="EUTLEDAVA" pangram="yes" points="16">EVALUATED</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="DUAL" points="1">LAUD</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="LDEDAU" points="6">LAUDED</word>
+    <word length="4" first="L" firsttwo="LU" jumbled="LUUA" points="1">LUAU</word>
+    <word length="4" first="L" firsttwo="LU" jumbled="LLLU" points="1">LULL</word>
+    <word length="6" first="L" firsttwo="LU" jumbled="DELLLU" points="6">LULLED</word>
+    <word length="4" first="L" firsttwo="LU" jumbled="LUUL" points="1">LULU</word>
+    <word length="4" first="L" firsttwo="LU" jumbled="EUTL" points="1">LUTE</word>
+    <word length="6" first="L" firsttwo="LU" jumbled="LEALTU" points="6">LUTEAL</word>
+    <word length="4" first="T" firsttwo="TA" jumbled="TATU" points="1">TAUT</word>
+    <word length="5" first="T" firsttwo="TU" jumbled="LUTEL" points="5">TULLE</word>
+    <word length="5" first="T" firsttwo="TU" jumbled="TETUE" points="5">TUTEE</word>
+    <word length="6" first="T" firsttwo="TU" jumbled="UDTTET" points="6">TUTTED</word>
+    <word length="4" first="T" firsttwo="TU" jumbled="UUTT" points="1">TUTU</word>
+    <word length="7" first="U" firsttwo="UL" jumbled="UEAUTLL" points="7">ULULATE</word>
+    <word length="8" first="U" firsttwo="UL" jumbled="TUEALLUD" points="8">ULULATED</word>
+    <word length="4" first="U" firsttwo="UV" jumbled="AVUE" points="1">UVEA</word>
+    <word length="5" first="U" firsttwo="UV" jumbled="UAUVL" points="5">UVULA</word>
+    <word length="6" first="U" firsttwo="UV" jumbled="EVALUU" points="6">UVULAE</word>
+    <word length="7" first="V" firsttwo="VA" jumbled="EAVATLU" points="7">VALUATE</word>
+    <word length="8" first="V" firsttwo="VA" jumbled="DELUTVAA" pangram="yes" points="15">VALUATED</word>
+    <word length="5" first="V" firsttwo="VA" jumbled="VALEU" points="5">VALUE</word>
+    <word length="6" first="V" firsttwo="VA" jumbled="VEAULD" points="6">VALUED</word>
+    <word length="5" first="V" firsttwo="VA" jumbled="UTALV" points="5">VAULT</word>
+    <word length="7" first="V" firsttwo="VA" jumbled="ELDTAVU" pangram="yes" perfectpangram="yes" points="14">VAULTED</word>
+    <word length="5" first="V" firsttwo="VU" jumbled="VUVLA" points="5">VULVA</word>
+    <word length="6" first="V" firsttwo="VU" jumbled="VLEUVA" points="6">VULVAE</word>
+    <word length="6" first="V" firsttwo="VU" jumbled="LULVVA" points="6">VULVAL</word>
+  </puzzle>
   <puzzle date="2026-12-28" id="20261228-09415d">
 </puzzle>
   <puzzle date="2026-12-29" id="20261229-79416a">
