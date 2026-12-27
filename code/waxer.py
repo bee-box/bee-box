@@ -10,6 +10,7 @@ Processes Spelling Bee puzzles:
 """
 
 import os
+import re
 from datetime import date, timedelta, datetime
 import xml.etree.ElementTree as ET
 from uuid import uuid4
@@ -21,6 +22,10 @@ import pytz  # Added for timezone support
 WORDS_XML = "xml/words.xml"
 PUZZLES_XML = "xml/puzzles.xml"
 LOG_FILE = "log/log.txt"
+
+# A random shuffle can spell a slur or a swear word, so jumbles holding any of these are shuffled again
+RUDE = re.compile("NIGG|NIGA|FAG|COON|KIKE|SPIC|CHINK|GOOK|DAGO|WOP|KKK|NAZI|NEGRO|PAKI|DYKE|HOMO|TRANN|TARD|RAPE|CUNT|TWAT|"
+                  "FUCK|SHIT|COCK|DICK|POON|CLIT|TIT|BOOB|CUM|ANAL|ANUS|PUSS|PISS|PENIS|VAGIN|WANK|JIZZ|SLUT|WHORE|BITCH")
 
 # Create necessary directories if they don't exist
 os.makedirs("xml", exist_ok=True)
@@ -138,21 +143,13 @@ def generate_jumble(word):
         return word  # Can't jumble a single character
     
     chars = list(word)
-    attempts = 0
-    
-    # Try up to 10 times to get a different arrangement
-    while attempts < 10:
+    jumbled = word
+    for _ in range(1000):
         random.shuffle(chars)
-        jumbled = ''.join(chars)
-        
-        # Return if successful jumble (different from original)
-        if jumbled != word:
-            return jumbled
-        attempts += 1
-    
-    # If shuffle didn't work after 10 attempts, reverse the word
-    # (but check that reversed isn't same as original, e.g. for palindromes)
-    return word[::-1] if word[::-1] != word else word
+        jumbled = "".join(chars)
+        if jumbled != word and not RUDE.search(jumbled):
+            break
+    return jumbled
 
 def add_word_attributes(word_el, letterset=None):
     """
@@ -174,7 +171,8 @@ def add_word_attributes(word_el, letterset=None):
     word_el.set("first", text[0])  # First letter
     word_el.set("firsttwo", text[:2])  # First two letters
     # Keep a jumble once it is made, so printed worksheets match the site and daily changes stay small
-    if sorted(word_el.get("jumbled", "")) != sorted(text):
+    jumbled = word_el.get("jumbled", "")
+    if sorted(jumbled) != sorted(text) or RUDE.search(jumbled):
         word_el.set("jumbled", generate_jumble(text))
     
     # Check if word is a pangram (contains all required letters)

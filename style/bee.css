@@ -50,7 +50,7 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 .top:not(.big) .masthead { font-size: clamp(30px, 3.4vw, 34px); }
 .top:not(.big) p { margin-top: 2px; font-size: 15px; }
 .top:not(.big) p:first-of-type { margin-top: 8px; font-size: 17px; }
-.top:not(.big) .tabs { margin-top: 14px; padding-top: 6px; justify-content: center; background: var(--ink); color: #fff; box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+.top:not(.big) .tabs { margin: 14px 0 -1px; padding-top: 6px; justify-content: center; background: var(--ink); color: #fff; box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
 .top:not(.big) .tabs a[aria-current] { color: var(--ink); }
 .top:not(.big) .tabs .play { margin-left: 8px; }
 
