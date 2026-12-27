@@ -48,15 +48,6 @@ def format_subscriber_html(puzzle):
 <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: white; border: 1px solid #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
     <tr>
         <td style="padding: 30px 20px; background-color: white;">
-            <!-- Header -->
-            <table cellpadding="0" cellspacing="0" border="0" width="100%">
-                <tr>
-                    <td style="text-align: center; padding-bottom: 20px;">
-                        <h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 1px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Subscribers Only</h1>
-                    </td>
-                </tr>
-            </table>
-
             <!-- Buttons -->
             <table cellpadding="0" cellspacing="7" border="0" width="100%" style="margin-bottom: 30px;">
                 <tr>

@@ -1,0 +1,37 @@
+name: Remove "Subscribers Only" from scheduled emails 🧹
+
+# Runs only when someone presses "Run workflow" on the Actions tab. Never sends or reschedules anything.
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Preview only (untick to save the change)'
+        type: boolean
+        default: true
+      limit:
+        description: 'Stop after this many emails (0 for all)'
+        type: string
+        default: '0'
+
+permissions:
+  contents: read
+
+concurrency: schedule-newsletters
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: pip install -r requirements.txt
+      - name: Change the scheduled emails in Ghost
+        env:
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          PREVIEW: ${{ inputs.preview }}
+          LIMIT: ${{ inputs.limit }}
+        run: python -u admin/remove_heading.py
