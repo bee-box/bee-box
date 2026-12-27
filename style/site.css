@@ -1,12 +1,9 @@
 /* Pages other than the tools, plus the signup form. bee.css loads first. */
 main { padding-block: 24px 56px; min-height: 60vh; }
 main > h1, .post h1 { margin-bottom: 12px; font-size: clamp(32px, 5vw, 48px); }
+@media screen { main > h1:has(+ .prose) { text-align: center; font-size: 34px; } }
 main a:not([class]) { color: inherit; }
 
-.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-.tools a { padding: 18px 20px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; text-decoration: none; }
-.tools a:hover { background: var(--pale); }
-.tools b { display: block; font-size: 22px; }
 
 .home > h2 { font-size: 28px; }
 .home .signup { margin: 14px 0 40px; }
@@ -19,16 +16,15 @@ main a:not([class]) { color: inherit; }
 .months ul { padding: 0 0 18px; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 20px; }
 .months a { display: block; padding: 8px 0; color: inherit; }
 
-.prose { max-width: 42em; font-size: 18px; line-height: 1.6; }
+.prose { max-width: 42em; margin-inline: auto; font-size: 18px; line-height: 1.6; }
 .prose > * + * { margin-top: 18px; }
 .prose h2, .prose h3 { margin-top: 34px; font-size: 24px; line-height: 1.25; }
 .prose ul { padding-left: 22px; }
 .prose hr { border: 0; border-top: 1px solid var(--line); }
 .prose .button { margin-right: 8px; }
 
-.post { max-width: 760px; }
+.post { max-width: 760px; margin-inline: auto; }
 .post > img { width: 100%; height: auto; display: block; margin: 20px 0; border-radius: 12px; }
-.post .tools { margin: 20px 0; }
 .old { overflow-wrap: anywhere; line-height: 1.5; }
 .old img { max-width: 100%; height: auto; }
 .old p, .old h2, .old h3 { margin: 14px 0; }
