@@ -142,6 +142,8 @@ addEventListener("popstate", () => {
 
 const clueFor = ([word, jumble]) => state.jumble ? jumble : word.slice(0, state.letters);
 const isOpen = word => state.all !== state.flipped.has(word);
+const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
+const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
 const count = n => `${n} ${n === 1 ? "word" : "words"}`;
 const points = share => Math.round(state.puzzle.queenbee * share);
 const rankList = () => RANKS.map(([name, share]) => `<span>${name} ${points(share)}</span>`).join(", ");
@@ -217,7 +219,7 @@ function controls() {
 }
 
 const wordButton = ([word, jumble]) =>
-  `<button type="button" class="word" data-word="${word}" data-clue="${clueFor([word, jumble])}"><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}</button>`;
+  `<button type="button" class="word" data-word="${word}" data-clue="${clueFor([word, jumble])}"><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
 
 function lengthGroups() {
   return `<div class="groups">${byLength().map(([n, words]) => `<section><div class="group-head"><h2>${n} letters</h2><span>${count(words.length)}</span></div>
@@ -245,6 +247,7 @@ function refreshWords() {
   document.querySelectorAll(".word").forEach(b => {
     const open = isOpen(b.dataset.word);
     b.firstElementChild.textContent = open ? b.dataset.word : b.dataset.clue;
+    b.lastElementChild.textContent = pangramLabel(b.dataset.word);
     b.classList.toggle("open", open);
     b.classList.toggle("long", b.firstElementChild.textContent.length > 8);
     b.classList.toggle("longest", b.firstElementChild.textContent.length > 10);
@@ -284,7 +287,7 @@ function printColumns() {
     span[filled.reduce((a, b) => b[1].length / span[b[0]] > a[1].length / span[a[0]] ? b : a)[0]]++;
   }
   rowHeight = Math.min(50, Math.floor(rowHeight));
-  const cell = ([word]) => `<div class="box${isOpen(word) ? " open" : ""}${isOpen(word) && word.length > 9 ? " long" : ""}"><span>${isOpen(word) ? word : clueFor([word])}</span>${state.lengths ? `<small>${word.length}</small>` : ""}</div>`;
+  const cell = ([word]) => `<div class="box${isOpen(word) ? " open" : ""}${isOpen(word) && word.length > 9 ? " long" : ""}"><span>${isOpen(word) ? word : clueFor([word])}</span>${state.lengths ? `<small>${word.length}</small>` : ""}${printedLabel(word)}</div>`;
   return `<div class="columns" style="--row:${rowHeight}px">${groups.map(([letter, words]) => {
     const n = span[letter] || 0;
     return `<div style="width:${((n ? unit * n : EMPTY) / WIDTH * 100).toFixed(3)}%"><div class="head${letter === state.puzzle.center ? " center" : ""}"><b>${letter}</b> ${words.length}</div>
@@ -304,7 +307,7 @@ function printBands(smallest, tallest) {
   height = Math.max(smallest, Math.min(tallest, Math.floor(height)));
   return groups.map(([key, words]) => `<div class="band"><h2>${heading(key, words.length)}</h2>
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
-      `<div class="box${isOpen(w[0]) ? " open" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}</div>`).join("")}</div></div>`).join("");
+      `<div class="box${isOpen(w[0]) ? " open" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
 function printGrid() {
   const starts = twoLetterStarts();
