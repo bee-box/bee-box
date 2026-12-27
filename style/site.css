@@ -19,9 +19,9 @@ main a:not([class]) { color: inherit; }
 .today h2 { font-size: 34px; line-height: 1.1; }
 .today p { min-height: 1.5em; font-size: 18px; }
 #today-date { margin-top: 6px; font-weight: 500; }
-#today-letters { min-height: 56px; margin: 18px 0 12px; padding: 0; display: flex; justify-content: center; gap: 6px; list-style: none; }
-#today-letters li { flex: 0 1 52px; height: 56px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 10px; font-size: 26px; font-weight: 700; }
-#today-letters .center { background: var(--yellow); }
+#today-letters { min-height: 52px; margin: 18px 0 12px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 4px; list-style: none; }
+#today-letters li { --edge: 2px; --line: var(--ink); --fill: #fff; flex: 0 1 60px; font-size: min(26px, 5.6vw); font-weight: 700; }
+#today-letters .center { --fill: var(--yellow); }
 .today .button { min-height: 56px; margin-top: 16px; padding: 0 clamp(16px, 6vw, 28px); font-size: min(19px, 5vw); }
 .home > h2 { font-size: 28px; }
 .home .signup { margin-block: 14px 40px; }
@@ -82,9 +82,16 @@ dialog [method=dialog] button { width: 44px; height: 44px; border: 2px solid var
 .bottom a { color: inherit; text-decoration: none; }
 .bottom a:hover { color: var(--yellow); }
 .bottom .name { color: var(--yellow); font-size: 17px; font-weight: 700; line-height: 1.2; }
-.bottom .social { margin-left: auto; display: flex; gap: 8px; }
-.bottom .social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #5a5953; border-radius: 50%; }
-.bottom .social a:hover { border-color: var(--yellow); }
+.bottom .social { margin-left: auto; display: flex; gap: 4px; }
+.bottom .social a { --edge: 1.5px; --line: #6b6a63; --fill: var(--ink); width: 46px; }
+.bottom .social a:hover, .bottom .social a:focus-visible { --line: var(--yellow); color: var(--yellow); }
+.bottom .social a:focus-visible { --edge: 3px; outline: none; }
+
+/* Hexagons like the ones in the hive: a filled one, with a smaller one inside so the edge shows */
+#today-letters li, .bottom .social a { position: relative; z-index: 0; aspect-ratio: 1 / .866; display: grid; place-items: center; background: var(--line); }
+#today-letters li::before, .bottom .social a::before { content: ""; position: absolute; z-index: -1; inset: var(--edge); background: var(--fill); }
+#today-letters li, #today-letters li::before, .bottom .social a, .bottom .social a::before { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+
 .bottom svg { width: 20px; height: 20px; fill: currentColor; }
 .bottom p { color: #b9b7ae; font-size: 13px; line-height: 1.3; }
 @media (max-width: 759px) {
@@ -92,8 +99,8 @@ dialog [method=dialog] button { width: 44px; height: 44px; border: 2px solid var
   .bottom .wrap > div { display: contents; }
   .bottom .name { grid-column: 1 / -1; font-size: min(17px, 3.75vw); }
   .bottom p { font-size: 11.5px; line-height: 1.25; }
-  .bottom .social { gap: 5px; }
-  .bottom .social a { width: 36px; height: 36px; }
+  .bottom .social { gap: 2px; }
+  .bottom .social a { width: 40px; }
 }
 
 @media print { .post, .prose { max-width: none; } body > main:not(#puzzle) { display: block; } }
