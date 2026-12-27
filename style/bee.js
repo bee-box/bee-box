@@ -131,7 +131,6 @@ function jumbleFor(word, jumble) {
   return `<b class="first">${word.slice(0, kept)}</b>${rest(kept)}`;
 }
 const clueFor = ([word, jumble]) => state.jumble ? jumbleFor(word, jumble) : word.slice(0, state.letters);
-const showLengths = () => state.lengths && !state.jumble && !state.all; // a jumble already shows every letter
 const isOpen = word => state.all !== state.flipped.has(word);
 const pangramLabel = word => !isOpen(word) || new Set(word).size < 7 ? "" : word.length === 7 ? "PERFECT PANGRAM" : "PANGRAM"; // only once revealed
 const printedLabel = word => pangramLabel(word) && `<em>${pangramLabel(word)}</em>`;
@@ -195,24 +194,25 @@ function render() {
 }
 
 function controls() { // each choice carries a sample of what the boxes will show
-  // Reveal All makes the hint mode off limits, and Jumbled makes Lengths. They still show what comes back.
-  const off = attrs => state.all && /"(show|jumble|lengths)"/.test(attrs) || state.jumble && attrs.includes('"lengths"');
+  // Reveal All makes the hint mode off limits. It still shows what comes back.
+  const off = attrs => state.all && /"(show|jumble)"/.test(attrs);
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}${off(attrs) ? " disabled" : ""}><span><i aria-hidden="true">${sample}</i><em>${label}</em></span></label>`;
   // One or the other: two buttons joined into a switch. Buttons with a checkbox go on and off by themselves.
   const either = (name, chosen, label, list) => `<div class="switch" role="radiogroup" ${label}>${list.map(([value, sample, text]) => choice("radio", `name="${name}" value="${value}"`, value === chosen, sample, text)).join("")}</div>`;
   return `<section class="build" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build Your Sheet</h2>
       <div class="hints" role="group" aria-labelledby="hintMode">
-        <div>${either("show", String(state.letters), 'aria-label="First letters"', [["1", "H", "First Letter"], ["2", "HO", "First Two"]])}${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}${choice("checkbox", 'id="lengths"', state.lengths, `${"HONEY".slice(0, state.letters)}<sup>5</sup>`, "Lengths")}</div>
+        <div>${either("show", String(state.letters), 'aria-label="First letters"', [["1", "H", "First Letter"], ["2", "HO", "First Two"]])}${choice("checkbox", 'id="jumble"', state.jumble, jumbleFor("HONEY", "YNEHO"), "Jumbled")}</div>
         <p id="hintMode">Pick Your Hint Mode</p></div>
       ${SORT_BUTTONS ? `<div class="sorts">${either("sort", state.sort, 'aria-labelledby="sortMode"', [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]])}
         <p id="sortMode">Pick Your Sort Mode</p></div>` : ""}
-      <div class="reveal">${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
+      <div class="alone">${choice("checkbox", 'id="lengths"', state.lengths, `${"HONEY".slice(0, state.letters)}<sup>5</sup>`, "Lengths")}</div>
+      <div class="alone">${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
     </section>`;
 }
 
 const wordButton = ([word, jumble]) =>
-  `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${showLengths() ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
+  `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
 
 function sheetView() { // one group below another, whichever way they're sorted
   const byLetters = state.sort === "letter";
@@ -275,7 +275,7 @@ function printBands(smallest, tallest) {
   height = Math.max(smallest, Math.min(tallest, Math.floor(height)));
   return groups.map(([key, words]) => `<div class="band${height < 32 ? " tight" : ""}"><h2>${heading(key, words.length)}</h2>
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
-      `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${showLengths() ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
+      `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${state.lengths ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
 function printGrid() { // taller rows when there are fewer letters, so the page looks full
   const starts = twoLetterStarts();
