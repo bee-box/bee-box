@@ -11,7 +11,7 @@ const state = {
   flipped: new Set(),     // words the reader tapped
   all: false,             // "Show words" is on
   lengths: false,         // Bee Sheet: show each word's length in its box
-  sort: "letter",         // Bee Sheet: group by "letter", or by "length" while lengths show
+  sort: "letter",         // Bee Sheet: group by "letter", or by "length"
   letters: 2,             // Bee Sheet: how many first letters each box shows, 2 or 1
   jumble: false           // Bee Sheet: show scrambled words instead of first letters
 };
@@ -87,11 +87,13 @@ function showMessage(text) {
   $("print").innerHTML = "";
 }
 
-/* ───── Choices: carried into print and between days, never remembered. Every visit starts with First Two and no lengths, unless the link asks for something else. ───── */
+const LENGTHS_BUTTON = false; // hidden for now: true brings back Word Lengths, on the page and in links
+
+/* ───── Choices: carried into print and between days, never remembered. Every visit starts with First Two, sorted by letter, unless the link asks for something else. ───── */
 
 function readOptions(params) {
   state.sort = params.get("sort") === "length" ? "length" : "letter";
-  state.lengths = params.get("lengths") === "1" || state.sort === "length"; // older links sort by length without asking for lengths
+  state.lengths = LENGTHS_BUTTON && params.get("lengths") === "1";
   state.letters = params.get("letters") === "1" ? 1 : 2;
   state.jumble = params.get("jumble") === "1";
 }
@@ -204,12 +206,16 @@ function controls() { // each choice carries a sample of what the boxes will sho
   const shown = state.all ? "words" : state.jumble ? "jumble" : String(state.letters);
   const choice = (type, attrs, on, sample, label) => `<label><input type="${type}" ${attrs}${on ? " checked" : ""}><span><i aria-hidden="true">${sample}</i>${label}</span></label>`;
   const show = [["1", "H", "First Letter"], ["2", "HO", "First Two"], ["jumble", "YNEHO", "Jumbled"], ["words", "HONEY", "Reveal All"]];
+  const sort = [["letter", "A B C", "Sort By Letter"], ["length", "4 5 6", "Sort By Lengths"]];
   return `<section class="build" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build Your Sheet</h2>
-      <div class="show" role="radiogroup" aria-labelledby="hintMode">${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
-      <p id="hintMode">Pick Your Hint Mode</p>
-      <b class="plus" aria-hidden="true">+</b>
-      <div class="lengths">${choice("checkbox", 'id="lengths"', state.lengths, "HO<sup>5</sup>", "Word Lengths")}${state.lengths ? choice("checkbox", 'id="sort"', state.sort === "length", "4 5 6", "Sort By Length") : ""}</div>
+      <div class="hints" role="radiogroup" aria-labelledby="hintMode">
+        <div>${show.map(([value, sample, label]) => choice("radio", `name="show" value="${value}"`, value === shown, sample, label)).join("")}</div>
+        <p id="hintMode">Pick Your Hint Mode</p></div>
+      <div class="sorts" role="radiogroup" aria-labelledby="sortMode">
+        <div>${sort.map(([value, sample, label]) => choice("radio", `name="sort" value="${value}"`, value === state.sort, sample, label)).join("")}</div>
+        <p id="sortMode">Pick Your Sort Mode</p></div>
+      ${LENGTHS_BUTTON ? choice("checkbox", 'id="lengths"', state.lengths, "HO<sup>5</sup>", "Word Lengths") : ""}
     </section>`;
 }
 
@@ -361,16 +367,12 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.id === "date") goToDate(e.target.value);
-  if (e.target.id === "lengths") {
-    state.lengths = e.target.checked;
-    if (!state.lengths) state.sort = "letter"; // sorting by length is only offered while lengths show
-    saveOptions(); render(); $("lengths").focus();
-  }
+  if (e.target.id === "lengths") { state.lengths = e.target.checked; saveOptions(); render(); $("lengths").focus(); }
   if (e.target.name === "show") {
     showWordsAs(e.target.value);
     render(); document.querySelector("[name=show]:checked").focus();
   }
-  if (e.target.id === "sort") { state.sort = e.target.checked ? "length" : "letter"; saveOptions(); render(); $("sort").focus(); }
+  if (e.target.name === "sort") { state.sort = e.target.value; saveOptions(); render(); document.querySelector("[name=sort]:checked").focus(); }
 });
 
 readOptions(new URLSearchParams(location.search));
