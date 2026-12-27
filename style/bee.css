@@ -235,7 +235,9 @@ h2 { font-size: 20px; }
 @media print {
   @page { size: auto; margin: .4in; }
   html { scrollbar-gutter: auto; }
-  body { display: block; min-height: 0; color: #111; font-size: 14px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { display: block; min-height: 0; color: #000; font-size: 14px; line-height: 1.35; }
+  *, ::before, ::after { background: none !important; } /* to save ink, nothing on paper is filled in, and the lettering is lighter */
+  body > main * { color: inherit !important; }
   body > :not(#print) { display: none; }
   body.no-puzzle > main { display: block; }
   #print { display: block; }
@@ -244,18 +246,20 @@ h2 { font-size: 20px; }
   .page header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-bottom: 14px; }
   .page header > div:nth-child(2) { flex: 1; }
   .page .hive { width: 118px; height: 128px; }
-  .page .hive polygon { fill: #fff; stroke: #111; stroke-width: 2; }
-  .page .hive .center { fill: #d4d4d4; stroke-width: 4; }
-  .page h1 { font-size: 38px; }
-  .day { margin: 4px 0; font-size: 17px; font-weight: 600; }
+  .page .hive polygon { fill: none; stroke: #000; stroke-width: 1.5; }
+  .page .hive .center { stroke-width: 5; }
+  .page .hive text { font-weight: 500; }
+  .page .hive .center + text { font-weight: 800; }
+  .page h1 { font-size: 38px; font-weight: 500; }
+  .page b, .page th, .page h2 { font-weight: 500; }
+  .day { margin: 4px 0; font-size: 17px; font-weight: 500; }
   .small-ranks { width: 100%; font-size: 12px; text-align: center; color: #555; overflow: visible; }
   .scan { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-align: center; }
   .qr { width: 78px; height: 78px; }
   .page h2 { font-size: 16px; }
   .end { margin: 8px 0 6px; text-align: center; font-size: 13px; }
   .page footer { display: flex; justify-content: space-between; font-size: 12px; }
-  .box { position: relative; border: 1.2px solid #111; border-radius: 3px; font-weight: 600; overflow: hidden; }
-  .box.open { background: #d4d4d4; }
+  .box { position: relative; border: .8px solid #000; border-radius: 3px; font-weight: 500; overflow: hidden; }
 
   .band .box:has(em) { padding-bottom: 8px; }
   .band em { left: 8px; bottom: 2px; font-size: 7px; text-align: left; }
@@ -272,8 +276,9 @@ h2 { font-size: 20px; }
   .jumbles .box { padding: 3px 6px; align-items: flex-start; font-size: 13px; line-height: 1; }
   .jumbles .box.long { font-size: 10px; letter-spacing: .02em; }
 
-  .page .grid th, .page .grid td { height: var(--row); padding: 2px 4px; border: 1.5px solid #111; font-size: 20px; background: none; }
-  .page .grid .center th { background: #d4d4d4; }
+  .page .grid th, .page .grid td { height: var(--row); padding: 2px 4px; border: .8px solid #000; font-size: 20px; }
+  .page .grid thead th, .page .grid tfoot th, .page .grid tfoot td { font-weight: 500; }
+  .page .grid .center th { border-width: 3px; font-weight: 800; }
   .page .grid + h2 { margin: 16px 0 4px; font-size: 18px; }
   .page .starts { margin: 0; gap: 0 26px; font-size: 20px; line-height: calc(var(--row) * .7); }
   .page .starts span { padding: 0; background: none; }
