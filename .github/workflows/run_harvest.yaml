@@ -5,37 +5,68 @@ permissions:
 
 on:
   schedule:
-    # Two cron schedules ensure 2:02 AM Central Time year-round
-    # GitHub Actions only supports UTC, so we need both to handle DST transitions
-    - cron: '2 8 * * *'  # Runs daily at 2:02 AM CST (Nov-Mar, UTC-6)
-    - cron: '2 7 * * *'  # Runs daily at 2:02 AM CDT (Mar-Nov, UTC-5)
-    # During DST transition days, this will run twice (2:02 AM and 3:02 AM)
-    # but the script handles duplicate runs gracefully with "no changes to commit"
+    # GitHub often starts scheduled runs many hours late, so one run a day can't be relied on.
+    # This asks every hour. A run that starts between midnight and 3:02 AM New York time waits
+    # for the new puzzle (3 AM there, 2 AM in Chicago). Any other run fills in today's puzzle
+    # if it is still missing, and otherwise stops without changing anything.
+    - cron: '23 * * * *'
   workflow_dispatch:
+
+# One scheduled run at a time. A run started by hand never queues behind one that is waiting.
+concurrency:
+  group: harvest-${{ github.event_name }}
 
 jobs:
   harvest_and_wax:
     runs-on: ubuntu-latest
     
     steps:
+      - name: ⏰ Wait for the new puzzle
+        if: github.event_name == 'schedule'
+        env:
+          TZ: America/New_York
+        run: |
+          wait=$(( $(date -d '03:02' +%s) - $(date +%s) ))
+          if [ "$wait" -gt 0 ]; then
+            echo "Waiting $((wait / 60)) minutes"
+            sleep "$wait"
+          fi
+
       - name: 📥 Checkout repository
         uses: actions/checkout@v3
         with:
           persist-credentials: true
           fetch-depth: 0
+          ref: main  # What is there now, not when the wait began
+
+      - name: 🔎 See if today's puzzle is still missing
+        id: check
+        env:
+          TZ: America/New_York
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -f "data/$(date +%F).json" ]; then
+            echo "Today's puzzle is already here"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: 🐍 Set up Python
+        if: steps.check.outputs.needed == 'true'
         uses: actions/setup-python@v4
         with:
           python-version: '3.x'
 
       - name: 📦 Install dependencies
+        if: steps.check.outputs.needed == 'true'
         run: pip install -r requirements.txt
 
       - name: 📁 Create log folder
+        if: steps.check.outputs.needed == 'true'
         run: mkdir -p log
 
       - name: 🕒 Log workflow start
+        if: steps.check.outputs.needed == 'true'
         run: |
           RUN_ID=$(date -u +"%Y%m%d%H%M%S")
           RUN_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
@@ -50,22 +81,27 @@ jobs:
           echo "$RUN_TIME,START,\"Workflow started\"" >> log/log.txt
 
       - name: 🐝 Run harvest.py
+        if: steps.check.outputs.needed == 'true'
         id: harvest
         run: python code/harvest.py
         continue-on-error: false
 
       - name: 🕯️ Run waxer.py
+        if: steps.check.outputs.needed == 'true'
         id: waxer
         run: python code/waxer.py
         continue-on-error: false
 
       - name: 📄 Write one small file per puzzle
+        if: steps.check.outputs.needed == 'true'
         run: python code/split.py
 
       - name: 📰 Add the new puzzle to the website
+        if: steps.check.outputs.needed == 'true'
         run: python code/post.py
 
       - name: 🚀 Commit and push updated files
+        if: steps.check.outputs.needed == 'true'
         run: |
           RUN_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
           
