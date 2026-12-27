@@ -276,11 +276,10 @@ function printBands(smallest, tallest) {
     <div style="grid-template-columns:repeat(${across},minmax(0,1fr));grid-auto-rows:${height}px">${words.map(w =>
       `<div class="box${isOpen(w[0]) ? " open" : ""}${w[0].length > 10 ? " long" : ""}"><span>${isOpen(w[0]) ? w[0] : clueFor(w)}</span>${showLengths() ? `<small>${w[0].length}</small>` : ""}${printedLabel(w[0])}</div>`).join("")}</div></div>`).join("");
 }
-function printGrid() {
+function printGrid() { // taller rows when there are fewer letters, so the page looks full
   const starts = twoLetterStarts();
-  const lines = Math.max(0, Math.floor((PAGE - 38 * (starts.length + 2) - 26 * starts.length - 90) / 30));
-  return `${gridTable()}<h2>Two Letter List</h2>${starts.map(list => `<p class="starts">${list.map(([two, n]) => `<span>${two}-${n}</span>`).join("")}</p>`).join("")}
-    ${lines > 1 ? `<h2>My Words</h2><div class="lines">${"<i></i>".repeat(lines * 4)}</div>` : ""}`;
+  const row = Math.min(54, Math.floor((PAGE - 80) / (starts.length + 2 + starts.length * .7)));
+  return `<div style="--row:${row}px">${gridTable()}<h2>Two Letter List</h2>${starts.map(list => `<p class="starts">${list.map(([two, n]) => `<span>${two}-${n}</span>`).join("")}</p>`).join("")}</div>`;
 }
 function renderPrint() {
   const { tool } = state;
