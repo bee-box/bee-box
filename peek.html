@@ -2,13 +2,13 @@
 layout: default
 title: Bee Peek is now part of Bee Sheet
 share: share/sheet.png
-description: Bee Sheet can now sort the words by length, just like Bee Peek did.
+description: Bee Sheet can now show how long each word is, just like Bee Peek did.
 ---
 <main class="wrap">
   <h1>Bee Peek is now part of Bee Sheet</h1>
   <div class="message">
-    <p>Everything Bee Peek did, Bee Sheet now does too. Choose <b>Sort By Lengths</b> to see the words the way Bee Peek showed them. Your choice prints that way too.</p>
-    <a class="button dark" id="open" href="sheet.html?sort=length">Open Bee Sheet, sorted by length</a>
+    <p>Bee Sheet now shows word lengths too. Check <b>Lengths</b> to see how many letters each word has. Your choice prints that way too.</p>
+    <a class="button dark" id="open" href="sheet.html?lengths=1">Open Bee Sheet, with lengths</a>
   </div>
 </main>
 
@@ -16,6 +16,6 @@ description: Bee Sheet can now sort the words by length, just like Bee Peek did.
   // Newsletters link here with a puzzle, so open the same one in Bee Sheet
   const from = new URLSearchParams(location.search), to = new URLSearchParams();
   for (const key of ["puzzleid", "date"]) if (from.has(key)) to.set(key, from.get(key));
-  to.set("sort", "length");
+  to.set("lengths", "1");
   document.getElementById("open").href = "sheet.html?" + to;
 </script>
