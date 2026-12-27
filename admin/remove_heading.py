@@ -20,7 +20,7 @@ from remove_peek import FORMATS, POSTS_URL, body_of, scheduled_posts, snapshot
 PHRASE = 'subscribers only'
 # The heading's own small table, and the comment above it
 HEADING = re.compile(r'<!-- Header -->\s*<table(?:(?!</?table).)*>Subscribers Only</h1>(?:(?!</?table).)*</table>\s*', re.S)
-LEAVE_ALONE = timedelta(hours=2)  # too close to sending to touch
+LEAVE_ALONE = timedelta(hours=6)  # too close to sending to touch
 
 
 def main():
