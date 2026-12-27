@@ -1,5 +1,5 @@
 /* Pages other than the tools, plus the signup form. bee.css loads first. */
-main { padding-block: 24px 56px; min-height: 60vh; }
+main { padding-block: 24px 56px; }
 main > h1, .post h1 { margin-bottom: 12px; font-size: clamp(32px, 5vw, 48px); }
 @media screen { main > h1:has(+ .prose) { text-align: center; font-size: 34px; } }
 main a:not([class]) { color: inherit; }
