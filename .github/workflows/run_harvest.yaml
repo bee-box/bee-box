@@ -79,7 +79,8 @@ jobs:
           else
             git commit -m "chore: Bee update + log for $(date +'%Y-%m-%d')"
             
-            if git push; then
+            # Another change can land while this runs, so put this commit on top of it first
+            if git pull --rebase origin main && git push; then
               echo "$RUN_TIME,SUCCESS,\"Changes pushed successfully\"" >> log/log.txt
             else
               echo "$RUN_TIME,FAILURE,\"Failed to push changes\"" >> log/log.txt
