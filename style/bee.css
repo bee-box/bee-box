@@ -33,11 +33,13 @@ button, a, label { touch-action: manipulation; }
 @media screen and (max-width: 759px) { .big svg { display: none; } }
 .day-row { padding-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
-#when { min-height: 1.4em; font-weight: 500; }
-.dates { width: 300px; display: flex; gap: 8px; }
-.dates label { flex: 1; }
-.dates input { width: 100%; height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; -webkit-appearance: none; appearance: none; }
-.dates ::-webkit-date-and-time-value { text-align: left; }
+.dates { width: 430px; max-width: 100%; display: flex; gap: 8px; }
+/* The real date input sits unseen on top of the written-out date, so a tap opens its calendar */
+.dates label { flex: 1; position: relative; height: 44px; display: grid; place-items: center; container-type: inline-size; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+.dates label:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+#when { font-size: min(17px, 5.8cqi); font-weight: 600; white-space: nowrap; }
+.dates input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dates ::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
 .dates button { flex: none; padding: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
 .dates button:disabled { opacity: .35; cursor: default; }
 .tabs { margin-top: 18px; display: flex; gap: 4px; }
@@ -60,7 +62,8 @@ h1 { font-size: clamp(30px, 4vw, 38px); line-height: 1.05; }
 
 #puzzle { padding-block: 20px 44px; display: flex; flex-direction: column; gap: 18px; min-height: 60vh; }
 .summary { position: relative; display: grid; grid-template-columns: 1fr auto auto 1fr; align-items: center; gap: 12px 0; }
-.actions { grid-area: 1 / 1 / 2 / -1; display: flex; justify-content: center; gap: 8px; }
+/* Print and Share sit at the top right, level with the page title */
+.actions { position: absolute; right: 0; top: -116px; display: flex; gap: 8px; }
 .actions .button { white-space: nowrap; min-width: 84px; justify-content: center; }
 .hive { grid-column: 2; width: 108px; }
 .hive polygon { fill: #e9e8e2; }
@@ -119,6 +122,7 @@ h2 { font-size: 20px; }
 .starts span { padding: 7px 12px; border-radius: 8px; background: var(--pale); }
 
 .message { padding: 24px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font-size: 20px; max-width: 34em; }
+.message[hidden] { display: none; }
 .message .button { font-size: 16px; }
 .loading { color: var(--soft); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -131,7 +135,6 @@ h2 { font-size: 20px; }
   .figures { align-self: end; justify-content: space-between; grid-template-columns: repeat(4, auto); gap: 4px 34px; margin-left: 34px; }
   .figures b { font-size: 30px; }
   .small-ranks { grid-column: 3; align-self: start; margin-left: 34px; }
-  .actions { grid-area: 3 / 1 / 4 / -1; margin-top: 6px; }
   .letters { grid-template-columns: repeat(2, 1fr); }
   .grid-view { grid-template-columns: 3fr 2fr; }
 }
@@ -139,10 +142,6 @@ h2 { font-size: 20px; }
   .hive { grid-row: 1; }
   .figures { align-self: center; }
   .small-ranks { grid-column: 1 / -1; margin: 0; text-align: center; }
-}
-/* Print and share sit at the top right, level with the date */
-@media (min-width: 1000px) {
-  .actions { grid-area: auto; position: absolute; right: 0; top: -64px; margin: 0; }
 }
 
 /* Phones: a short header and tidy rows, so the words come up sooner */
@@ -157,14 +156,15 @@ h2 { font-size: 20px; }
   .tabs .play, .top:not(.big) .tabs .play { grid-column: span 2; margin-left: 0; }
   .top:not(.big) .tabs .play { background: var(--yellow); color: var(--ink); }
   .day-row { padding-top: 14px; gap: 10px; }
-  .day-row > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; }
-  .day-row h1 { font-size: 27px; }
-  #when { font-size: 14px; }
-  .dates { width: 100%; }
+  body[data-tool] .day-row h1 { align-self: flex-start; }
+  .day-row h1 { font-size: 27px; line-height: 36px; }
+  .dates { width: 100%; gap: 6px; }
+  .dates button { width: 38px; }
   #puzzle { padding-top: 12px; gap: 14px; }
-  .actions .button { flex: 1; }
   .small-ranks { contain: inline-size; padding-right: 32px; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, #000 36px); -webkit-mask-image: linear-gradient(to left, transparent, #000 36px); }
   .bar { padding: 10px; }
+  .actions { top: -102px; gap: 6px; }
+  .actions .button { min-width: 0; min-height: 36px; padding: 0 10px; font-size: 13px; }
   .show { flex: 1; display: grid; justify-content: stretch; gap: 6px; }
   .legend { display: none; }
   .either label, .lengths label { flex: 1; }
@@ -179,7 +179,7 @@ h2 { font-size: 20px; }
   .word.longest { font-size: 10.5px; }
   .word.giant { font-size: 9.5px; }
 }
-@media screen and (max-width: 339px) { .figures { margin-left: 14px; } .tabs a { padding: 0 1px; font-size: 12px; } .show label span { font-size: 13px; } }
+@media screen and (max-width: 339px) { .day-row h1 { font-size: 20px; } .actions { gap: 4px; } .actions .button { padding: 0 6px; font-size: 11.5px; } .dates button { width: 32px; } .hive { width: 92px; } .figures { margin-left: 10px; column-gap: 12px; } .tabs a { padding: 0 1px; font-size: 12px; } .show label span { font-size: 13px; } }
 
 /* ───── Worksheets ───── */
 
