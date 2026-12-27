@@ -47,5 +47,6 @@
 <script src="{{ '/style/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% if page.tool %}<script src="{{ '/style/bee.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% elsif tab == 'newsletter' %}<script src="{{ '/style/newsletter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% elsif page.tab == 'home' %}<script src="{{ '/style/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}</body>
 </html>

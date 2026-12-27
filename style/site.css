@@ -15,6 +15,14 @@ main a:not([class]) { color: inherit; }
 .others svg { flex: none; width: 44px; height: 44px; padding: 9px; border-radius: 10px; background: var(--yellow); fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .others b { display: block; font-size: 19px; line-height: 1.25; margin-bottom: 4px; }
 
+.today { margin: 8px 0 40px; text-align: center; }
+.today h2 { font-size: 34px; line-height: 1.1; }
+.today p { min-height: 1.5em; font-size: 18px; }
+#today-date { margin-top: 6px; font-weight: 500; }
+#today-letters { min-height: 56px; margin: 18px 0 12px; padding: 0; display: flex; justify-content: center; gap: 6px; list-style: none; }
+#today-letters li { flex: 0 1 52px; height: 56px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 10px; font-size: 26px; font-weight: 700; }
+#today-letters .center { background: var(--yellow); }
+.today .button { min-height: 56px; margin-top: 16px; padding: 0 clamp(16px, 6vw, 28px); font-size: min(19px, 5vw); }
 .home > h2 { font-size: 28px; }
 .home .signup { margin-block: 14px 40px; }
 .cards { margin: 18px 0 26px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 20px; }
