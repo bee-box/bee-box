@@ -87,17 +87,13 @@ function showMessage(text) {
   $("print").innerHTML = "";
 }
 
-/* ───── Choices that are remembered and carried into print ───── */
+/* ───── Choices: carried into print and between days, never remembered. Every visit starts with First Two and no lengths, unless the link asks for something else. ───── */
 
 function readOptions(params) {
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem("bee-options")) || {}; } catch {}
-  const pick = (key, name, on, off) => params.has(name) ? (params.get(name) === on ? on : off) : (saved[key] ?? off);
-  state.lengths = pick("lengths", "lengths", "1", "0") === "1";
-  state.sort = pick("sort", "sort", "length", "letter");
-  if (state.sort === "length") state.lengths = true; // older links sort by length without asking for lengths
-  state.letters = Number(pick("letters", "letters", "1", "2"));
-  state.jumble = params.get("jumble") === "1"; // not remembered, so the next visit starts with first letters
+  state.sort = params.get("sort") === "length" ? "length" : "letter";
+  state.lengths = params.get("lengths") === "1" || state.sort === "length"; // older links sort by length without asking for lengths
+  state.letters = params.get("letters") === "1" ? 1 : 2;
+  state.jumble = params.get("jumble") === "1";
 }
 function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
   state.all = value === "words";
@@ -106,10 +102,8 @@ function showWordsAs(value) { // "2" or "1" first letters, "jumble" or "words"
   state.flipped.clear();
   saveOptions();
 }
-function saveOptions() {
-  const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters) };
-  try { localStorage.setItem("bee-options", JSON.stringify(options)); } catch {}
-  options.jumble = state.jumble ? "1" : "0";
+function saveOptions() { // keeps a link that carries choices in step with the page
+  const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters), jumble: state.jumble ? "1" : "0" };
   const url = new URL(location);
   if (Object.keys(options).some(name => url.searchParams.has(name))) {
     Object.entries(options).forEach(([name, value]) => url.searchParams.set(name, value));
@@ -134,7 +128,7 @@ function goToTool(tool) {
 }
 addEventListener("popstate", () => {
   state.tool = location.pathname.match(/(sheet|grid)(\.html)?$/)?.[1] || state.tool;
-  readOptions(new URLSearchParams(location.search));
+  saveOptions(); // choices stay as they are when going back a day
   load();
 });
 
