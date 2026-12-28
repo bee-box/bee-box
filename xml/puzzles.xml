@@ -137633,8 +137633,36 @@
     <word length="6" first="V" firsttwo="VU" jumbled="VLEUVA" points="6">VULVAE</word>
     <word length="6" first="V" firsttwo="VU" jumbled="LULVVA" points="6">VULVAL</word>
   </puzzle>
-  <puzzle date="2026-12-28" id="20261228-09415d">
-</puzzle>
+  <puzzle date="2026-12-28" id="20261228-09415d" count="28" letters="OFHLMTU" letter1="O" letter1count="0" letter2="F" letter2count="4" letter3="H" letter3count="4" letter4="L" letter4count="6" letter5="M" letter5count="7" letter6="T" letter6count="7" letter7="U" letter7count="0" pangrams="1" perfectpangrams="0" queenbee="68" bingo="">
+    <word length="5" first="F" firsttwo="FL" jumbled="TLFUO" points="5">FLOUT</word>
+    <word length="4" first="F" firsttwo="FO" jumbled="LOOF" points="1">FOOL</word>
+    <word length="4" first="F" firsttwo="FO" jumbled="FTOO" points="1">FOOT</word>
+    <word length="4" first="F" firsttwo="FO" jumbled="FOLU" points="1">FOUL</word>
+    <word length="4" first="H" firsttwo="HO" jumbled="THLO" points="1">HOLT</word>
+    <word length="4" first="H" firsttwo="HO" jumbled="HFOO" points="1">HOOF</word>
+    <word length="4" first="H" firsttwo="HO" jumbled="THOO" points="1">HOOT</word>
+    <word length="7" first="H" firsttwo="HO" jumbled="TOOFTHO" points="7">HOTFOOT</word>
+    <word length="4" first="L" firsttwo="LO" jumbled="LTFO" points="1">LOFT</word>
+    <word length="4" first="L" firsttwo="LO" jumbled="LLLO" points="1">LOLL</word>
+    <word length="4" first="L" firsttwo="LO" jumbled="OLMO" points="1">LOOM</word>
+    <word length="4" first="L" firsttwo="LO" jumbled="OTOL" points="1">LOOT</word>
+    <word length="5" first="L" firsttwo="LO" jumbled="LOOTT" points="5">LOTTO</word>
+    <word length="4" first="L" firsttwo="LO" jumbled="TULO" points="1">LOUT</word>
+    <word length="4" first="M" firsttwo="MO" jumbled="LOLM" points="1">MOLL</word>
+    <word length="4" first="M" firsttwo="MO" jumbled="TOLM" points="1">MOLT</word>
+    <word length="4" first="M" firsttwo="MO" jumbled="TOOM" points="1">MOOT</word>
+    <word length="4" first="M" firsttwo="MO" jumbled="HTOM" points="1">MOTH</word>
+    <word length="5" first="M" firsttwo="MO" jumbled="OMOTT" points="5">MOTTO</word>
+    <word length="5" first="M" firsttwo="MO" jumbled="UHTOM" points="5">MOUTH</word>
+    <word length="8" first="M" firsttwo="MO" jumbled="UOFUHMTL" pangram="yes" points="15">MOUTHFUL</word>
+    <word length="4" first="T" firsttwo="TH" jumbled="UOTH" points="1">THOU</word>
+    <word length="4" first="T" firsttwo="TO" jumbled="OUFT" points="1">TOFU</word>
+    <word length="4" first="T" firsttwo="TO" jumbled="LOTL" points="1">TOLL</word>
+    <word length="4" first="T" firsttwo="TO" jumbled="LOOT" points="1">TOOL</word>
+    <word length="4" first="T" firsttwo="TO" jumbled="TTOO" points="1">TOOT</word>
+    <word length="5" first="T" firsttwo="TO" jumbled="TTOOH" points="5">TOOTH</word>
+    <word length="4" first="T" firsttwo="TO" jumbled="TTUO" points="1">TOUT</word>
+  </puzzle>
   <puzzle date="2026-12-29" id="20261229-79416a">
 </puzzle>
   <puzzle date="2026-12-30" id="20261230-50dc63">
