@@ -6,9 +6,10 @@ permissions:
 on:
   schedule:
     # GitHub often starts scheduled runs many hours late, so one run a day can't be relied on.
-    # This asks every hour. A run that starts between midnight and 3:02 AM New York time waits
-    # for the new puzzle (3 AM there, 2 AM in Chicago). Any other run fills in today's puzzle
-    # if it is still missing, and otherwise stops without changing anything.
+    # This asks every hour, and GitHub starts about one run every four hours. A run that starts
+    # within 5 hours 40 minutes of the new puzzle (3 AM in New York, 2 AM in Chicago) waits for it;
+    # GitHub stops any job at 6 hours. Any other run fills in today's puzzle if it is still
+    # missing, and otherwise stops without changing anything.
     - cron: '23 * * * *'
   workflow_dispatch:
 
@@ -26,8 +27,13 @@ jobs:
         env:
           TZ: America/New_York
         run: |
-          wait=$(( $(date -d '03:02' +%s) - $(date +%s) ))
-          if [ "$wait" -gt 0 ]; then
+          now=$(date +%s)
+          next=$(date -d '03:02' +%s)
+          if [ "$next" -le "$now" ]; then
+            next=$(date -d 'tomorrow 03:02' +%s)
+          fi
+          wait=$((next - now))
+          if [ "$wait" -le $((340 * 60)) ]; then
             echo "Waiting $((wait / 60)) minutes"
             sleep "$wait"
           fi
