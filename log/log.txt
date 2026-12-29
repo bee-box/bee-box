@@ -16407,3 +16407,22 @@ TIMESTAMP,STATUS,MESSAGE
 [2026-12-28 02:42:10] ⚠️ Puzzle for 2026-12-25 already populated. Skipping.
 [2026-12-28 02:42:10] ⚠️ Puzzle for 2026-12-24 already populated. Skipping.
 [2026-12-28 02:42:14] ✅ Wax complete.
+2026-12-29 08:02:55 UTC,START,"Workflow started"
+2026-12-29 02:02:55 AM CST,START,"Harvest process started"
+2026-12-29 02:02:55 AM CST,INFO,"No existing backup found - creating new backup (2606882 bytes)"
+2026-12-29 02:02:55 AM CST,INFO,"Successfully backed up words.xml to xml/backups/words.xml.bak"
+2026-12-29 02:02:55 AM CST,INFO,"Fetching puzzle from NYT (attempt 1/3)"
+2026-12-29 02:02:55 AM CST,INFO,"Successfully fetched puzzle for 2026-12-29 with 64 words"
+2026-12-29 02:02:55 AM CST,INFO,"Earlier days on the page: 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-28"
+2026-12-29 02:02:55 AM CST,INFO,"Successfully loaded existing words.xml with 3156 puzzles"
+2026-12-29 02:02:55 AM CST,INFO,"Successfully wrote 2608084 bytes to words.xml"
+2026-12-29 02:02:55 AM CST,INFO,"Current file (2608084 bytes) is larger than backup (2606882 bytes) - updating backup"
+2026-12-29 02:02:55 AM CST,INFO,"Successfully backed up words.xml to xml/backups/words.xml.bak"
+2026-12-29 02:02:55 AM CST,SUCCESS,"Harvest process completed successfully"
+[2026-12-29 02:02:55] 🕯 Starting waxer process...
+[2026-12-29 02:02:56] 🔄 Filled placeholder puzzle for 2026-12-29.
+[2026-12-29 02:02:56] ⚠️ Puzzle for 2026-12-28 already populated. Skipping.
+[2026-12-29 02:02:56] ⚠️ Puzzle for 2026-12-27 already populated. Skipping.
+[2026-12-29 02:02:56] ⚠️ Puzzle for 2026-12-26 already populated. Skipping.
+[2026-12-29 02:02:56] ⚠️ Puzzle for 2026-12-25 already populated. Skipping.
+[2026-12-29 02:02:59] ✅ Wax complete.

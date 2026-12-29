@@ -137663,8 +137663,72 @@
     <word length="5" first="T" firsttwo="TO" jumbled="TTOOH" points="5">TOOTH</word>
     <word length="4" first="T" firsttwo="TO" jumbled="TTUO" points="1">TOUT</word>
   </puzzle>
-  <puzzle date="2026-12-29" id="20261229-79416a">
-</puzzle>
+  <puzzle date="2026-12-29" id="20261229-79416a" count="64" letters="DBEGIOT" letter1="D" letter1count="23" letter2="B" letter2count="16" letter3="E" letter3count="7" letter4="G" letter4count="6" letter5="I" letter5count="2" letter6="O" letter6count="0" letter7="T" letter7count="10" pangrams="1" perfectpangrams="1" queenbee="294" bingo="">
+    <word length="6" first="B" firsttwo="BE" jumbled="EDDBDE" points="6">BEDDED</word>
+    <word length="6" first="B" firsttwo="BE" jumbled="EGDBGE" points="6">BEGGED</word>
+    <word length="6" first="B" firsttwo="BE" jumbled="DTEEBI" points="6">BETIDE</word>
+    <word length="7" first="B" firsttwo="BE" jumbled="BDEDITE" points="7">BETIDED</word>
+    <word length="4" first="B" firsttwo="BI" jumbled="BEDI" points="1">BIDE</word>
+    <word length="5" first="B" firsttwo="BI" jumbled="IBEDD" points="5">BIDED</word>
+    <word length="5" first="B" firsttwo="BI" jumbled="EBTDI" points="5">BIDET</word>
+    <word length="7" first="B" firsttwo="BI" jumbled="GETIDBO" pangram="yes" perfectpangram="yes" points="14">BIGOTED</word>
+    <word length="6" first="B" firsttwo="BO" jumbled="BDEOBB" points="6">BOBBED</word>
+    <word length="4" first="B" firsttwo="BO" jumbled="BOED" points="1">BODE</word>
+    <word length="5" first="B" firsttwo="BO" jumbled="EDBOD" points="5">BODED</word>
+    <word length="6" first="B" firsttwo="BO" jumbled="DODIBE" points="6">BODIED</word>
+    <word length="6" first="B" firsttwo="BO" jumbled="DGOBEG" points="6">BOGGED</word>
+    <word length="5" first="B" firsttwo="BO" jumbled="BODEO" points="5">BOOED</word>
+    <word length="7" first="B" firsttwo="BO" jumbled="EOOIBDG" points="7">BOOGIED</word>
+    <word length="6" first="B" firsttwo="BO" jumbled="DOEOBT" points="6">BOOTED</word>
+    <word length="5" first="D" firsttwo="DE" jumbled="TEDIB" points="5">DEBIT</word>
+    <word length="7" first="D" firsttwo="DE" jumbled="EDDEBIT" points="7">DEBITED</word>
+    <word length="4" first="D" firsttwo="DE" jumbled="TDEB" points="1">DEBT</word>
+    <word length="4" first="D" firsttwo="DE" jumbled="EDDE" points="1">DEED</word>
+    <word length="6" first="D" firsttwo="DE" jumbled="DDEDEE" points="6">DEEDED</word>
+    <word length="4" first="D" firsttwo="DI" jumbled="DDIE" points="1">DIED</word>
+    <word length="4" first="D" firsttwo="DI" jumbled="IDTE" points="1">DIET</word>
+    <word length="6" first="D" firsttwo="DI" jumbled="TDDEEI" points="6">DIETED</word>
+    <word length="5" first="D" firsttwo="DI" jumbled="TIIGD" points="5">DIGIT</word>
+    <word length="5" first="D" firsttwo="DI" jumbled="IDDEO" points="5">DIODE</word>
+    <word length="5" first="D" firsttwo="DI" jumbled="TDOIT" points="5">DITTO</word>
+    <word length="5" first="D" firsttwo="DO" jumbled="EGODD" points="5">DODGE</word>
+    <word length="6" first="D" firsttwo="DO" jumbled="GODDED" points="6">DODGED</word>
+    <word length="4" first="D" firsttwo="DO" jumbled="DOOD" points="1">DODO</word>
+    <word length="4" first="D" firsttwo="DO" jumbled="EGDO" points="1">DOGE</word>
+    <word length="6" first="D" firsttwo="DO" jumbled="ODGEDG" points="6">DOGGED</word>
+    <word length="6" first="D" firsttwo="DO" jumbled="GOIGED" points="6">DOGGIE</word>
+    <word length="5" first="D" firsttwo="DO" jumbled="DOOGG" points="5">DOGGO</word>
+    <word length="5" first="D" firsttwo="DO" jumbled="EDIGO" points="5">DOGIE</word>
+    <word length="6" first="D" firsttwo="DO" jumbled="DBEIOO" points="6">DOOBIE</word>
+    <word length="4" first="D" firsttwo="DO" jumbled="DETO" points="1">DOTE</word>
+    <word length="5" first="D" firsttwo="DO" jumbled="OETDD" points="5">DOTED</word>
+    <word length="6" first="D" firsttwo="DO" jumbled="TDDEOT" points="6">DOTTED</word>
+    <word length="5" first="E" firsttwo="EB" jumbled="EBBDE" points="5">EBBED</word>
+    <word length="6" first="E" firsttwo="ED" jumbled="EDEIDD" points="6">EDDIED</word>
+    <word length="4" first="E" firsttwo="ED" jumbled="DEEG" points="1">EDGE</word>
+    <word length="5" first="E" firsttwo="ED" jumbled="DDEGE" points="5">EDGED</word>
+    <word length="4" first="E" firsttwo="ED" jumbled="TEDI" points="1">EDIT</word>
+    <word length="6" first="E" firsttwo="ED" jumbled="TDEEDI" points="6">EDITED</word>
+    <word length="5" first="E" firsttwo="EG" jumbled="DEGEG" points="5">EGGED</word>
+    <word length="5" first="G" firsttwo="GE" jumbled="EEGDO" points="5">GEODE</word>
+    <word length="5" first="G" firsttwo="GE" jumbled="OGDEI" points="5">GEOID</word>
+    <word length="5" first="G" firsttwo="GI" jumbled="DEGBI" points="5">GIBED</word>
+    <word length="6" first="G" firsttwo="GI" jumbled="EGIDGG" points="6">GIGGED</word>
+    <word length="4" first="G" firsttwo="GO" jumbled="DOOG" points="1">GOOD</word>
+    <word length="6" first="G" firsttwo="GO" jumbled="DOGEIO" points="6">GOODIE</word>
+    <word length="5" first="I" firsttwo="ID" jumbled="TIIDO" points="5">IDIOT</word>
+    <word length="6" first="I" firsttwo="IO" jumbled="DDIIEO" points="6">IODIDE</word>
+    <word length="4" first="T" firsttwo="TE" jumbled="EDET" points="1">TEED</word>
+    <word length="6" first="T" firsttwo="TI" jumbled="TBIDTI" points="6">TIDBIT</word>
+    <word length="4" first="T" firsttwo="TI" jumbled="IETD" points="1">TIDE</word>
+    <word length="5" first="T" firsttwo="TI" jumbled="ETIDD" points="5">TIDED</word>
+    <word length="6" first="T" firsttwo="TI" jumbled="TIDDEI" points="6">TIDIED</word>
+    <word length="4" first="T" firsttwo="TI" jumbled="IDTE" points="1">TIED</word>
+    <word length="4" first="T" firsttwo="TO" jumbled="ODET" points="1">TOED</word>
+    <word length="6" first="T" firsttwo="TO" jumbled="GTDEGO" points="6">TOGGED</word>
+    <word length="6" first="T" firsttwo="TO" jumbled="ODTOTE" points="6">TOOTED</word>
+    <word length="5" first="T" firsttwo="TO" jumbled="DETTO" points="5">TOTED</word>
+  </puzzle>
   <puzzle date="2026-12-30" id="20261230-50dc63">
 </puzzle>
   <puzzle date="2026-12-31" id="20261231-490508">
