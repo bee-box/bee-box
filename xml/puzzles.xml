@@ -137729,8 +137729,67 @@
     <word length="6" first="T" firsttwo="TO" jumbled="ODTOTE" points="6">TOOTED</word>
     <word length="5" first="T" firsttwo="TO" jumbled="DETTO" points="5">TOTED</word>
   </puzzle>
-  <puzzle date="2026-12-30" id="20261230-50dc63">
-</puzzle>
+  <puzzle date="2026-12-30" id="20261230-50dc63" count="59" letters="RACIPTY" letter1="R" letter1count="8" letter2="A" letter2count="11" letter3="C" letter3count="15" letter4="I" letter4count="0" letter5="P" letter5count="13" letter6="T" letter6count="12" letter7="Y" letter7count="0" pangrams="1" perfectpangrams="0" queenbee="267" bingo="">
+    <word length="4" first="A" firsttwo="AI" jumbled="IYRA" points="1">AIRY</word>
+    <word length="5" first="A" firsttwo="AP" jumbled="TARAP" points="5">APART</word>
+    <word length="6" first="A" firsttwo="AP" jumbled="APARYI" points="6">APIARY</word>
+    <word length="7" first="A" firsttwo="AP" jumbled="TARAAPP" points="7">APPARAT</word>
+    <word length="6" first="A" firsttwo="AR" jumbled="CRIATC" points="6">ARCTIC</word>
+    <word length="4" first="A" firsttwo="AR" jumbled="AARI" points="1">ARIA</word>
+    <word length="5" first="A" firsttwo="AR" jumbled="RYAAR" points="5">ARRAY</word>
+    <word length="4" first="A" firsttwo="AR" jumbled="ARYT" points="1">ARTY</word>
+    <word length="5" first="A" firsttwo="AT" jumbled="TAIAR" points="5">ATRIA</word>
+    <word length="5" first="A" firsttwo="AT" jumbled="RTATA" points="5">ATTAR</word>
+    <word length="7" first="A" firsttwo="AT" jumbled="ATCARTT" points="7">ATTRACT</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="CIPRA" points="5">CAPRI</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="TACAR" points="5">CARAT</word>
+    <word length="4" first="C" firsttwo="CA" jumbled="PRAC" points="1">CARP</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="AICRP" points="5">CARPI</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="YRARC" points="5">CARRY</word>
+    <word length="4" first="C" firsttwo="CA" jumbled="ACTR" points="1">CART</word>
+    <word length="8" first="C" firsttwo="CA" jumbled="ACATRATC" points="8">CATARACT</word>
+    <word length="5" first="C" firsttwo="CI" jumbled="CICAR" points="5">CIRCA</word>
+    <word length="5" first="C" firsttwo="CI" jumbled="CRIIR" points="5">CIRRI</word>
+    <word length="6" first="C" firsttwo="CI" jumbled="CCRIIT" points="6">CITRIC</word>
+    <word length="4" first="C" firsttwo="CR" jumbled="PARC" points="1">CRAP</word>
+    <word length="6" first="C" firsttwo="CR" jumbled="PCRYPA" points="6">CRAPPY</word>
+    <word length="6" first="C" firsttwo="CR" jumbled="ICCIRT" points="6">CRITIC</word>
+    <word length="5" first="C" firsttwo="CR" jumbled="PTCYR" points="5">CRYPT</word>
+    <word length="7" first="C" firsttwo="CR" jumbled="YRCCTPI" points="7">CRYPTIC</word>
+    <word length="4" first="P" firsttwo="PA" jumbled="RPAI" points="1">PAIR</word>
+    <word length="6" first="P" firsttwo="PA" jumbled="ARYPIP" points="6">PAPYRI</word>
+    <word length="6" first="P" firsttwo="PA" jumbled="AYTPIR" points="6">PARITY</word>
+    <word length="5" first="P" firsttwo="PA" jumbled="YPARR" points="5">PARRY</word>
+    <word length="4" first="P" firsttwo="PA" jumbled="TAPR" points="1">PART</word>
+    <word length="7" first="P" firsttwo="PA" jumbled="TTRIAAP" points="7">PARTITA</word>
+    <word length="5" first="P" firsttwo="PA" jumbled="TYARP" points="5">PARTY</word>
+    <word length="6" first="P" firsttwo="PI" jumbled="APYIRC" points="6">PIRACY</word>
+    <word length="7" first="P" firsttwo="PI" jumbled="ITICARP" points="7">PIRATIC</word>
+    <word length="4" first="P" firsttwo="PR" jumbled="TPRA" points="1">PRAT</word>
+    <word length="4" first="P" firsttwo="PR" jumbled="YARP" points="1">PRAY</word>
+    <word length="7" first="P" firsttwo="PR" jumbled="IIPRPAC" points="7">PRIAPIC</word>
+    <word length="5" first="P" firsttwo="PR" jumbled="IPRYC" points="5">PRICY</word>
+    <word length="4" first="R" firsttwo="RA" jumbled="RYAC" points="1">RACY</word>
+    <word length="5" first="R" firsttwo="RA" jumbled="AIATR" points="5">RAITA</word>
+    <word length="8" first="R" firsttwo="RA" jumbled="YCRAPAIT" pangram="yes" points="15">RAPACITY</word>
+    <word length="4" first="R" firsttwo="RA" jumbled="ATRP" points="1">RAPT</word>
+    <word length="6" first="R" firsttwo="RA" jumbled="ITRAYR" points="6">RARITY</word>
+    <word length="7" first="R" firsttwo="RA" jumbled="TRTAAAT" points="7">RATATAT</word>
+    <word length="7" first="R" firsttwo="RA" jumbled="RRPTATA" points="7">RATTRAP</word>
+    <word length="5" first="R" firsttwo="RA" jumbled="RTAYT" points="5">RATTY</word>
+    <word length="5" first="T" firsttwo="TA" jumbled="ATRIP" points="5">TAPIR</word>
+    <word length="4" first="T" firsttwo="TA" jumbled="ATPR" points="1">TARP</word>
+    <word length="5" first="T" firsttwo="TA" jumbled="RYTAR" points="5">TARRY</word>
+    <word length="4" first="T" firsttwo="TA" jumbled="ATTR" points="1">TART</word>
+    <word length="6" first="T" firsttwo="TA" jumbled="ATARRT" points="6">TARTAR</word>
+    <word length="5" first="T" firsttwo="TI" jumbled="RTAIA" points="5">TIARA</word>
+    <word length="5" first="T" firsttwo="TR" jumbled="RTCTA" points="5">TRACT</word>
+    <word length="5" first="T" firsttwo="TR" jumbled="ARTTI" points="5">TRAIT</word>
+    <word length="4" first="T" firsttwo="TR" jumbled="TPRA" points="1">TRAP</word>
+    <word length="4" first="T" firsttwo="TR" jumbled="RYTA" points="1">TRAY</word>
+    <word length="4" first="T" firsttwo="TR" jumbled="PRTI" points="1">TRIP</word>
+    <word length="6" first="T" firsttwo="TR" jumbled="YIPTRP" points="6">TRIPPY</word>
+  </puzzle>
   <puzzle date="2026-12-31" id="20261231-490508">
 </puzzle>
   <puzzle date="2027-01-01" id="20270101-3f4ae6">
