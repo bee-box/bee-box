@@ -229,9 +229,10 @@ h2 { font-size: 20px; }
 @media screen and (max-width: 339px) { .day-row h1 { font-size: 20px; } .actions { gap: 4px; } .actions .button { padding: 0 6px; font-size: 11.5px; } .dates button { width: 32px; } .summary { grid-template-columns: 88px 1fr; column-gap: 10px; } .build i { letter-spacing: 0; } .build p { gap: 6px; font-size: 12.5px; } .build input + span { padding-inline: 0; font-size: 9px; } .build .alone input + span { padding-inline: 1px; grid-template-columns: 46px auto; gap: 4px; font-size: 10px; } }
 
 /* Build: a small letter-size page under the choices. It keeps its shape, so nothing moves when a choice changes. */
-.preview { width: min(100%, 500px); margin: 4px auto 0; display: grid; justify-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.preview { width: min(100%, 320px); margin: 4px auto 0; display: grid; justify-items: center; gap: 14px; color: inherit; text-decoration: none; }
 .preview .button { min-height: 52px; padding: 0 28px; color: var(--yellow); font-size: 19px; }
-.paper { position: relative; width: 100%; aspect-ratio: 816 / 1056; display: block; overflow: hidden; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+.paper { position: relative; width: min(100%, 74vw); container-type: inline-size; aspect-ratio: 816 / 1056; display: block; overflow: hidden; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+.paper::after { content: "PREVIEW"; content: "PREVIEW" / ""; position: absolute; inset: 0; display: grid; place-items: center; font-size: 24cqi; font-weight: 800; letter-spacing: .02em; color: rgb(26 26 26 / .2); transform: rotate(-52deg); }
 #preview { position: absolute; top: 0; left: 0; width: 816px; padding: 38px; display: block; transform-origin: 0 0; color: #000; font-size: 14px; line-height: 1.35; }
 @media (hover: hover) { .preview:hover .paper { box-shadow: 0 0 0 6px var(--yellow); } .preview:hover .button { background: #000; } }
 .preview:focus-visible { outline-offset: 6px; border-radius: 8px; }
@@ -303,3 +304,4 @@ h2 { font-size: 20px; }
 .page .starts { height: calc(var(--row) * .75); margin: 0; align-items: center; gap: 0 8px; font-size: 18px; }
 .page .starts span { padding: 0 12px; line-height: calc(var(--row) * .75 - 9px); border: 1px solid #000; border-radius: 7px; }
 .page .ranks span { height: 2.3em; display: grid; place-items: center; }
+.preview .page .box, .preview .page .figures div { border-width: 2.6px; border-color: #55544e; } /* thin lines vanish when shrunk this far */
