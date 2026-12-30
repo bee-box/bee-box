@@ -1,4 +1,4 @@
-/* The tools: sheet.html and grid.html. Each page sets <body data-tool="…">. Loads after site.js. */
+/* The tools: sheet.html, grid.html and build.html, where you choose a Bee Sheet's options before opening it. Each page sets <body data-tool="…">. Loads after site.js. */
 
 const RANKS = [["Good Start", .02], ["Moving Up", .05], ["Good", .08], ["Solid", .15], ["Nice", .25],
   ["Great", .4], ["Amazing", .5], ["Genius", .7], ["Queen Bee", 1]];
@@ -68,7 +68,7 @@ function show(puzzle) {
   state.puzzle = puzzle;
   state.flipped = new Set();
   state.before = new Set();
-  state.all = false;
+  state.all = new URLSearchParams(location.search).get("all") === "1";
   render();
 }
 
@@ -101,19 +101,29 @@ function readOptions(params) {
 }
 function saveOptions() { // keeps a link that carries choices in step with the page
   const options = { lengths: state.lengths ? "1" : "0", sort: state.sort, letters: String(state.letters), jumble: state.jumble ? "1" : "0" };
-  const url = new URL(location);
-  if (Object.keys(options).some(name => url.searchParams.has(name))) {
-    Object.entries(options).forEach(([name, value]) => url.searchParams.set(name, value));
-    history.replaceState(null, "", url);
-  }
+  const url = new URL(location), building = state.tool === "build"; // Build always carries them, so Back returns to the same choices
+  if (building || Object.keys(options).some(name => url.searchParams.has(name))) Object.entries(options).forEach(([name, value]) => url.searchParams.set(name, value));
+  if (building && state.all) url.searchParams.set("all", "1");
+  if (!state.all) url.searchParams.delete("all");
+  if (url.href !== location.href) history.replaceState(null, "", url);
 }
 
 /* ───── Moving around ───── */
 
 const linkTo = (tool, date = state.puzzle.date) => `${tool}.html?date=${date}${tool === "sheet" && state.jumble ? `&jumble=1${state.letters === 1 ? "&letters=1" : ""}` : ""}${tool === "sheet" && state.lengths ? "&lengths=1" : ""}`;
+function linkWithChoices(tool) { // the full address of this day's page, with every choice that isn't the usual one
+  const link = new URL(`${tool}.html`, location.href);
+  link.searchParams.set("date", state.puzzle.date);
+  if (tool === "sheet" && state.letters === 1) link.searchParams.set("letters", "1");
+  if (tool === "sheet" && state.jumble) link.searchParams.set("jumble", "1");
+  if (tool === "sheet" && state.lengths) link.searchParams.set("lengths", "1");
+  if (tool === "sheet" && state.sort === "length") link.searchParams.set("sort", "length");
+  return link;
+}
 function goToDate(date) {
   if (!isDate(date) || date === state.puzzle?.date) return;
   history.pushState(null, "", linkTo(state.tool, date));
+  if (state.tool === "build") saveOptions();
   load();
 }
 addEventListener("popstate", () => {
@@ -181,7 +191,7 @@ function render() {
   $("next").disabled = puzzle.date >= info.latest;
   keepDay(puzzle.date === info.latest ? "" : puzzle.date);
 
-  $("puzzle").innerHTML = `
+  $("puzzle").innerHTML = tool === "build" ? controls() + preview() : `
     <section class="summary" aria-label="Puzzle summary">${hive()}
       <div class="actions"><button type="button" class="button" id="printButton">Print To Play</button><button type="button" class="button" id="share">Share</button></div>
       ${figures()}
@@ -209,6 +219,18 @@ function controls() { // each choice carries a sample of what the boxes will sho
       <div class="alone">${choice("checkbox", 'id="all"', state.all, "HONEY", "Reveal All")}</div>
     </section>`;
 }
+
+function preview() { // the first printed page, small. All of it is one link to the Bee Sheet with these choices.
+  const link = linkWithChoices("sheet");
+  if (state.all) link.searchParams.set("all", "1");
+  return `<a class="preview" href="${link.href.replaceAll("&", "&amp;")}" aria-label="Make My Bee Sheet"><span class="button dark">Make My Bee Sheet</span>
+    <span class="paper" inert><span id="preview"></span></span></a>`;
+}
+function fitPreview() { // a letter-size page, 816 by 1056, shrunk to the width it has
+  const page = $("preview");
+  if (page) page.style.transform = `scale(${page.parentElement.clientWidth / 816})`;
+}
+addEventListener("resize", fitPreview);
 
 const wordButton = ([word, jumble]) =>
   `<button type="button" class="word" data-word="${word}" data-clue='${clueFor([word, jumble])}'><span></span>${state.lengths ? `<small aria-label="${word.length} letters">${word.length}</small>` : ""}<em></em></button>`;
@@ -283,24 +305,20 @@ function printGrid() { // taller rows when there are fewer letters, so the page 
   return `<div style="--row:${row}px"><h2>Words By Letter And Length</h2>${gridTable()}<h2>Two Letter List</h2>${twoLetterList()}</div>`;
 }
 function renderPrint() {
-  const { tool } = state;
+  const tool = state.tool === "build" ? "sheet" : state.tool;
   const body = tool === "grid" ? printGrid()
     : state.jumble && !state.all ? `<div class="jumbles">${printBands(32, 58)}</div>`
     : printBands(state.sort === "letter" ? 23 : 27, 48);
   $("print").innerHTML = printPage(toolName(), body, tool === "sheet" && state.jumble ? "jumble" : tool);
+  if ($("preview")) $("preview").innerHTML = $("print").innerHTML;
+  fitPreview();
 }
 
 /* ───── Share ───── */
 
 async function share() {
   const { puzzle, tool } = state;
-  const link = new URL(`${tool}.html`, location.href);
-  link.searchParams.set("date", puzzle.date);
-  if (tool === "sheet" && state.letters === 1) link.searchParams.set("letters", "1");
-  if (tool === "sheet" && state.jumble) link.searchParams.set("jumble", "1");
-  if (tool === "sheet" && state.lengths) link.searchParams.set("lengths", "1");
-  if (tool === "sheet" && state.sort === "length") link.searchParams.set("sort", "length");
-  const url = link.href;
+  const url = linkWithChoices(tool).href;
   const data = { title: toolName(), text: `${toolName()} for ${niceDate(puzzle.date)}`, url };
   if (navigator.share) {
     try { await navigator.share(data); return; } catch (err) { if (err.name === "AbortError") return; }
