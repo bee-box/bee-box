@@ -137790,8 +137790,55 @@
     <word length="4" first="T" firsttwo="TR" jumbled="PRTI" points="1">TRIP</word>
     <word length="6" first="T" firsttwo="TR" jumbled="YIPTRP" points="6">TRIPPY</word>
   </puzzle>
-  <puzzle date="2026-12-31" id="20261231-490508">
-</puzzle>
+  <puzzle date="2026-12-31" id="20261231-490508" count="47" letters="AHLMNUY" letter1="A" letter1count="11" letter2="H" letter2count="8" letter3="L" letter3count="6" letter4="M" letter4count="13" letter5="N" letter5count="3" letter6="U" letter6count="5" letter7="Y" letter7count="1" pangrams="2" perfectpangrams="1" queenbee="198" bingo="BINGO">
+    <word length="5" first="A" firsttwo="AL" jumbled="LLAYA" points="5">ALLAY</word>
+    <word length="4" first="A" firsttwo="AL" jumbled="YALL" points="1">ALLY</word>
+    <word length="4" first="A" firsttwo="AL" jumbled="MLUA" points="1">ALUM</word>
+    <word length="6" first="A" firsttwo="AL" jumbled="LNAAUM" points="6">ALUMNA</word>
+    <word length="4" first="A" firsttwo="AM" jumbled="MALY" points="1">AMYL</word>
+    <word length="4" first="A" firsttwo="AN" jumbled="ALAN" points="1">ANAL</word>
+    <word length="6" first="A" firsttwo="AN" jumbled="NLLYAA" points="6">ANALLY</word>
+    <word length="5" first="A" firsttwo="AN" jumbled="AANNL" points="5">ANNAL</word>
+    <word length="6" first="A" firsttwo="AN" jumbled="LNAAUN" points="6">ANNUAL</word>
+    <word length="8" first="A" firsttwo="AN" jumbled="NUAYLLNA" points="8">ANNUALLY</word>
+    <word length="5" first="A" firsttwo="AN" jumbled="NALUN" points="5">ANNUL</word>
+    <word length="5" first="H" firsttwo="HA" jumbled="LLHAA" points="5">HALAL</word>
+    <word length="4" first="H" firsttwo="HA" jumbled="LLHA" points="1">HALL</word>
+    <word length="5" first="H" firsttwo="HA" jumbled="MYAHM" points="5">HAMMY</word>
+    <word length="4" first="H" firsttwo="HA" jumbled="ALHU" points="1">HAUL</word>
+    <word length="4" first="H" firsttwo="HU" jumbled="HUAL" points="1">HULA</word>
+    <word length="5" first="H" firsttwo="HU" jumbled="NAMUH" points="5">HUMAN</word>
+    <word length="7" first="H" firsttwo="HU" jumbled="ANULHMY" pangram="yes" perfectpangram="yes" points="14">HUMANLY</word>
+    <word length="6" first="H" firsttwo="HY" jumbled="LNHAYM" points="6">HYMNAL</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="ALAM" points="1">LAMA</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="NMYAAL" points="6">LAYMAN</word>
+    <word length="5" first="L" firsttwo="LL" jumbled="ALLAM" points="5">LLAMA</word>
+    <word length="4" first="L" firsttwo="LU" jumbled="UULA" points="1">LUAU</word>
+    <word length="4" first="L" firsttwo="LU" jumbled="AULN" points="1">LUNA</word>
+    <word length="6" first="L" firsttwo="LU" jumbled="NLUALU" points="6">LUNULA</word>
+    <word length="4" first="M" firsttwo="MA" jumbled="LLAM" points="1">MALL</word>
+    <word length="4" first="M" firsttwo="MA" jumbled="AMAM" points="1">MAMA</word>
+    <word length="5" first="M" firsttwo="MA" jumbled="AAMMM" points="5">MAMMA</word>
+    <word length="6" first="M" firsttwo="MA" jumbled="MAMMLA" points="6">MAMMAL</word>
+    <word length="5" first="M" firsttwo="MA" jumbled="NYLMA" points="5">MANLY</word>
+    <word length="5" first="M" firsttwo="MA" jumbled="NAANM" points="5">MANNA</word>
+    <word length="6" first="M" firsttwo="MA" jumbled="LMANAU" points="6">MANUAL</word>
+    <word length="8" first="M" firsttwo="MA" jumbled="NAULMYLA" points="8">MANUALLY</word>
+    <word length="4" first="M" firsttwo="MA" jumbled="YAMN" points="1">MANY</word>
+    <word length="4" first="M" firsttwo="MA" jumbled="ALUM" points="1">MAUL</word>
+    <word length="6" first="M" firsttwo="MU" jumbled="HMUALL" points="6">MULLAH</word>
+    <word length="4" first="M" firsttwo="MY" jumbled="AMNY" points="1">MYNA</word>
+    <word length="5" first="M" firsttwo="MY" jumbled="NHYAM" points="5">MYNAH</word>
+    <word length="4" first="N" firsttwo="NA" jumbled="NNAA" points="1">NAAN</word>
+    <word length="4" first="N" firsttwo="NA" jumbled="AANN" points="1">NANA</word>
+    <word length="5" first="N" firsttwo="NA" jumbled="AYNNN" points="5">NANNY</word>
+    <word length="4" first="U" firsttwo="UL" jumbled="ULAN" points="1">ULNA</word>
+    <word length="7" first="U" firsttwo="UN" jumbled="NMUNHUA" points="7">UNHUMAN</word>
+    <word length="9" first="U" firsttwo="UN" jumbled="MUUNALHYN" pangram="yes" points="16">UNHUMANLY</word>
+    <word length="5" first="U" firsttwo="UN" jumbled="ANMUN" points="5">UNMAN</word>
+    <word length="7" first="U" firsttwo="UN" jumbled="UMLANYN" points="7">UNMANLY</word>
+    <word length="4" first="Y" firsttwo="YU" jumbled="UNAY" points="1">YUAN</word>
+  </puzzle>
   <puzzle date="2027-01-01" id="20270101-3f4ae6">
 </puzzle>
   <puzzle date="2027-01-02" id="20270102-8f6790">
