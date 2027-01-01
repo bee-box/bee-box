@@ -137839,8 +137839,24 @@
     <word length="7" first="U" firsttwo="UN" jumbled="UMLANYN" points="7">UNMANLY</word>
     <word length="4" first="Y" firsttwo="YU" jumbled="UNAY" points="1">YUAN</word>
   </puzzle>
-  <puzzle date="2027-01-01" id="20270101-3f4ae6">
-</puzzle>
+  <puzzle date="2027-01-01" id="20270101-3f4ae6" count="16" letters="ECILPTX" letter1="E" letter1count="10" letter2="C" letter2count="0" letter3="I" letter3count="0" letter4="L" letter4count="0" letter5="P" letter5count="2" letter6="T" letter6count="4" letter7="X" letter7count="0" pangrams="1" perfectpangrams="0" queenbee="89" bingo="">
+    <word length="5" first="E" firsttwo="EX" jumbled="EECLX" points="5">EXCEL</word>
+    <word length="6" first="E" firsttwo="EX" jumbled="CTPEEX" points="6">EXCEPT</word>
+    <word length="6" first="E" firsttwo="EX" jumbled="TIECEX" points="6">EXCITE</word>
+    <word length="4" first="E" firsttwo="EX" jumbled="XECE" points="1">EXEC</word>
+    <word length="5" first="E" firsttwo="EX" jumbled="EXIEL" points="5">EXILE</word>
+    <word length="4" first="E" firsttwo="EX" jumbled="TEIX" points="1">EXIT</word>
+    <word length="6" first="E" firsttwo="EX" jumbled="PXTCEE" points="6">EXPECT</word>
+    <word length="5" first="E" firsttwo="EX" jumbled="PXELE" points="5">EXPEL</word>
+    <word length="8" first="E" firsttwo="EX" jumbled="LEEXEELP" points="8">EXPELLEE</word>
+    <word length="8" first="E" firsttwo="EX" jumbled="IPEXTLCI" pangram="yes" points="15">EXPLICIT</word>
+    <word length="5" first="P" firsttwo="PI" jumbled="LIEXP" points="5">PIXEL</word>
+    <word length="5" first="P" firsttwo="PI" jumbled="IXPEI" points="5">PIXIE</word>
+    <word length="8" first="T" firsttwo="TE" jumbled="ELTTXTEE" points="8">TELETEXT</word>
+    <word length="5" first="T" firsttwo="TE" jumbled="EETLX" points="5">TELEX</word>
+    <word length="4" first="T" firsttwo="TE" jumbled="ETTX" points="1">TEXT</word>
+    <word length="7" first="T" firsttwo="TE" jumbled="ITETXEL" points="7">TEXTILE</word>
+  </puzzle>
   <puzzle date="2027-01-02" id="20270102-8f6790">
 </puzzle>
   <puzzle date="2027-01-03" id="20270103-6b3206">
@@ -138568,5 +138584,195 @@
   <puzzle date="2027-12-30" id="20271230-bc8d00">
 </puzzle>
   <puzzle date="2027-12-31" id="20271231-959ed6">
+</puzzle>
+  <puzzle date="2028-01-01" id="20280101-9e26e9">
+</puzzle>
+  <puzzle date="2028-01-02" id="20280102-a568fd">
+</puzzle>
+  <puzzle date="2028-01-03" id="20280103-d99b47">
+</puzzle>
+  <puzzle date="2028-01-04" id="20280104-0a8ca7">
+</puzzle>
+  <puzzle date="2028-01-05" id="20280105-330bbf">
+</puzzle>
+  <puzzle date="2028-01-06" id="20280106-b73f0c">
+</puzzle>
+  <puzzle date="2028-01-07" id="20280107-e36811">
+</puzzle>
+  <puzzle date="2028-01-08" id="20280108-b3699f">
+</puzzle>
+  <puzzle date="2028-01-09" id="20280109-bb30f3">
+</puzzle>
+  <puzzle date="2028-01-10" id="20280110-9c34f7">
+</puzzle>
+  <puzzle date="2028-01-11" id="20280111-ec0856">
+</puzzle>
+  <puzzle date="2028-01-12" id="20280112-0cdc7a">
+</puzzle>
+  <puzzle date="2028-01-13" id="20280113-ce7acb">
+</puzzle>
+  <puzzle date="2028-01-14" id="20280114-8eddae">
+</puzzle>
+  <puzzle date="2028-01-15" id="20280115-004d27">
+</puzzle>
+  <puzzle date="2028-01-16" id="20280116-3f0d35">
+</puzzle>
+  <puzzle date="2028-01-17" id="20280117-7ad4c7">
+</puzzle>
+  <puzzle date="2028-01-18" id="20280118-021ba5">
+</puzzle>
+  <puzzle date="2028-01-19" id="20280119-543de3">
+</puzzle>
+  <puzzle date="2028-01-20" id="20280120-deeba8">
+</puzzle>
+  <puzzle date="2028-01-21" id="20280121-605517">
+</puzzle>
+  <puzzle date="2028-01-22" id="20280122-86f8ba">
+</puzzle>
+  <puzzle date="2028-01-23" id="20280123-c8dae1">
+</puzzle>
+  <puzzle date="2028-01-24" id="20280124-194055">
+</puzzle>
+  <puzzle date="2028-01-25" id="20280125-34e3f6">
+</puzzle>
+  <puzzle date="2028-01-26" id="20280126-cfa2c0">
+</puzzle>
+  <puzzle date="2028-01-27" id="20280127-33023f">
+</puzzle>
+  <puzzle date="2028-01-28" id="20280128-55e964">
+</puzzle>
+  <puzzle date="2028-01-29" id="20280129-87c7cb">
+</puzzle>
+  <puzzle date="2028-01-30" id="20280130-55d043">
+</puzzle>
+  <puzzle date="2028-01-31" id="20280131-1b5ba8">
+</puzzle>
+  <puzzle date="2028-02-01" id="20280201-8b1ed7">
+</puzzle>
+  <puzzle date="2028-02-02" id="20280202-f644fc">
+</puzzle>
+  <puzzle date="2028-02-03" id="20280203-ad13af">
+</puzzle>
+  <puzzle date="2028-02-04" id="20280204-d5cea1">
+</puzzle>
+  <puzzle date="2028-02-05" id="20280205-43323b">
+</puzzle>
+  <puzzle date="2028-02-06" id="20280206-cce7c6">
+</puzzle>
+  <puzzle date="2028-02-07" id="20280207-4328c3">
+</puzzle>
+  <puzzle date="2028-02-08" id="20280208-e926ce">
+</puzzle>
+  <puzzle date="2028-02-09" id="20280209-85d38e">
+</puzzle>
+  <puzzle date="2028-02-10" id="20280210-386c2b">
+</puzzle>
+  <puzzle date="2028-02-11" id="20280211-000516">
+</puzzle>
+  <puzzle date="2028-02-12" id="20280212-e5e668">
+</puzzle>
+  <puzzle date="2028-02-13" id="20280213-a14f6e">
+</puzzle>
+  <puzzle date="2028-02-14" id="20280214-595017">
+</puzzle>
+  <puzzle date="2028-02-15" id="20280215-fb0f36">
+</puzzle>
+  <puzzle date="2028-02-16" id="20280216-988636">
+</puzzle>
+  <puzzle date="2028-02-17" id="20280217-2041cc">
+</puzzle>
+  <puzzle date="2028-02-18" id="20280218-049f44">
+</puzzle>
+  <puzzle date="2028-02-19" id="20280219-e6cbd7">
+</puzzle>
+  <puzzle date="2028-02-20" id="20280220-61c0c7">
+</puzzle>
+  <puzzle date="2028-02-21" id="20280221-8b9255">
+</puzzle>
+  <puzzle date="2028-02-22" id="20280222-890f3d">
+</puzzle>
+  <puzzle date="2028-02-23" id="20280223-4f2c0e">
+</puzzle>
+  <puzzle date="2028-02-24" id="20280224-b19ecb">
+</puzzle>
+  <puzzle date="2028-02-25" id="20280225-eaf34d">
+</puzzle>
+  <puzzle date="2028-02-26" id="20280226-cf052b">
+</puzzle>
+  <puzzle date="2028-02-27" id="20280227-c9810f">
+</puzzle>
+  <puzzle date="2028-02-28" id="20280228-710c11">
+</puzzle>
+  <puzzle date="2028-02-29" id="20280229-d03a9f">
+</puzzle>
+  <puzzle date="2028-03-01" id="20280301-4cf11f">
+</puzzle>
+  <puzzle date="2028-03-02" id="20280302-237c96">
+</puzzle>
+  <puzzle date="2028-03-03" id="20280303-b8832f">
+</puzzle>
+  <puzzle date="2028-03-04" id="20280304-cbef78">
+</puzzle>
+  <puzzle date="2028-03-05" id="20280305-7146a1">
+</puzzle>
+  <puzzle date="2028-03-06" id="20280306-268b03">
+</puzzle>
+  <puzzle date="2028-03-07" id="20280307-be14df">
+</puzzle>
+  <puzzle date="2028-03-08" id="20280308-342b54">
+</puzzle>
+  <puzzle date="2028-03-09" id="20280309-875a1f">
+</puzzle>
+  <puzzle date="2028-03-10" id="20280310-78a61c">
+</puzzle>
+  <puzzle date="2028-03-11" id="20280311-92d73c">
+</puzzle>
+  <puzzle date="2028-03-12" id="20280312-bf1607">
+</puzzle>
+  <puzzle date="2028-03-13" id="20280313-401d10">
+</puzzle>
+  <puzzle date="2028-03-14" id="20280314-9a04fb">
+</puzzle>
+  <puzzle date="2028-03-15" id="20280315-cb32f0">
+</puzzle>
+  <puzzle date="2028-03-16" id="20280316-961ccd">
+</puzzle>
+  <puzzle date="2028-03-17" id="20280317-cb6d6b">
+</puzzle>
+  <puzzle date="2028-03-18" id="20280318-48246f">
+</puzzle>
+  <puzzle date="2028-03-19" id="20280319-4d2893">
+</puzzle>
+  <puzzle date="2028-03-20" id="20280320-c80317">
+</puzzle>
+  <puzzle date="2028-03-21" id="20280321-5ca5e9">
+</puzzle>
+  <puzzle date="2028-03-22" id="20280322-dfc81a">
+</puzzle>
+  <puzzle date="2028-03-23" id="20280323-6a4fe0">
+</puzzle>
+  <puzzle date="2028-03-24" id="20280324-7dd092">
+</puzzle>
+  <puzzle date="2028-03-25" id="20280325-af4dad">
+</puzzle>
+  <puzzle date="2028-03-26" id="20280326-e33de1">
+</puzzle>
+  <puzzle date="2028-03-27" id="20280327-be50ae">
+</puzzle>
+  <puzzle date="2028-03-28" id="20280328-084fd9">
+</puzzle>
+  <puzzle date="2028-03-29" id="20280329-903e1f">
+</puzzle>
+  <puzzle date="2028-03-30" id="20280330-8d1769">
+</puzzle>
+  <puzzle date="2028-03-31" id="20280331-dddb81">
+</puzzle>
+  <puzzle date="2028-04-01" id="20280401-e52159">
+</puzzle>
+  <puzzle date="2028-04-02" id="20280402-16c893">
+</puzzle>
+  <puzzle date="2028-04-03" id="20280403-5f3b2e">
+</puzzle>
+  <puzzle date="2028-04-04" id="20280404-423a9f">
 </puzzle>
 </puzzles>
