@@ -137857,8 +137857,61 @@
     <word length="4" first="T" firsttwo="TE" jumbled="ETTX" points="1">TEXT</word>
     <word length="7" first="T" firsttwo="TE" jumbled="ITETXEL" points="7">TEXTILE</word>
   </puzzle>
-  <puzzle date="2027-01-02" id="20270102-8f6790">
-</puzzle>
+  <puzzle date="2027-01-02" id="20270102-8f6790" count="53" letters="LABCIKM" letter1="L" letter1count="13" letter2="A" letter2count="4" letter3="B" letter3count="15" letter4="C" letter4count="12" letter5="I" letter5count="1" letter6="K" letter6count="2" letter7="M" letter7count="6" pangrams="1" perfectpangrams="0" queenbee="214" bingo="BINGO">
+    <word length="7" first="A" firsttwo="AC" jumbled="IACMCAL" points="7">ACCLAIM</word>
+    <word length="5" first="A" firsttwo="AL" jumbled="ALCKA" points="5">ALACK</word>
+    <word length="5" first="A" firsttwo="AL" jumbled="ILIAB" points="5">ALIBI</word>
+    <word length="6" first="A" firsttwo="AL" jumbled="KLLAAI" points="6">ALKALI</word>
+    <word length="7" first="B" firsttwo="BA" jumbled="LIILABC" points="7">BACILLI</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="LABI" points="1">BAIL</word>
+    <word length="9" first="B" firsttwo="BA" jumbled="ABAKILLAA" points="9">BALALAIKA</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="AKLB" points="1">BALK</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="LBAL" points="1">BALL</word>
+    <word length="4" first="B" firsttwo="BA" jumbled="MABL" points="1">BALM</word>
+    <word length="8" first="B" firsttwo="BI" jumbled="LIABLIBC" points="8">BIBLICAL</word>
+    <word length="8" first="B" firsttwo="BI" jumbled="ILBAILAB" points="8">BILABIAL</word>
+    <word length="4" first="B" firsttwo="BI" jumbled="KBIL" points="1">BILK</word>
+    <word length="4" first="B" firsttwo="BI" jumbled="LBIL" points="1">BILL</word>
+    <word length="4" first="B" firsttwo="BL" jumbled="LBBA" points="1">BLAB</word>
+    <word length="5" first="B" firsttwo="BL" jumbled="BKALC" points="5">BLACK</word>
+    <word length="9" first="B" firsttwo="BL" jumbled="ACALLLBKB" points="9">BLACKBALL</word>
+    <word length="9" first="B" firsttwo="BL" jumbled="BAIMLLKAC" pangram="yes" points="16">BLACKMAIL</word>
+    <word length="4" first="B" firsttwo="BL" jumbled="MABL" points="1">BLAM</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="LCBAA" points="5">CABAL</word>
+    <word length="6" first="C" firsttwo="CA" jumbled="ACLABA" points="6">CABALA</word>
+    <word length="4" first="C" firsttwo="CA" jumbled="CLLA" points="1">CALL</word>
+    <word length="5" first="C" firsttwo="CA" jumbled="CLAAL" points="5">CALLA</word>
+    <word length="8" first="C" firsttwo="CA" jumbled="BAKLLCCA" points="8">CALLBACK</word>
+    <word length="4" first="C" firsttwo="CA" jumbled="MCLA" points="1">CALM</word>
+    <word length="5" first="C" firsttwo="CI" jumbled="ILAIC" points="5">CILIA</word>
+    <word length="5" first="C" firsttwo="CL" jumbled="CKLCA" points="5">CLACK</word>
+    <word length="5" first="C" firsttwo="CL" jumbled="CIMAL" points="5">CLAIM</word>
+    <word length="4" first="C" firsttwo="CL" jumbled="MLAC" points="1">CLAM</word>
+    <word length="5" first="C" firsttwo="CL" jumbled="LCCIK" points="5">CLICK</word>
+    <word length="5" first="C" firsttwo="CL" jumbled="BLICM" points="5">CLIMB</word>
+    <word length="5" first="I" firsttwo="IL" jumbled="LCAII" points="5">ILIAC</word>
+    <word length="8" first="K" firsttwo="KI" jumbled="KLBIKLAC" points="8">KICKBALL</word>
+    <word length="4" first="K" firsttwo="KI" jumbled="LKIL" points="1">KILL</word>
+    <word length="5" first="L" firsttwo="LA" jumbled="BALAI" points="5">LABIA</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="ALIBAL" points="6">LABIAL</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="KLCA" points="1">LACK</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="ALCI" points="1">LAIC</word>
+    <word length="6" first="L" firsttwo="LA" jumbled="ICALLA" points="6">LAICAL</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="LAAM" points="1">LAMA</word>
+    <word length="4" first="L" firsttwo="LA" jumbled="LBMA" points="1">LAMB</word>
+    <word length="4" first="L" firsttwo="LI" jumbled="KLIC" points="1">LICK</word>
+    <word length="5" first="L" firsttwo="LI" jumbled="CALLI" points="5">LILAC</word>
+    <word length="4" first="L" firsttwo="LI" jumbled="AILM" points="1">LIMA</word>
+    <word length="4" first="L" firsttwo="LI" jumbled="LBMI" points="1">LIMB</word>
+    <word length="6" first="L" firsttwo="LI" jumbled="CILMBI" points="6">LIMBIC</word>
+    <word length="5" first="L" firsttwo="LL" jumbled="LMAAL" points="5">LLAMA</word>
+    <word length="4" first="M" firsttwo="MA" jumbled="ALMI" points="1">MAIL</word>
+    <word length="5" first="M" firsttwo="MA" jumbled="CILAM" points="5">MALIC</word>
+    <word length="4" first="M" firsttwo="MA" jumbled="LLAM" points="1">MALL</word>
+    <word length="6" first="M" firsttwo="MA" jumbled="ALMMAM" points="6">MAMMAL</word>
+    <word length="4" first="M" firsttwo="MI" jumbled="KIML" points="1">MILK</word>
+    <word length="4" first="M" firsttwo="MI" jumbled="MLLI" points="1">MILL</word>
+  </puzzle>
   <puzzle date="2027-01-03" id="20270103-6b3206">
 </puzzle>
   <puzzle date="2027-01-04" id="20270104-5d9bd8">
